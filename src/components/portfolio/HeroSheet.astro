@@ -132,6 +132,9 @@ const links = [
       align-items: flex-start;
       gap: 2px;
       padding: 10px var(--pad) 4px;
+      /* .page gap is 16px here (not 32px): overlap only the gap + 1px so the borders merge
+         without the nav covering the top of the hero sheet */
+      margin-bottom: -17px;
     }
     .tabs__brand img { width: 36px; height: 36px; }
     /* All links stay visible: they wrap onto a second row instead of scrolling off-screen */
@@ -145,8 +148,6 @@ const links = [
       gap: 32px;
     }
     .hero__side { width: 100%; }
-    /* The sticky nav overlaps this sheet's top border, so give the "Portfolio" label bar more room above it */
-    :global(#alkuun > .sheet__rail) { padding-top: 22px; padding-bottom: 14px; }
   }
   @media (max-width: 380px) {
     .hero__name { font-size: 14vw; }

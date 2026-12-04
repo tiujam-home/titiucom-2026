@@ -1,0 +1,248 @@
+---
+/**
+ * Kansan budjetti (originally Suora veroäänestys): own concept, idea to clickable demo.
+ * This slug is excluded from [slug].astro, which renders the other cases.
+ */
+import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
+import Sheet from '../../components/portfolio/Sheet.astro';
+import ContactSheet from '../../components/portfolio/ContactSheet.astro';
+import Fancybox from '../../components/portfolio/Fancybox.astro';
+import CaseGallery from '../../components/portfolio/CaseGallery.astro';
+import { cases } from '../../data/cases';
+
+const slug = 'kansan-budjetti';
+const index = cases.findIndex((c) => c.slug === slug);
+const item = cases[index];
+const number = String(index + 1).padStart(2, '0');
+const img = (f: string) => `/img/suoravero/${f}`;
+
+// The live demo; the "Kokeile" button is hidden if this is empty.
+const demoUrl = 'https://titiu.com/kansanbudjetti/';
+
+type Point = { lead: string; text: string };
+const process: Point[] = [
+  { lead: 'Aloitin puhumalla.', text: 'Selitin idean ääneen Claude Coden Plan modessa. Parin kierroksen jälkeen sekavasta räntistä oli syntynyt konseptidokumentti, jossa olivat tavoitteet, kymmenen kategoriaa, pistemalli ja polku neuvoa-antavasta pilotista sitovaksi.' },
+  { lead: 'Ensimmäinen proto vero.fi:n hengessä, mutta pehmeämpänä.', text: 'Halusin viranomaisen luotettavuuden ja lämpimämmän ilmeen.' },
+  { lead: 'Logosta tuli koko palvelun visuaalinen kieli.', text: 'Valitsin ehdotuksista kymmenen siivun ympyrän, jossa keltaiset siivut ovat sinun pisteesi. Sama ympyrä näyttää jakonäkymässä, montako pistettä on jaettu ja mihin.' },
+  { lead: 'Iteroin näkymä kerrallaan.', text: 'Otin kuvakaappauksen, pyysin ehdotukset, päätin mitä otan ja korjasin. Eniten painin etusivun kanssa: miten uusi käyttäjä ymmärtää heti, mitä pitää tehdä ja missä järjestyksessä. Ratkaisu oli vaiheittainen polku, jossa vain käynnissä oleva vaihe on auki.' },
+  { lead: 'Kriittinen arvio ja uusi kierros.', text: 'Pyysin demosta suoran arvion ja muokkasin sen pohjalta pistejakoa, etusivua ja tulossivua.' },
+];
+const solutions: Point[] = [
+  { lead: 'Omat veroeurot näkyviin.', text: 'Käyttäjä voi syöttää oman verosummansa, jolloin jokainen piste näkyy euroina.' },
+  { lead: 'Pakolliset menot lukittuina.', text: 'Velan korot ja sitovat sopimukset maksetaan joka tapauksessa, joten ne näytetään erikseen. Pisteillä jaetaan vain se, mistä oikeasti voi päättää.' },
+  { lead: 'Nykyinen budjetti pyynnöstä.', text: 'Kytkimellä jokaisen sektorin takana näkyy katkoviivalla, paljonko siihen menee nyt. Oletuksena se on pois päältä, jotta oma jako syntyy ilman ankkuria.' },
+  { lead: 'Puolen pisteen tarkkuus.', text: 'Kokonaiset pisteet olivat liian karkeita pienille kohteille, joten yksi painallus on puoli pistettä.' },
+  { lead: 'Oma jako ensin.', text: 'Puolueisiin verrataan vasta oman jaon jälkeen, ja kansan budjetti aukeaa vasta vahvistuksen jälkeen, jotta muiden valinnat eivät ohjaa omaa.' },
+  { lead: 'Äänestämättä jättäminenkin on valinta.', text: 'Jos et jaa pisteitäsi, verosi jaetaan puolueille vaalituloksen mukaan. Tulossivu näyttää, miten osallistumisaste siirtää päätösvaltaa.' },
+  { lead: 'Saavutettavuus.', text: 'Kohdistus pysyy paikallaan pisteitä jaettaessa, ruudunlukija kertoo muutokset, painikkeiden osuma-alue on 44 px ja värikontrastit riittävät myös puolueiden tunnuksissa.' },
+];
+// Changes made from the feedback on the first LinkedIn post
+const feedback: Point[] = [
+  { lead: 'Uusi nimi.', text: 'Suora veroäänestys on nyt Kansan budjetti, ja polun viimeinen vaihe nimettiin Tuloksiksi, ettei se ole samanniminen kuin palvelu.' },
+  { lead: 'Nykyinen budjetti kytkimen taakse.', text: 'Nykyiset osuudet näkyvät jakosivulla vain, kun ne kytkee päälle. Näin käyttäjä tekee ensin oman jakonsa eikä vain myötäile nykytilaa.' },
+  { lead: 'Sektoreiden selitykset.', text: 'Sektorin nimestä aukeaa kuvaus siitä, mitä siihen kuuluu, sen osuus nykyisestä budjetista euroina ja miten sektorin oma budjetti jakautuu.' },
+  { lead: 'Oikeat budjettiluvut.', text: 'Valtion luvut tulevat valtion talousarviosta 2026 ja kunnan luvut Tampereen talousarviosta 2026. Kunnan sektorit noudattavat nyt talousarvion seitsemää ryhmää.' },
+  { lead: 'Jakosivun käyttöliittymä uusiksi.', text: 'Sektoririvit ovat väljemmät: kuvake on omassa laatassaan, ja pistepallot ja laskuri ovat omalla rivillään, jolloin pallot mahtuvat kasvamaan kapeallakin näytöllä.' },
+];
+const stats = [
+  { value: '10', text: 'pistettä jaettavaksi, puolen pisteen tarkkuudella' },
+  { value: '2', text: 'äänestystä: valtion verot ja oman kunnan verot' },
+  { value: '3', text: 'vaihetta: valtio, kunta ja tulokset' },
+];
+const phones = [
+  { file: 'suoravero-etusivu.png', caption: 'Etusivu: oma verosumma ja vaiheittainen polku, jossa vain käynnissä oleva vaihe on auki' },
+  { file: 'suoravero-jako.png', caption: 'Pisteiden jako: omat pisteet euroina ja kytkimellä näkyvä nykyinen budjetti katkoviivalla' },
+  { file: 'suoravero-sektori.png', caption: 'Sektorin lisätiedot: mitä siihen kuuluu, osuus nykyisestä budjetista ja sektorin sisäinen jakauma' },
+  { file: 'suoravero-vertailu.png', caption: 'Budjettivaalikone: oman jaon vertailu puolueisiin' },
+  { file: 'suoravero-tulokset.png', caption: 'Kansan budjetti: osallistumisaste ja kansan jako nykyiseen budjettiin verrattuna' },
+];
+---
+
+<PortfolioLayout
+  title={`${item.title} – Titiu Rajanto`}
+  description="Kansan budjetti: oma konsepti, jossa veronmaksaja jakaa kerran vuodessa, mihin hänen verorahansa menevät. Idea, palvelumalli, käyttöliittymä ja klikattava demo."
+>
+  <Fancybox slot="head" />
+
+  <!-- Intro -->
+  <Sheet label="Työnäytteet" bottomLabel={number}>
+    <nav class="back">
+      <a href="/#tyonaytteet">← Takaisin työnäytteisiin</a>
+      <a href="/" class="back__brand" aria-label="Titiu Rajanto – etusivulle"><img src="/img/tiu-logo.svg" alt="Titiu Rajanto" width="40" height="40" /></a>
+    </nav>
+    <header class="intro">
+      <p class="label intro__num">Työnäyte {number} · Oma konsepti</p>
+      <h1 class="display intro__title">Kansan<br />budjetti</h1>
+      <div class="intro__lead">{item.intro.map((p) => <p>{p}</p>)}</div>
+      <ul class="tags">{item.tags.map((t) => <li>{t}</li>)}</ul>
+    </header>
+  </Sheet>
+
+  <!-- Case -->
+  <Sheet label="Kansan budjetti">
+    <div class="proj-head">
+      <div>
+        <p class="label proj-head__kicker">Oma konsepti · 2026</p>
+        <h2 class="display proj-head__title">Ideasta klikattavaksi demoksi</h2>
+      </div>
+      {demoUrl && (
+        <a href={demoUrl} class="visit" target="_blank" rel="noopener">
+          Kokeile<span class="visually-hidden"> Kansan budjetti -demoa (avautuu uuteen välilehteen)</span> ↗
+        </a>
+      )}
+    </div>
+
+    <div class="banner">
+      <img src={img('suoravero-banner.jpg')} alt="Kansan budjetti -demo kolmella puhelimella: pisteiden jako, etusivu ja tulokset" width="2400" height="1000" decoding="async" />
+    </div>
+
+    <div class="split">
+      <div class="prose">
+        <h3 class="step">Haaste</h3>
+        <p>Äänestämme neljän vuoden välein ja toivomme parasta. Verolapusta näkee summan mutta ei sitä, mihin raha menee, eikä vaalien välillä voi sanoa siitä mitään. Puolueiden painotuksetkin ovat sanoja, kuten ”panostamme koulutukseen”, ja niitä on vaikea verrata keskenään. Idea syntyi saunan lauteilla maailmaa parantaessa: entä jos jokainen veronmaksaja saisi kerran vuodessa sanoa, mihin hänen verorahansa pitäisi mennä?</p>
+        <p>Suunnittelun haaste oli tehdä valtion ja kunnan budjetista niin selkeä, että sen ymmärtää yhtä hyvin politiikkaa seuraamaton veronmaksaja kuin aktiivinen kansalainen, ja että jakaminen vie vain muutaman minuutin.</p>
+
+        <h3 class="step">Roolini</h3>
+        <p>Oma konsepti alusta loppuun: idea, palvelumalli, käyttöliittymä ja klikattava demo. Tein kaikki suunnittelupäätökset itse ja käytin Claudea avustajana koko matkan ajan, konseptoinnista ja koodista logoehdotuksiin ja LinkedIn-julkaisuun asti.</p>
+
+        <h3 class="step">Miten etenin</h3>
+        <ul class="bullets">{process.map((p) => <li><b>{p.lead}</b> {p.text}</li>)}</ul>
+
+        <h3 class="step">Keskeiset ratkaisut</h3>
+        <ul class="bullets">{solutions.map((p) => <li><b>{p.lead}</b> {p.text}</li>)}</ul>
+
+        <h3 class="step">Palautteen jälkeen</h3>
+        <p>Julkaisin demon LinkedInissä joulukuussa 2026, ja ensimmäisen julkaisun palaute oli konseptin ensimmäinen käyttäjätesti. Sen pohjalta tein heti uuden kierroksen:</p>
+        <ul class="bullets">{feedback.map((p) => <li><b>{p.lead}</b> {p.text}</li>)}</ul>
+
+        <h3 class="step">Missä ollaan nyt</h3>
+        <p>Seuraavaksi selvitän, ymmärtävätkö ihmiset pisteet ja sektorit, ja kysyn puolueilta, julkaisisivatko ne budjettiprofiilinsa samassa muodossa.</p>
+        <p>Opin taas luottamaan siihen, miten helposti tekoäly saa sekavastakin räntistä aikaan jotain konkreettista, jota voi ryhtyä jalostamaan. Minun työni oli päättää, mikä jää ja mikä lähtee.</p>
+      </div>
+      <div class="media">
+        <img src={img('suoravero-logo.jpg')} alt="Kansan budjetin logo: kymmenen siivun ympyrä, jossa keltaiset siivut ovat käyttäjän omat pisteet" width="1200" height="1200" loading="lazy" decoding="async" />
+      </div>
+    </div>
+
+    <div class="results">
+      <p class="label">Lyhyesti</p>
+      <div class="stats">
+        {stats.map((s) => <div class="stat"><b class="display">{s.value}</b><span>{s.text}</span></div>)}
+      </div>
+    </div>
+
+    <div class="block block--line">
+      <p class="label gallery-label">Projektin kuvia</p>
+      <CaseGallery kind="phones" group="suoravero" items={phones} base="/img/suoravero/" />
+    </div>
+  </Sheet>
+
+  <ContactSheet />
+</PortfolioLayout>
+
+<style>
+  .back {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px var(--pad);
+    border-bottom: var(--line);
+    font-size: 16px;
+  }
+  .back a { text-decoration: none; padding: 10px 0; }
+  .back .back__brand { padding: 0; }
+  .back a:hover { color: var(--plum); }
+  .back__brand { display: flex; align-items: center; }
+  .back__brand img { display: block; width: 40px; height: 40px; }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 120px var(--pad) 48px;
+  }
+  .intro__num { color: var(--plum); }
+  .intro__title { font-size: clamp(44px, 8vw, 112px); line-height: 0.92; color: var(--orange); }
+  .intro__lead { display: flex; flex-direction: column; gap: 16px; max-width: 760px; font-size: 19px; line-height: 30px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags li { font-size: 16px; line-height: 1.2; padding: 7px 14px; border: var(--line); border-radius: 999px; }
+
+  .proj-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 40px var(--pad);
+    background: var(--plum);
+    color: var(--paper);
+  }
+  .proj-head__kicker { color: var(--plum-soft); margin-bottom: 8px; }
+  .proj-head__title { font-size: clamp(32px, 5vw, 64px); line-height: 1; }
+  .visit {
+    flex-shrink: 0;
+    padding: 10px 20px;
+    border: 1px solid var(--paper);
+    border-radius: 999px;
+    font-weight: 700;
+    color: var(--paper);
+    text-decoration: none;
+  }
+  .visit:hover { background: var(--paper); color: var(--plum); }
+
+  .banner { background: #e4edd9; border-bottom: var(--line); }
+  .banner img { display: block; width: 100%; max-width: 1400px; height: auto; margin: 0 auto; }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 48px;
+    padding: 40px var(--pad);
+    align-items: start;
+  }
+  .prose { display: flex; flex-direction: column; gap: 14px; line-height: 28px; font-size: 17px; overflow-wrap: break-word; }
+  .prose > * { max-width: 720px; }
+  .step { font-family: var(--font-display); font-weight: 400; font-size: 18px; text-transform: uppercase; color: var(--plum); margin-top: 10px; }
+  .step:first-child { margin-top: 0; }
+  .bullets { display: flex; flex-direction: column; gap: 8px; }
+  .bullets > li { position: relative; padding-left: 22px; }
+  .bullets > li::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 10px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--orange);
+  }
+  .media { position: sticky; top: 24px; }
+  .media img { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; }
+
+  .block { padding: 40px var(--pad); }
+  .block--line { border-top: var(--line); }
+  .gallery-label { color: var(--plum); }
+
+  .results { padding: 32px var(--pad); border-top: var(--line); background: var(--plum-soft); }
+  .results .label { color: var(--plum); margin-bottom: 16px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; }
+  .stat { display: flex; flex-direction: column; gap: 6px; line-height: 24px; }
+  .stat b { font-size: clamp(32px, 4vw, 48px); line-height: 1; color: var(--plum); font-weight: 400; }
+
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+
+  @media (max-width: 900px) {
+    .intro { padding-top: 56px; }
+    .intro__title { font-size: clamp(32px, 9.5vw, 56px); }
+    .proj-head { flex-direction: column; align-items: flex-start; padding: 32px var(--pad); }
+    .proj-head__title { font-size: clamp(26px, 7.5vw, 40px); }
+    .split { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .media { position: static; }
+    .media img { max-width: 280px; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
+    .stat b { font-size: 30px; }
+    .visit { padding: 12px 20px; }
+  }
+</style>

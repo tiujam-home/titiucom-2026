@@ -9,6 +9,14 @@ export interface Case {
 
 export const cases: Case[] = [
   {
+    slug: 'kansan-budjetti',
+    title: 'Kansan budjetti',
+    tags: ['Oma konsepti', 'Palvelumuotoilu', 'Käyttöliittymäsuunnittelu', 'Tekoälyavusteinen kehitys', 'Claude Code', 'Saavutettavuus'],
+    intro: [
+      'Äänestämme neljän vuoden välein ja toivomme parasta. Entä jos jokainen veronmaksaja saisi kerran vuodessa sanoa, mihin hänen verorahansa pitäisi mennä? Kansan budjetti (alun perin Suora veroäänestys) on oma konseptini alusta loppuun: idea, palvelumalli, käyttöliittymä ja klikattava demo. Tein kaikki suunnittelupäätökset itse ja käytin Claudea avustajana koko matkan ajan.',
+    ],
+  },
+  {
     slug: 'e21',
     title: 'e21:n työnäytteet',
     tags: ['Palvelumuotoilu', 'Bootstrap 5.3', 'Dokumentointi', 'Projektinhallinta', 'Tiedonhallinta', 'CX-muotoilu'],

@@ -60,13 +60,17 @@ const { label, bottomLabel, id } = Astro.props;
     .sheet__rail {
       width: auto;
       flex-direction: row;
-      padding: 12px var(--pad);
+      padding: 14px var(--pad);
       border-right: none;
       border-bottom: var(--line);
     }
     .sheet__label {
       writing-mode: horizontal-tb;
       transform: none;
+      /* Center the capital letters optically between the bar's two lines:
+         trim the line box to cap height (fallback: tight line-height) */
+      line-height: 1;
+      text-box: trim-both cap alphabetic;
     }
   }
 </style>
