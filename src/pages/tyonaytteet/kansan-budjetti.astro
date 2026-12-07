@@ -42,7 +42,10 @@ const feedback: Point[] = [
   { lead: 'Nykyinen budjetti kytkimen taakse.', text: 'Nykyiset osuudet näkyvät jakosivulla vain, kun ne kytkee päälle. Näin käyttäjä tekee ensin oman jakonsa eikä vain myötäile nykytilaa.' },
   { lead: 'Sektoreiden selitykset.', text: 'Sektorin nimestä aukeaa kuvaus siitä, mitä siihen kuuluu, sen osuus nykyisestä budjetista euroina ja miten sektorin oma budjetti jakautuu.' },
   { lead: 'Oikeat budjettiluvut.', text: 'Valtion luvut tulevat valtion talousarviosta 2026 ja kunnan luvut Tampereen talousarviosta 2026. Kunnan sektorit noudattavat nyt talousarvion seitsemää ryhmää.' },
-  { lead: 'Jakosivun käyttöliittymä uusiksi.', text: 'Sektoririvit ovat väljemmät: kuvake on omassa laatassaan, ja pistepallot ja laskuri ovat omalla rivillään, jolloin pallot mahtuvat kasvamaan kapeallakin näytöllä.' },
+  { lead: 'Jakosivun käyttöliittymä uusiksi.', text: 'Sektoririvit ovat väljemmät: kuvake on omassa laatassaan, ja pistepallot ja laskuri ovat omalla rivillään. Pisteitä voi nyt jakaa myös napauttamalla palloja, ja ohje näkyy vain alussa.' },
+  { lead: 'Oma jako näkyy tuloksissa.', text: 'Tulossivu näyttää ensin kansan budjetin, ja oma jako on merkitty jokaiselle sektorille viivalla. Näkee heti, missä on samaa mieltä enemmistön kanssa ja missä ei.' },
+  { lead: 'Mikroanimaatiot.', text: 'Pallot ponnahtavat, luvut rullaavat ja pistekehä piirtyy. Kun kaikki 10 pistettä on jaettu, kehä välähtää kerran ympäri. Kaikki animaatiot ovat pois päältä, jos käyttäjä on rajannut liikettä.' },
+  { lead: 'Karsin sen, mikä ei auttanut.', text: 'Kokeilin vahvistuksen jälkeen erillistä kiitosnäkymää mutta poistin sen: nyt vahvistus palaa etusivulle ilmoituksen kanssa. Samalla karsin tarkistussivun lisälaatikot, etusivun ylimääräiset rivit ja vertailun erotaulukon. Alapalkissa on vain päätoiminto.' },
 ];
 const stats = [
   { value: '10', text: 'pistettä jaettavaksi, puolen pisteen tarkkuudella' },
@@ -54,7 +57,7 @@ const phones = [
   { file: 'suoravero-jako.png', caption: 'Pisteiden jako: omat pisteet euroina ja kytkimellä näkyvä nykyinen budjetti katkoviivalla' },
   { file: 'suoravero-sektori.png', caption: 'Sektorin lisätiedot: mitä siihen kuuluu, osuus nykyisestä budjetista ja sektorin sisäinen jakauma' },
   { file: 'suoravero-vertailu.png', caption: 'Budjettivaalikone: oman jaon vertailu puolueisiin' },
-  { file: 'suoravero-tulokset.png', caption: 'Kansan budjetti: osallistumisaste ja kansan jako nykyiseen budjettiin verrattuna' },
+  { file: 'suoravero-tulokset.png', caption: 'Tulokset: kansan jako verrattuna nykyiseen budjettiin ja omaan jakoosi' },
 ];
 ---
 
@@ -112,7 +115,7 @@ const phones = [
         <ul class="bullets">{solutions.map((p) => <li><b>{p.lead}</b> {p.text}</li>)}</ul>
 
         <h3 class="step">Palautteen jälkeen</h3>
-        <p>Julkaisin demon LinkedInissä joulukuussa 2026, ja ensimmäisen julkaisun palaute oli konseptin ensimmäinen käyttäjätesti. Sen pohjalta tein heti uuden kierroksen:</p>
+        <p>Julkaisin demon LinkedInissä joulukuussa 2026, ja ensimmäisen julkaisun palaute oli konseptin ensimmäinen käyttäjätesti. Sen pohjalta tein useita uusia kierroksia:</p>
         <ul class="bullets">{feedback.map((p) => <li><b>{p.lead}</b> {p.text}</li>)}</ul>
 
         <h3 class="step">Missä ollaan nyt</h3>
