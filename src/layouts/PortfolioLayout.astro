@@ -1,22 +1,30 @@
 ---
 import '../styles/portfolio.css';
+import { alternates, useLang } from '../i18n';
 
 interface Props {
   title: string;
   description?: string;
 }
 
+const { lang, tr } = useLang(Astro.url);
+const urls = alternates(Astro.url);
+const absolute = (path: string) => new URL(path, Astro.site).href;
+
 const {
   title,
-  description = 'Titiu Rajanto – UI/UX-suunnittelija ja front-end-kehittäjä',
+  description = tr('Titiu Rajanto – UI/UX-suunnittelija ja front-end-kehittäjä', 'Titiu Rajanto – UI/UX designer and front-end developer'),
 } = Astro.props;
 ---
 
-<html lang="fi">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <link rel="alternate" hreflang="fi" href={absolute(urls.fi)} />
+    <link rel="alternate" hreflang="en" href={absolute(urls.en)} />
+    <link rel="alternate" hreflang="x-default" href={absolute(urls.fi)} />
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.ico" />

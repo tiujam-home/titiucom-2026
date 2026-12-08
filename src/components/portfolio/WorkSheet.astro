@@ -1,17 +1,21 @@
 ---
 import Sheet from './Sheet.astro';
-import { cases } from '../../data/cases';
+import { getCases } from '../../data/cases';
+import { route, useLang } from '../../i18n';
 import { keepCase } from '../../utils/keepCase';
+
+const { lang, tr } = useLang(Astro.url);
+const cases = getCases(tr);
 ---
 
-<Sheet label="Työnäytteet" id="tyonaytteet">
+<Sheet label={tr('Työnäytteet', 'Work')} id={tr('tyonaytteet', 'work')}>
   <div class="work__head">
-    <h2 class="display work__title">Työnäytteet</h2>
+    <h2 class="display work__title">{tr('Työnäytteet', 'Work')}</h2>
   </div>
   <ul class="work__list">
     {cases.map((c, i) => (
       <li>
-        <a href={`/tyonaytteet/${c.slug}`} class:list={['case', { 'case--featured': c.slug === 'e21' }]}>
+        <a href={route(c.slug, lang)} class:list={['case', { 'case--featured': c.slug === 'e21' }]}>
           <span class="case__num">{String(i + 1).padStart(2, '0')}</span>
           <span class="display case__title" set:html={keepCase(c.title)} />
           <span class="case__tags">{c.tags.join(' · ')}</span>

@@ -1,21 +1,21 @@
 ---
 import Sheet from './Sheet.astro';
+import { useLang } from '../../i18n';
+
+const { tr } = useLang(Astro.url);
 ---
 
-<Sheet label="Ota yhteyttä" id="ota-yhteytta">
+<Sheet label={tr('Ota yhteyttä', 'Contact')} id={tr('ota-yhteytta', 'contact')}>
   <div class="contact">
-    <h2 class="display contact__title">Ota<br />yhteyttä</h2>
+    <h2 class="display contact__title" set:html={tr('Ota<br />yhteyttä', 'Get in<br />touch')} />
     <div class="contact__side">
-      <p>
-        Ei tehdä tästä monimutkaisempaa kuin tarvitsee. Jätä vain viesti
-        piiiiiiiiiiiiiiiippauksen jälkeen.
-      </p>
+      <p>{tr('Ei tehdä tästä monimutkaisempaa kuin tarvitsee. Jätä vain viesti piiiiiiiiiiiiiiiippauksen jälkeen.', 'Let’s not make this any more complicated than it needs to be. Just leave a message after the beeeeeeeeeeeeeeep.')}</p>
       <a href="mailto:hello@titiu.com" class="contact__mail">
         <span>hello@titiu.com</span><span aria-hidden="true">→</span>
       </a>
       <div class="contact__meta">
         <a href="https://www.linkedin.com/in/titiu/" target="_blank" rel="noopener" class="label">LinkedIn ↗</a>
-        <span class="muted">Etelä-Suomi, Lohja</span>
+        <span class="muted">{tr('Etelä-Suomi, Lohja', 'Lohja, Southern Finland')}</span>
       </div>
     </div>
   </div>

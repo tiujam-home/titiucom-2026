@@ -21,7 +21,8 @@
       current.width = maxWidth;
     }
   };
-  $.fancybox.defaults.lang = 'fi';
+  // English texts are built in
+  $.fancybox.defaults.lang = document.documentElement.lang;
   $.fancybox.defaults.i18n.fi = {
     CLOSE: 'Sulje',
     NEXT: 'Seuraava',

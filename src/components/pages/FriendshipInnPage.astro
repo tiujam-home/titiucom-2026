@@ -1,0 +1,901 @@
+---
+/**
+ * Ystävyyden Majatalo case study. Content from titiu.com/ystavyyden-majatalo.
+ * Used by both the Finnish and the English page in src/pages.
+ */
+import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
+import Sheet from '../../components/portfolio/Sheet.astro';
+import BackNav from '../../components/portfolio/BackNav.astro';
+import ContactSheet from '../../components/portfolio/ContactSheet.astro';
+import Fancybox from '../../components/portfolio/Fancybox.astro';
+import { getCases } from '../../data/cases';
+import { useLang } from '../../i18n';
+
+const { tr } = useLang(Astro.url);
+
+const slug = 'ystavyyden-majatalo';
+const cases = getCases(tr);
+const index = cases.findIndex((c) => c.slug === slug);
+const item = cases[index];
+const number = String(index + 1).padStart(2, '0');
+const img = (f: string) => `/img/majatalo/${f}`;
+
+const planAlt = tr('Majatalon tilajako vuonna', 'Layout of the Inn in');
+const years = ['2013', '2014', '2015', '2016', '2017', '2018'];
+
+const stakeholders = [
+  tr('Majatalon omistajat ja henkilökunta', 'Inn owners and staff'),
+  tr('Majatalossa asuvat asukkaat', 'The residents living on the premises'),
+  tr('Asunto-osakeyhtiön osakkaat', 'Stockholders of the housing company'),
+  tr('Yhdistyksen jäsenet', 'Members of the non-profit organization'),
+  tr('Hallitusten jäsenet (yhdistys ja asunto-osakeyhtiö)', 'Members of the Boards (non-profit and housing company)'),
+  tr('Satunnaisesti poikkeavat B&B-matkailijat', 'Traveling B&B guests popping in randomly'),
+  tr('Tiloja vuokraavat kurssien vetäjät ja tilaisuuksien järjestäjät', 'Course leaders and event hosts renting the premises'),
+  tr('Kursseille ja tilaisuuksiin osallistuvat', 'People participating in courses and social events'),
+  tr('Lyhyen aikaa paikalla käyvät vapaaehtoiset', 'Volunteers visiting the place short term'),
+  tr('”Majatalon ystävät”: tukijat, huonekummit, pitkäaikaiset lahjoittajat ja tukijat sekä asukkaiden ja henkilökunnan ystävät ja perheet', '“Friends of the Inn”: sponsors, room patrons, long-time donors and supporters, and friends and family of residents and staff'),
+  tr('Ihmiset, jotka eivät olleet koskaan käyneet Majatalossa mutta tilasivat uutiskirjeen ja seurasivat somekanavia (mahdollisia tulevia lahjoittajia, vieraita tai kurssiasiakkaita)', 'People who had never visited the Inn but subscribed to the newsletter and followed its social media channels (possible future donors, guests or course clients)'),
+  tr('Sen kylän asukkaat, jossa Majatalo sijaitsi', 'Residents of the local village where the Inn was located'),
+  tr('Kunnan viranhaltijat ja viranomaiset', 'Local government officials and regulators'),
+];
+
+const activities = [
+  tr('Olla tai tulla työntekijäksi', 'Be or become an employee'),
+  tr('Jäädä pitkäksi aikaa, ryhtyä asukkaaksi', 'Stay long-term, become a resident'),
+  tr('Ostaa asunto-osakeyhtiön osakkeita', 'Buy housing company stock'),
+  tr('Liittyä yhdistyksen jäseneksi', 'Become a member of the non-profit organization'),
+  tr('Yöpyä B&B:ssä', 'Spend a night at the B&B'),
+  tr('Järjestää kurssi tai tilaisuus', 'Organize a course or a social event'),
+  tr('Ilmoittautua kurssille tai osallistua tilaisuuteen', 'Sign up for a course or attend a social event'),
+  tr('Osallistua vapaaehtoistyöhön (lähinnä viikonloppuisin ja tapahtumissa)', 'Participate in volunteer work (mostly weekends and events)'),
+  tr('Lahjoittaa yhdistykselle', 'Donate to the non-profit organization'),
+  tr('Ryhtyä yhdistyksen kuukausilahjoittajaksi', 'Become a monthly donor'),
+  tr('Tukea vierashuoneen remonttia', 'Sponsor the renovation of a guest room'),
+  tr('Viettää päivä tai pari lomaillen', 'Spend a day or two vacationing'),
+  tr('Kerätä rohkeutta ihan ensimmäiseen Majatalon vierailuun (se saattoi jännittää)', 'Gather the courage for their very first visit to the Inn (it could be daunting)'),
+  tr('Hyödyntää Majatalon keskeistä sijaintia ja tilavia tiloja paikallisten seurojen, harrastusryhmien ja yhteisön kokoontumisiin', 'Use the Inn’s central location and ample facilities for local clubs, interest groups and community gatherings'),
+  tr('Valvoa paloturvallisuus-, terveydensuojelu-, ympäristö- ja muiden määräysten noudattamista', 'Inspect compliance with fire safety, health, environmental and other regulations'),
+];
+
+const screenshots = [
+  { file: 'inn-web-home.png', label: tr('Etusivu', 'Front page') },
+  { file: 'inn-web-news.png', label: tr('Uutiset', 'News') },
+  { file: 'inn-web-page.png', label: tr('Sisältösivu', 'Content page') },
+  { file: 'inn-web-calendar.png', label: tr('Kurssikalenteri', 'Course calendar') },
+  { file: 'inn-web-contact.png', label: tr('Yhteystiedot', 'Contact') },
+];
+
+const quotes = [
+  {
+    text: tr('”Tiu on harvinainen yhdistelmä strategista tekijää ja luovaa visionääriä. Minua kosketti aina se, miten ystävällisesti ja rehellisesti hän kohteli vieraita. Hän kohtasi jokaisen suoraan ja otti aikaa varmistaakseen, että jokainen tunsi olonsa tervetulleeksi ja kotoisaksi. Hänellä on intuitiivinen silmä nähdä, kuka sopisi parhaiten mihinkin vapaaehtoistehtävään. Hän huolehti aina siitä, että nekin, jotka halusivat vain rentoutua ja lomailla, tunsivat olonsa yhtä kotoisaksi kuin asukkaat. On vaikea edes kuvitella, että kukaan olisi lähtenyt Majatalosta pettyneenä hänen huomassaan.”', '“Tiu is a rare combination of a strategic worker and a creative visioner. I was always touched how kindly and honestly she handled guests. She met everyone head-on and took the time to make sure everyone felt welcome and at home. She has an intuitive eye to see who would fit the best to any given volunteer task. Always making sure that even those that just wanted to relax and do some vacationing would feel equally at home as the residents did. It is difficult to even fathom that anybody would leave the Inn disappointed, under her care.”'),
+    name: 'Tapio Waismaa',
+    role: tr('Kohtaaminen ry:n entinen hallituksen jäsen', 'Former Board member of Kohtaaminen ry'),
+    photo: '/img/tapio.jpg',
+  },
+  {
+    text: tr('”Tiulla on ainutlaatuinen kyky luoda järjestystä kaaoksesta. Majatalossa hän näki jotenkin sotkun ja väliaikaisratkaisujen kerrosten läpi todellisen potentiaalin. Ongelmasta riippumatta hän purki sen osiin, kokosi siitä hallittavia paloja ja delegoi työn. Majatalolla ei koskaan ollut ammattimaista työvoimaa, mutta silti Tiun johdolla jokainen pääsi osallistumaan omien kykyjensä mukaan. Lisäksi hän oli aina valmis ojentamaan auttavan käden ja kuuntelemaan ketä tahansa, joka sitä tarvitsi. Oli ilo ja kunnia tehdä töitä hänen rinnallaan. Vuosien aikana näin Majatalon muuttuvan nopeasti uppoavasta jollasta rustiikiksi jokiveneeksi, joka on leveä ja vakaa.”', '“Tiu has a unique ability to create order from chaos. At the inn, she could somehow see through the clutter and layers of temporary solutions and see the true potential. No matter the problem, she took it apart, gathered it into manageable pieces and delegated the work. The inn never had a professional workforce and yet with Tiu’s management, everyone had a chance to contribute in their own capacity. In addition, she would always be there to lend a hand and an ear to anyone needing it. It was a joy and honor to work alongside her. During the years I saw the inn transform from a fast sinking dinghy to a rustic river boat with a wide berth for stability.”'),
+    name: 'Jenny Rajanto',
+    role: tr('Majatalon entinen asukas ja työntekijä', 'Former resident and staff member at the Inn'),
+    photo: '/img/jenny.jpg',
+  },
+  {
+    text: tr('”Titiussa yhdistyvät harvinaisella tavalla viisaus ja käytännön taidot, ja hän tavoittelee päämääriään sinnikkäästi. Luova ajattelu tulee aina mukaan kuvioihin, kun hän on paikalla, ja silti hänellä on lahja saada ihmiset seuraamaan häntä ja auttamaan tavoitteiden saavuttamisessa. Hänen mukavuusalueensa on työskennellä pienessä, luotettujen ihmisten tiimissä selkeän tavoitteen parissa, mutta tarvittaessa hän kasvaa johtajan rooliin, jota julkisemmat ja hankalammat tilanteet vaativat.”', '“Titiu has a rare combination of wisdom and practical skills, and she is persistent to reach her goals. Creative thinking enters the picture uniformly when she is present, and still, she has the gift to get people to follow her and help her achieve her goals. Her comfort zone is to work in a small team of trusted people with a clear goal, but when needed, she grows into a leadership role needed in more public and tricky situations.”'),
+    name: 'Tiina Saukko',
+    role: tr('Huonekummi ja mentori', 'Room patron and mentor'),
+    photo: '/img/tiina.jpg',
+  },
+];
+
+// Stats table: [label, values per year 2013–2017 (with change), total change]
+const stats: { label: string; values: string[]; total: string }[] = [
+  { label: tr('Yhteydenotot (sähköpostikeskustelut)', 'Contacts (email conversations)'), values: ['708', '925 (+30 %)', '914 (−1 %)', '1 153 (+26 %)', '1 197 (+4 %)'], total: '+69 %' },
+  { label: tr('Kurssit / tapahtumat', 'Courses / events'), values: ['42', '53', '61', '54', '61'], total: '+45 %' },
+  { label: tr('Huoneet / vuodepaikat (parisänky = 2 paikkaa)', 'Rooms / beds (double bed = 2 beds)'), values: ['20 / 48', '', '', '', '24 / 63'], total: '+20 % / +31 %' },
+  { label: tr('Verkkosivuston kävijät', 'Website visitors'), values: ['18 900', '23 500 (+24 %)', '23 800 (+1 %)', '24 500 (+3 %)', '31 800* (+30 %)'], total: '+30 %' },
+  { label: tr('Uutiskirjeen tilaajat', 'Newsletter subscribers'), values: ['1 375', '1 630 (+18 %)', '1 795 (+10 %)', '1 711 (−5 %)', '1 897 (+11 %)'], total: '+38 %' },
+  { label: tr('Facebook-sivun tykkäykset', 'Facebook page likes'), values: ['1 249', '1 841 (+47 %)', '2 111 (+15 %)', '2 562 (+21 %)', '2 841 (+11 %)'], total: '+127 %' },
+];
+// Finnish number formatting → English: 1 153 (+26 %) → 1,153 (+26%)
+const num = (v: string) => tr(v, v.replace(/ %/g, '%').replace(/(\d) (\d{3})/g, '$1,$2'));
+const statNotes = [
+  { year: '2013', notes: [tr('Viikoittaiset talopalaverit aloitettiin', 'Weekly house meetings started'), tr('Järjestyssääntöjen 1. versio valmis', '1st edition of the House Rules finished'), tr('Uusi kirjanpitojärjestelmä', 'New accounting system')] },
+  { year: '2014', notes: [tr('Kaikki verovelat maksettu', 'All tax debts paid off')] },
+  { year: '2016', notes: [tr('Kokoustila Sovinto valmis käyttöön', 'Meeting room Sovinto ready for use')] },
+  { year: '2017', notes: [tr('*Poikkeuksellisen paljon liikennettä, kun uuden toiminnanjohtajan työpaikkailmoitus julkaistiin. Vuonna 2018 liikenne palasi vuoden 2016 tasolle.', '*Exceptional traffic when the job ad for a new general manager was published. Traffic returned to 2016 levels in 2018.')] },
+];
+---
+
+<PortfolioLayout title={`${item.title} – Titiu Rajanto`} description={tr('Ystävyyden Majatalo: palvelumuotoilua, muutosjohtamista ja operatiivista johtamista 2013–2017.', 'The Friendship Inn: service design, change management and operational management, 2013–2017.')}>
+  <Fancybox slot="head" />
+
+  <!-- Intro -->
+  <Sheet label={tr('Työnäytteet', 'Work')} bottomLabel={number}>
+    <BackNav to="work" />
+    <header class="intro">
+      <p class="label intro__num">{tr('Työnäyte', 'Case')} {number}</p>
+      <h1 class="display intro__title"><Fragment set:html={tr('Ystävyyden<br />Majatalo', 'The Friendship<br />Inn')} /></h1>
+      <div class="intro__lead">
+        <p set:html={tr('Ystävyyden Majatalo (jatkossa Majatalo) oli yksi urani laajimmista ja haastavimmista projekteista. Se alkoi verkkonäkyvyyden uudistuksesta ja laajeni lopulta monivuotiseksi sydämen asiaksi, johon kuului <strong>palvelumuotoilua, muutosjohtamista</strong> ja <strong>operatiivista johtamista</strong>.', 'The Friendship Inn (Ystävyyden Majatalo, henceforth the Inn) was one of the broadest and most challenging projects of my career. It started with the renewal of their web presence and eventually expanded into a multi-year labor of love that included <strong>service design, change management</strong> and <strong>operational management</strong>.')} />
+        <p set:html={tr('<strong>Tulokset:</strong> 20 000 euron verovelka maksettiin pois kahdessa vuodessa, vuositulot kasvoivat 20 000 eurolla 120 000 euroon ja talous saatiin nollatulokseen. Vuodepaikat lisääntyivät 31 %, kurssit ja tapahtumat 45 % ja verkkosivujen kävijät 30 %. Uutiskirjeen avausprosentti nousi 60 %:iin.', '<strong>The results:</strong> the €20,000 tax debt was paid off within two years, annual income grew by €20,000 to €120,000 and the finances broke even. Beds increased by 31%, courses and events by 45%, and web visitors by 30%. Newsletter open rates reached 60%.')} />
+        <p>{tr('Voisi sanoa, että projekti oli koko liiketoiminnan remontti. Se ulottui arjen askareista (kuten aamiaisen laittamisesta tai saunan lämmittämisestä vieraille) budjetin tasapainottamiseen, järjestyssääntöjen kirjoittamiseen niin asukkaille kuin vieraille sekä yhteistyöhön kunnan ja viranomaisten kanssa. Puhumattakaan oikeiden vierashuoneiden suunnittelusta ja rakentamisesta. Mutta ei mennä asioiden edelle. Mikä tämä paikka oli ja on?', 'One could say the project was a total business overhaul that stretched from daily chores (such as making breakfast or heating the sauna for guests) to rebalancing the budget, writing House Rules for residents and guests alike, and working with the local government and regulators. Not to mention designing and building actual guest rooms. But let’s not get ahead of ourselves here. What was and is this place?')}</p>
+      </div>
+      <ul class="tags">{item.tags.map((t) => <li>{t}</li>)}</ul>
+    </header>
+    <div class="facts">
+      <div class="facts__col">
+        <h2 class="label">{tr('Aikajana', 'Timeline')}</h2>
+        <p>{tr('Verkkosivuston uudistus tehtiin vuonna 2012, ja se kesti noin kolme kuukautta.', 'The website overhaul was done in 2012 and took about three months.')}</p>
+        <p>{tr('Laajempi liiketoiminnan uudistus tehtiin vuosina 2013–2017, eli siihen meni vajaat viisi vuotta.', 'The bigger business overhaul was done between 2013 and 2017: a hair under five years in total.')}</p>
+      </div>
+      <div class="facts__col">
+        <h2 class="label">{tr('Rooli', 'Role')}</h2>
+        <p>{tr('Aloitin sivuston graafisesta suunnittelusta, käyttöliittymäsuunnittelusta ja hakukoneoptimoinnista.', 'I started with graphic design, UI design and SEO for the website.')}</p>
+        <p>{tr('Myöhemmin toiminnanjohtajana vastasin kymmenistä osa-alueista, kuten asiakaspalvelusta, tarjousten tekemisestä, tapahtumien koordinoinnista, vapaaehtoisten perehdyttämisestä, remontti- ja kunnossapitotöiden johtamisesta, kirjanpidosta, oppaiden, ohjeiden ja dokumentaation kirjoittamisesta sekä raportoinnista hallitukselle. Lista oli pitkä. :)', 'Later, as General Manager, I was responsible for dozens of areas, including customer service, making offers, coordinating events, training volunteers, managing renovation and maintenance work, accounting, writing guides, instructions and documentation, and reporting to the Board. The list was long. :)')}</p>
+      </div>
+      <div class="facts__col">
+        <h2 class="label">{tr('Päähaaste', 'The main challenge')}</h2>
+        <p>{tr('Miten viestiä organisaation sanomaa, kun organisaatio oli ainutlaatuinen ja epätavallinen konsepti, joka yhdistää liiketoimintaa, yhteiskuntavastuuta, yksityistä tukea ja vapaaehtoistyötä – ja palvelee pitkää listaa sidosryhmiä?', 'How to communicate the organization’s message when the organization was a unique, unconventional concept that combines business, social responsibility, private sponsorship and volunteer work – and serves a long list of stakeholders?')}</p>
+        <p>{tr('Miten koko liiketoimintakonsepti saadaan kestäväksi pitkällä aikavälillä sekä taloudellisesti että käytännössä?', 'How to make the entire business concept sustainable in the long term, both financially and practically?')}</p>
+      </div>
+    </div>
+  </Sheet>
+
+  <!-- Toiminnan esittely -->
+  <Sheet label={tr('Toiminnan esittely', 'Business introduction')}>
+    <img class="banner" src={img('the-inn-buildings.jpg')} alt={tr('Päärakennus, pieni talo ja saunarakennus', 'Main house, small house and sauna house')} width="1987" height="747" />
+    <div class="split">
+      <div class="prose">
+        <h2 class="display h2">{tr('Toiminnan esittely', 'Business introduction')}</h2>
+        <p set:html={tr('<strong>Kohtaaminen ry</strong> on pieni, yksityinen ja voittoa tavoittelematon yhdistys, jonka päätavoite on tarjota asuinpaikka sitä tarvitseville.', '<strong>Kohtaaminen ry</strong> (rough translation: [honest] encounters) is a small, private non-profit organization whose main goal is to provide a place to stay for people in need.')} />
+        <p set:html={tr('Toimintansa rahoittamiseksi yhdistys tarjoaa B&amp;B-majoitusta ja vuokraa tilojaan juhliin ja tilaisuuksiin. Majatalossa järjestetään myös paljon kursseja, joita vetävät sekä oma henkilökunta että ulkopuoliset ammattilaiset. Toimintaa pyörittävät pääosin majatalossa asuvat asukkaat ja siellä vierailevat vapaaehtoiset, sillä virallista henkilökuntaa on kerrallaan vain 2–3. Yhdistyksellä on myös yksityisiä tukijoita, joiden lahjoitukset muodostavat 15–20 prosenttia liikevaihdosta. Julkista rahoitusta se ei saa. Yhdistys on perustettu vuonna 1988.', 'To fund their mission they offer B&amp;B services and rent out their facilities for social occasions. They also host many courses by their own staff and outside professionals. The operations are mostly run by the residents living at the inn and the volunteers visiting it, as there are only 2–3 official staff at any given time. They also have private benefactors, whose donations comprise 15–20 percent of the turnover. They receive no public funding. The organization was founded in 1988.')} />
+        <p set:html={tr('Yhdistys vuokraa tilansa asunto-osakeyhtiöltä, <strong>Ystävyyden Majatalo Oy:ltä</strong>, joka sijaitsee Salon lähellä, suunnilleen Helsingin ja Turun puolivälissä. <strong>1600 m²:n tilat</strong> koostuvat neljästä rakennuksesta: vuonna 1928 rakennetusta päärakennuksesta, joka oli alun perin meijeri, saunarakennuksesta, pienemmästä vuonna 1970 rakennetusta asuinrakennuksesta sekä varastoladosta. Käytännössä yhdistys ylläpitää tiloja, sillä asunto-osakeyhtiöllä ei ole palkattua henkilökuntaa.', 'The organization rents its facilities from a housing company, <strong>Ystävyyden Majatalo Oy</strong>, located near Salo, Finland, about halfway between Helsinki and Turku. The <strong>1,600 m² premises</strong> consist of four buildings: the main building from 1928, originally a dairy; the sauna building; a smaller residential building from 1970; and a storage barn. In practice the non-profit maintains the premises, as the housing company has no paid staff.')} />
+      </div>
+      <aside class="box box--plum">
+        <h3 class="label">{tr('Heidän omin sanoin', 'In their own words')}</h3>
+        <p set:html={tr('<em>”Täällä Ystävyyden Majatalossa tehtävämme on aina ollut tehdä hyvää. Yli 30 vuoden ajan olemme toimineet voittoa tavoittelemattomana yhdistyksenä ja tarjonneet turvasataman niin henkiseen kuin fyysiseen toipumiseen.</em>', '<em>“Here at the Friendship Inn our mission has always been to do social good. For more than 30 years we have operated as a non-profit organization and provided a safe haven for emotional as well as physical recovery.</em>')} />
+        <p set:html={tr('<em>Uskomme, että vaikka joku olisi heikommassa asemassa – konkurssissa, henkisesti lopussa tai uupunut – häneltä ei saa evätä perustarpeita. Majatalo on paikka toipua taloudellisesta tilanteesta riippumatta.”</em>', '<em>We believe that even if someone is worse off – bankrupt, emotionally spent, burned out – they should not be denied basic needs. The Inn is a place to recuperate regardless of financial capabilities.”</em>')} />
+      </aside>
+    </div>
+  </Sheet>
+
+  <!-- Sidosryhmäanalyysi -->
+  <Sheet label={tr('Sidosryhmäanalyysi', 'Stakeholder analysis')}>
+    <div class="block prose">
+      <h2 class="display h2" set:html={tr('Sidosryhmä&shy;analyysi', 'Stakeholder analysis')} />
+      <p>{tr('Jo varhain kävi selväksi, että yksi Majatalon pyörittämisen suurimmista haasteista oli valtava määrä sidosryhmiä. Niin verkkosivuilla kuin paikan päällä arjessa piti huomioida hyvin erilaisia sidosryhmiä. Verkkosivuston suunnittelu oli kuitenkin helppoa verrattuna fyysisen tilan ja koko palvelun suunnitteluun.', 'Already early on it became clear that one of the biggest challenges in running the Inn was the huge list of stakeholders. On the website, as in the day-to-day work on the premises, very different stakeholders would need to be considered. Designing the website, however, was a breeze compared to designing the physical space and the service as a whole.')}</p>
+      <p>{tr('Liiketoiminnan ja hyväntekeväisyyden yhdistelmä tarkoitti, että sidosryhmien tarpeet ja intressit olivat joskus ristiriidassa. Miten suunnitella 1600 m²:n alue ihmiselle, joka haluaisi investoida paikkaan, ja samalla optimoida se toiselle, joka tarvitsee sitä kodikseen toipuessaan uupumuksesta?', 'Dealing with a combination of business and pro bono work meant that sometimes stakeholders had conflicting needs and interests. How do you design a 1,600 m² area for a person who would like to invest in the place, while optimizing it for another who needs it as a home while they recover from burnout?')}</p>
+    </div>
+    <p class="display centered-title"><span aria-hidden="true">↶</span>{tr('Alustavan kartoitukseni jälkeen tunnistin seuraavat', 'After my initial survey I identified the following')}<span aria-hidden="true">↷</span></p>
+    <div class="cols2">
+      <div class="col">
+        <h3 class="display h3">{tr('Keskeiset sidosryhmät', 'Key stakeholder groups')}</h3>
+        <ul class="bullets">{stakeholders.map((s) => <li>{s}</li>)}</ul>
+      </div>
+      <div class="col">
+        <h3 class="display h3">{tr('Sidosryhmien keskeiset toiminnot', 'Key stakeholder activities')}</h3>
+        <ul class="bullets">{activities.map((s) => <li>{s}</li>)}</ul>
+      </div>
+    </div>
+  </Sheet>
+
+  <!-- Verkkonäkyvyys -->
+  <Sheet label={tr('Verkkonäkyvyys', 'Web presence')}>
+    <div class="block">
+      <p class="label kicker">{tr('Alku', 'The beginning')}</p>
+      <h2 class="display h2" set:html={tr('Verkko&shy;näkyvyys', 'Web presence')} />
+    </div>
+    <div class="split split--top">
+      <div class="prose">
+        <p>{tr('Suurin haaste oli luoda selkeä ja johdonmukainen viesti, joka välittäisi perustajan vision ja kaikkien paikan hyväksi työtä tehneiden intohimon. Samalla piti välittää tärkeät käytännön tiedot kursseille tuleville, satunnaisille kävijöille, rahaa lahjoittaville… jaaa kaikille muille sidosryhmille.', 'The greatest challenge was crafting a clear and consistent message that communicated the founder’s vision and the passion of everyone who contributed to the place, while also relaying crucial practical information to people attending courses, visiting casually, donating money… aaaand all the other stakeholder groups.')}</p>
+        <p set:html={tr('Heti alussa nousi esiin vielä yksi haaste: omistajat eivät missään nimessä halunneet tehdä <strong>minkäänlaista</strong> markkinointia. Puskaradio oli toiminut heille 20 vuotta, ja siinä haluttiin pysyä. Strategia sopi hyvin organisaation arvoihin, mutta se lisäsi entisestään hyvin suunnitellun verkkosivuston merkitystä. Kun ihmiset etsisivät tietoa paikasta, heidän piti löytää etsimänsä mahdollisimman helposti ja haluta innolla jakaa löytönsä ystävilleen.', 'One additional challenge presented itself straight from the beginning: the owners were adamant about not doing <strong>any sort</strong> of marketing. Word of mouth had worked for them for 20 years and they wanted to stick to that. The strategy aligned well with their values, but it placed even more weight on having a well-designed website: when people looked the place up, they had to find what they were looking for as easily as possible and eagerly share the bounty with their friends.')} />
+        <h3 class="display h3">{tr('Ratkaisut', 'Solutions')}</h3>
+        <p>{tr('Koska organisaatio oli voittoa tavoittelematon ja sen budjetti siksi tiukka, valitsin mahdollisimman paljon ilmaisia ja avoimen lähdekoodin tai edullisia ratkaisuja.', 'Since the organization was a non-profit and thus on a tight budget, I chose as many free and open-source or inexpensive solutions as possible.')}</p>
+        <p set:html={tr('Uusi sivusto rakennettiin <strong>WordPressillä</strong> teemalla, jonka tein heille räätälöitynä. Kahdeksi suurimmaksi laajennukseksi, uutiskirjeeksi ja kurssikalenteriksi, valitsin lopulta <strong>Tribulant Softwaren <a href="https://tribulant.com/plugins/view/1/wordpress-newsletter-plugin" target="_blank" rel="noopener">Newsletter Pluginin</a></strong> ja <strong>Stephen Harrisin <a href="https://wordpress.org/plugins/event-organiser/" target="_blank" rel="noopener">Event Organiser Pluginin</a></strong>.', 'The new website was built on <strong>WordPress</strong> with a theme that I custom made for them. For the two largest extensions, the newsletter and the course calendar, I ended up choosing the <strong><a href="https://tribulant.com/plugins/view/1/wordpress-newsletter-plugin" target="_blank" rel="noopener">Newsletter Plugin</a> by Tribulant Software</strong> and the <strong><a href="https://wordpress.org/plugins/event-organiser/" target="_blank" rel="noopener">Event Organiser Plugin</a> by Stephen Harris</strong>.')} />
+        <p>{tr('Varmistin, että koodi läpäisi W3C-validoinnin ja että sisältö oli hakukoneoptimoitu sivu- ja artikkelitageineen ja muine metatietoineen. Välimuistitin myös suurimman osan sisällöstä nopeampien latausaikojen vuoksi.', 'I made sure the code passed W3C validation and that the content was SEO’d, complete with page and post tags and other metadata. I also cached most of the content for faster load times.')}</p>
+        <p>{tr('Majatalon väen keskuudessa oli vakiovitsi, että suomalaiset suhtautuvat paikkoihin, joiden nimessä on sana ”ystävyys”, hyvin epäluuloisesti. Jos joku mainostaa ystävällisyyttään, siinä täytyy olla jokin juju, eikö niin? Eikö? Päivitin ilmeen tämä yleisö mielessäni. Hain tasapainoa sen välillä, että ilme on ”tarpeeksi rustiikki pysyäkseen uskollisena Majatalon kodinomaisuudelle” ja ”tarpeeksi moderni hälventääkseen turhaa epäluuloa”. Sivuston responsiivisuus oli erityisen tärkeää, jotta ohi ajavat pariskunnat ja perheet huomaisivat paikan.', 'It was a running joke among the Inn folk that Finns regard places with the name “Friendship” in them with great suspicion. After all, if someone flaunts their friendliness, it has to be a ruse, right? Right? I updated the visuals with this audience in mind. I wanted to find a balance between “rustic enough to stay true to the Inn’s homelike nature” and “modern enough to ease unnecessary suspicion”. Responsiveness was especially important in catching the attention of couples and families driving past.')}</p>
+        <figure class="figure figure--plain">
+          <a href={img(screenshots[0].file)} data-fancybox="site-collage" data-caption={screenshots[0].label}>
+            <img src={img('case-majatalo-collaction.png')} alt={tr('Kuvakollaasi Majatalon uudistetusta verkkosivustosta. Avaa kuvat sivustosta.', 'Collage of the Inn’s redesigned website. Open the site images.')} width="1300" height="682" loading="lazy" />
+          </a>
+          {screenshots.slice(1).map((s) => (
+            <a href={img(s.file)} data-fancybox="site-collage" data-caption={s.label} hidden></a>
+          ))}
+          <figcaption>
+            {tr('Kuvat sivustosta:', 'Site images:')}
+            {screenshots.map((s, i) => (
+              <>
+                <a href={img(s.file)} data-fancybox="site" data-caption={s.label}>{s.label}</a>{i < screenshots.length - 1 ? ' · ' : ''}
+              </>
+            ))}
+          </figcaption>
+        </figure>
+      </div>
+      <aside class="side">
+        <h3 class="display h3">{tr('Vanhan sivuston keskeiset haasteet', 'Key challenges with the old website')}</h3>
+        <ol class="numbered">
+          <li><Fragment set:html={tr('<strong>Ulkoasu näytti hieman vanhentuneelta</strong>,', '<strong>The aesthetic looked a bit dated</strong>,')} />{' '}<a href={img('the-inn-old.jpg')} data-fancybox data-caption={tr('Majatalon vanha verkkosivusto', 'The Inn’s old website')}>{tr('jopa lapselliselta', 'even childish')}</a>{tr(', eikä sitä ollut suunniteltu tai optimoitu mobiilikäyttöön.', ', and had not been designed or optimized for mobile browsing.')}</li>
+          <li set:html={tr('<strong>Sisällöltä puuttui johdonmukainen viesti, ja sen olisi voinut järjestää paremmin.</strong> Suuri osa sisällöstä oli aatteellista, ja sivustolta tuntui puuttuvan käytännön tietoa mahdollisille kävijöille (siis paikan päälle tuleville, ei vain sivuston kävijöille).', '<strong>The content lacked a consistent message and could have been organized better.</strong> Much of the content was ideological, and the website seemed to lack practical information for potential visitors (of the premises, not just the website).')} />
+          <li set:html={tr('<strong>Selkeät toimintakehotteet puuttuivat.</strong> Sivuston sisältö piti järjestää niin, että jokainen kävijäprofiili löytäisi tärkeimmän tarvitsemansa tiedon mahdollisimman vähillä klikkauksilla.', '<strong>Clear-cut calls to action were missing.</strong> The content needed to be organized so that each visitor profile could find the information they needed most with the minimal amount of clicky sounds.')} />
+          <li set:html={tr('<strong>Uutiskirjeet lähetettiin ja postituslistat kerättiin ja päivitettiin käsin.</strong> Siksi kun kunnolliset uutiskirjetyökalut otettiin käyttöön, lähes puolet postituslistasta jouduttiin poistamaan vanhentuneena. Aikamoinen määrä palautuvia viestejä.', '<strong>Newsletters were sent and mailing lists collected and updated manually.</strong> This is why, when proper newsletter tools were introduced, nearly half the mailing list was discarded as obsolete. Hard bounce much?')} />
+        </ol>
+        <h3 class="display h3">{tr('Mikä toimi jo valmiiksi', 'Things that already worked')}</h3>
+        <p>{tr('Sivuston sisältö oli enimmäkseen hyvin kirjoitettua, ja erinomaista sisältöä oli paljon. Tarvittiin vain sisällön järjestäminen johdonmukaisempaan rakenteeseen ja ehkä pientä kasvojenkohotusta joihinkin sisällön osiin.', 'The content was mostly well written, and there was a lot of excellent content. All that was needed was to reorganize it into a more coherent structure, and maybe give some parts a slight facelift.')}</p>
+        <p>{tr('Kävijöiltä oli myös vuosien varrella kerätty palautetta, josta sai hienoja nostolainauksia.', 'They had also gathered feedback from visitors over the years that made for some great pull quotes.')}</p>
+      </aside>
+    </div>
+    <div class="block block--line prose prose--wide">
+      <h3 class="display h3">{tr('Mitattua menestystä', 'Recorded success')}</h3>
+      <p>{tr('Pieni piikki vuoden 2012 lopussa on kohta, jossa uusi sivusto julkaistiin. Seuraavina vuosina näkyi selvää kasvua vuodesta toiseen, ja Majatalo sai paljon positiivista palautetta uudesta ilmeestä.', 'The little blip at the end of 2012 is the point where the new website was published. Clear year-over-year growth could be seen for the next few years, and the Inn received lots of positive feedback on the new look.')}</p>
+      <figure class="figure">
+        <img src={img('monthly-users.png')} width="1530" height="259" loading="lazy" alt={tr('Viivakaavio kuukausittaisista yksilöidyistä kävijöistä 2009–2019. Kävijöitä on vuonna 2010 noin 1 000 kuukaudessa ja uudistuksen jälkeen vuosina 2015–2018 noin 2 000–3 000. Helmikuussa 2017 käyrässä on noin 10 000 kävijän piikki.', 'Line chart of monthly unique visitors, 2009–2019. Around 1,000 visitors a month in 2010 and around 2,000–3,000 after the redesign in 2015–2018. In February 2017 there is a spike of about 10,000 visitors.')} />
+        <figcaption>{tr('Kaavio näyttää kuukausittaiset yksilöidyt kävijät vuosilta 2009–2019.', 'The chart shows monthly unique visitors from 2009 to 2019.')}</figcaption>
+      </figure>
+      <figure class="figure">
+        <img src={img('page-views.png')} width="1527" height="256" loading="lazy" alt={tr('Viivakaavio kuukausittaisista sivujen katselukerroista 2009–2019. Katselukertoja on koko jakson ajan noin 7 000–14 000 kuukaudessa. Helmikuussa 2017 käyrässä on noin 28 000 katselukerran piikki.', 'Line chart of monthly page views, 2009–2019. Around 7,000–14,000 page views a month throughout the period. In February 2017 there is a spike of about 28,000 page views.')} />
+        <figcaption>{tr('Kuten tämä sivujen katselukertojen kaavio näyttää, uskollisia kävijöitä oli paljon jo ennen sivuston uudistusta. Katselukerrat eivät muuttuneet yhtä rajusti kuin yksilöidyt kävijät, joten uskolliset tukijat ilmeisesti pysyivät uskollisina tukijoina. :)', 'As this page view chart shows, there were a lot of loyal visitors already before the website overhaul. The change in page views was not as drastic as the change in unique visitors, so apparently loyal supporters stayed loyal supporters. :)')}</figcaption>
+      </figure>
+      <p set:html={tr('<strong>Uutiskirjeen tilaajien osalta</strong> palautuvat viestit vähenivät normaalin tilaajapoistuman tasolle, kun listalta siivottiin vanhat osoitteet. Uskolliset tilaajat pysyivät, ja uusia tilaajia alkoi tihkua hiljalleen. Omistajat olivat tyytyväisiä siihen, että tällä kertaa listalla oli vain ihmisiä, jotka todella halusivat kuulla kuulumisia. Tilastojen mukaan peräti 60 % tilaajista avasi viestit sen sijaan, että olisi poistanut ne tai merkinnyt ne roskapostiksi. Nykyään harvinainen luku.', '<strong>As for newsletter subscribers</strong>, hard bounces fell to normal churn levels once the list was cleared of old addresses. The loyal subscribers stayed and new ones started to trickle in slowly. The owners were pleased to know that this time around the list included only people who really wanted to hear from them. According to the statistics, a whopping 60% of the subscribers actually opened the emails instead of deleting them or marking them as spam. A rare number these days.')} />
+    </div>
+  </Sheet>
+
+  <!-- Asiakaskokemus -->
+  <Sheet label={tr('Asiakaskokemus', 'Customer experience')}>
+    <img class="banner" src={img('the-inn-feeling.jpg')} alt={tr('Tunnelmakuva Majatalosta', 'The atmosphere at the Inn')} width="2284" height="690" loading="lazy" />
+    <div class="block">
+      <p class="label kicker">{tr('Varsinainen työ', 'The real work')}</p>
+      <h2 class="display h2" set:html={tr('Asiakas&shy;kokemuksen uudelleen&shy;suunnittelu', 'Re-engineering the customer experience')} />
+    </div>
+    <div class="split split--top">
+      <div class="prose">
+        <p>{tr('Kun osallistuin projektiin enemmän ja opin tuntemaan Majatalon tilanteen paremmin, tunsin kutsumusta tehdä muutakin kuin päivittää verkkosivut. Kävi ilmi, että apua tarvittiin monella eri alueella. Verkkosivusto oli vain jäävuoren huippu.', 'As I got more involved and got to know the situation at the Inn better, I felt a calling to do more than just update the website. As it happened, they needed help in a lot of different areas. The website was the tip of the iceberg.')}</p>
+        <p>{tr('Ensisilmäyksellä Majatalon tilanne saattoi vaikuttaa toivottomalta, ja tietyllä tavalla se todella olikin. Perustajia oli kohdannut henkilökohtainen tragedia, ja viime vuosina asiat olivat yksinkertaisesti alkaneet lipsua. Tiedät kyllä. Entropia. Se iskee lopulta jokaiseen.', 'At first glance, the situation of the Inn could seem desperate, and in some ways it truly was. The founders had suffered personal tragedy, and in recent years things had simply started to slip. You know. Entropy. It’ll get ya.')}</p>
+        <p set:html={tr('Ennen kuin lasken eteesi pitkän listan <em>Majatalon haasteita</em>, haluan kertoa, miksi paikan saaminen takaisin jaloilleen tuntui minusta niin tärkeältä. Ympäri maata oli tuhansia ihmisiä, joiden elämää Majatalo oli koskettanut, joissain tapauksissa jopa elämää muuttavalla tavalla. Tieto siitä, että Majatalo jatkaisi olemassaoloaan, oli heille tärkeä lohdun ja turvan lähde. Eräänlainen vakuutus masennusta tai epätoivoa vastaan.', 'Before laying the long list of <em>Challenges of the Inn</em> on you, I want to tell you why I felt getting this place back on its feet was vital. There were thousands of people around the country who had been touched by the Inn, in some cases in life-altering ways. Knowing that the Inn would continue to exist was, to them, a vital source of comfort and solace. A sort of insurance against depression or despair.')} />
+        <p>{tr('Oli liikuttavaa todistaa tätä hyvää voimaa. Aloin itsekin uskoa asiaan, ja yhteisön tarmo ja sitoutuminen inspiroivat minua syvästi.', 'It was touching to bear witness to this force for good. I came to believe in the cause myself and was deeply inspired by the vigor and commitment of this community.')}</p>
+        <p>{tr('Noh, lukuisten haastattelujen ja viikkojen omien havaintojen jälkeen minulle oli alkanut muodostua kuva Majatalon asiakaskokemuksen keskeisistä haasteista.', 'Aaanyway, after numerous interviews and weeks of personal inspection I had started to form a picture of the central challenges of the customer experience at the Inn.')}</p>
+        <p set:html={tr('<strong>Kaksi asiaa vaikutti asiakaskokemukseen merkittävästi:</strong> tilat (majoitus, oleskelu, juhlat, kurssit) sekä kohtaamiset Majatalon henkilökunnan ja asukkaiden kanssa. Koska suunniteltavaa ja rakennettavaa asiakastilaa oli paljon, tilojen muuttaminen vaati myös työnjaon muuttamista. Uudelleenjärjestely vaikutti moniin asiakaskohtaamisiin, kuten vastaanottoon, huoneiden siivoukseen, ruoan tarjoiluun ja ylipäätään siihen, että kaikki tärkeä tieto oli niin asukkaiden kuin vieraiden saatavilla.', '<strong>Two things affected the customer experience in a major way:</strong> the spaces (accommodation, lounging, festivities, courses) and interaction with the staff and residents of the Inn. As there was a lot of customer-facing space to design and build, transforming those spaces also required transforming the organization of labor. This reorganization affected many customer-facing situations, such as reception, cleaning the rooms, serving food, and generally having all important information available to residents and guests alike.')} />
+      </div>
+      <aside class="box box--plum">
+        <h3 class="label">{tr('Lukuisat sidosryhmät ja asiakaskokemuksen suunnittelu', 'Numerous stakeholders and customer experience design')}</h3>
+        <p>{tr('Mitä tahansa ongelmaa ratkaistessa piti aina ottaa askel taaksepäin ja miettiä, miten ratkaisu vaikuttaa kaikkiin eri sidosryhmiin. Yhdelle ryhmälle paras ratkaisu saattoi olla toiselle haitallinen.', 'While solving any problem, one always had to take a step back and consider: how will this affect all the different stakeholders? A solution that was optimal for one group might be detrimental to another.')}</p>
+        <p>{tr('Kuten olin oppinut verkkosivuprojektin aikana, Majatalon ”käyttäjät” olivat hyvin moninaisia. Siksi oli haastavaa luoda jokaiselle profiilille positiivinen asiakaskokemus vesittämättä ydinkonseptia (jota ilman paikkaa ei voisi olla olemassa) tai tekemättä siitä liian vaikeaa ylläpitää.', 'As I had learned during the website project, the “users” of the Inn were varied. This made it challenging to produce a positive experience for every profile without either watering down the core concept (without which the place could not exist) or making it too hard to maintain.')}</p>
+      </aside>
+    </div>
+
+    <p class="display centered-title"><span aria-hidden="true">↶</span>{tr('Asiakaskokemuksen keskeiset suunnitteluhaasteet', 'Key customer experience design challenges')}<span aria-hidden="true">↷</span></p>
+    <div class="cols2">
+      <div class="col">
+        <h3 class="display h3">{tr('Tilat', 'Spaces')}</h3>
+        <details class="acc"><summary>{tr('Tiloja ei ollut jaettu käytännöllisesti ja selkeästi', 'The premises had not been practically and clearly sectioned')}</summary>
+          <p>{tr('Yleisiä tiloja, majoitustiloja ja asuintiloja oli vaikea erottaa toisistaan. Siksi kävijöiden ja vapaaehtoisten oli vaikea tietää esimerkiksi, minne he saivat mennä tai mistä tietyt välineet löytyivät.', 'The public spaces, accommodation areas and residential areas were difficult to tell apart, which made it hard for visitors and volunteers to know where they were allowed to go or where to find certain equipment, for instance.')}</p>
+          <p>{tr('Yleiset tilat olisi pitänyt suunnitella vierailuun ja oleskeluun, ja majoitustilat olisi pitänyt erottaa selkeästi asukkaiden huoneista.', 'Public spaces should have been designed for visiting and lounging, and accommodation areas should have been clearly separated from the residents’ rooms.')}</p>
+        </details>
+        <details class="acc"><summary>{tr('Rakennuksista puuttuivat selkeät varastotilat… ja tavaraa oli yksinkertaisesti liikaa', 'The buildings lacked clear storage areas… and there was simply too much stuff')}</summary>
+          <p>{tr('Vuosien luottaminen lahjoitettuihin huonekaluihin ja välineisiin oli johtanut tilanteeseen, jossa jokainen huone, käytävä, nurkka ja sopukka oli täynnä tavaraa. Kukaan ei uskaltanut heittää pois vanhoja välineitä, vaikka ne tuskin enää toimivat.', 'Years of relying on hand-me-down furniture and equipment had led to a situation where every single room, hallway, nook and corner was full of stuff. No one dared to throw away old equipment, even if it was barely functioning.')}</p>
+          <p>{tr('Tilojen siivoaminen ja ylläpito oli tarpeettoman vaikeaa, koska vanhoja työkaluja, huonekaluja ja tavaroita oli siellä täällä miten sattui. Kukaan ei ajatellut tiloja käytettävyyden näkökulmasta.', 'Cleaning and maintaining the premises was harder than it should have been because old tools, furniture and items were strewn about haphazardly. No one was thinking about the spaces from a usability standpoint.')}</p>
+        </details>
+        <details class="acc"><summary>{tr('Tärkeimmät välineet olivat vanhoja, usein keskenään yhteensopimattomia tai vain vaikeasti löydettävissä', 'The most critical equipment was old, often mutually incompatible or just difficult to find')}</summary>
+          <p>{tr('Tämä vaikutti myös henkilökunnan ja asukkaiden haluun siivota, korjata ja järjestää asioita. Kun muutin Majataloon, löysin kahdeksan eri merkin pölynimuria, joista jokaiseen sopi eri pölypussi ja joista yksi toimi kunnolla.', 'This also affected the willingness of staff and residents to clean, fix and organize things. When I moved onto the premises, I found vacuum cleaners of eight different brands, each with a different dust bag, one of which functioned well.')}</p>
+          <p>{tr('Tämä johti myös resurssien tuhlaukseen, sillä uusia tavaroita ostettiin vain siksi, ettei kukaan löytänyt aiemmin ostettuja.', 'This resulted in wasted resources as well, as new items were bought simply because no one could locate the ones bought earlier.')}</p>
+        </details>
+        <details class="acc"><summary>{tr('Monissa tiloissa näkyi jo vakavia kulumisen merkkejä', 'Many spaces had started to show serious signs of wear and tear')}</summary>
+          <p>{tr('Koska Majatalo oli ollut ensimmäiset 20 toimintavuottaan jatkuvan taloudellisen paineen alla, monet majoitushuoneet olivat kuluneita ja monet huoltotilat huonossa kunnossa.', 'Because the Inn had faced constant financial pressure for the first 20 years of its existence, many accommodation rooms were worn down and many maintenance areas were in disrepair.')}</p>
+          <p>{tr('Asiakkailta oli alkanut tulla negatiivista palautetta. Vaikka he rakastivat Majatalon tehtävää ja henkeä, majoitushuoneiden ja oleskelutilojen kunto oli saanut heidät vierailemaan harvemmin.', 'Negative feedback had started to trickle in from customers. Even though they loved the mission and spirit of the Inn, the state of the accommodation rooms and lounging areas had caused them to visit less often.')}</p>
+        </details>
+      </div>
+      <div class="col">
+        <h3 class="display h3">{tr('Työnjako', 'Organization of labor')}</h3>
+        <details class="acc"><summary>{tr('Riittämättömät merkinnät ja työohjeet', 'Insufficient labeling and work instructions')}</summary>
+          <p>{tr('Dokumentaatiota ei ollut tarpeeksi, jotta asukkaiden ja vapaaehtoisten suuri vaihtuvuus olisi saatu hallintaan. Monet olemassa olevista ohjeista olivat vanhentuneita, ristiriitaisia tai epäjohdonmukaisia. Ohjeita oli yksinkertaisesti liikaa, mikä aiheutti ”ponnahdusikkunasokeutta”: ihmiset lakkasivat kiinnittämästä huomiota ohjeisiin ja merkintöihin. Vapaaehtoiset piti perehdyttää perustehtäviinkin, jotka hyvin suunniteltu, hyvin sijoitettu ja tarpeeksi lyhyt ohje olisi hoitanut.', 'There was insufficient documentation to counter the high turnover of residents and volunteers. Many of the existing instructions were obsolete, conflicting or inconsistent. There were simply too many instructions, causing “pop-up blindness”: people stopped paying attention to guides and labels. Volunteers had to be trained for even basic tasks that a well-designed, well-placed and short enough guide would have taken care of.')}</p>
+        </details>
+        <details class="acc"><summary>{tr('Tärkeitä päätöksiä ja linjauksia ei ollut dokumentoitu riittävästi', 'Major decisions and policies were insufficiently documented')}</summary>
+          <p>{tr('Uusilla työntekijöillä tai yhdistyksen jäsenillä ei ollut mitään keinoa ymmärtää, millaisia päätöksiä operatiivinen johto ja hallitus olivat aiemmin tehneet ja miksi. Tämä johti samojen virheiden toistamiseen, usein turhaan, vuosien varrella. ”Hiljainen tieto” oli omistajien ja entisten asukkaiden päissä, eikä missään muualla.', 'New staff or association members had no way to understand what kind of decisions the operational management and Board had made in the past and why. This led to mistakes being repeated over the years, often needlessly. “Silent knowledge” was to be found inside the heads of the owners and ex-residents, and nowhere else.')}</p>
+          <p>{tr('Tämä oli johtanut tiedostamattomaan ”selviytymisen” strategiaan ja energiaan ”kukoistamisen” sijaan. Monet ratkaisut olivat lyhytnäköisiä, ja aluksi tuntui mahdottomalta saada ihmiset näkemään valoa tunnelin päässä.', 'This had led to an unconscious strategy and energy of “surviving” instead of “thriving”. Many solutions were short-sighted, and at first it seemed impossible to get people to see the light at the end of the tunnel.')}</p>
+        </details>
+        <details class="acc"><summary>{tr('Heikko taloushallinto vaikeutti talouden seurantaa ja suunnittelua', 'Lackluster financial management made tracking and planning finances difficult')}</summary>
+          <p>{tr('Kirjanpito tehtiin paperilla, mikä teki kaikenlaisesta vertailevasta analyysistä äärimmäisen vaikeaa. Lisäksi, kuten maaseudulla on tyypillistä, suurin osa kaupasta oli tehty käteisellä ja ilman kuitteja. Tulolähteet olivat siis parhaita arvioita, jotka usein kirjattiin viikon tai kuukauden lopussa. Arvattuihin lukuihin perustuvassa liiketoiminnan analysoinnissa ei ollut paljon järkeä.', 'Bookkeeping was done on paper, which made any sort of comparative analysis extremely difficult. Additionally, as is typical for rural areas, most business had been done in cash and without receipts. Sources of income were thus best estimates, often documented at the end of the week or month. It didn’t make much sense to analyze the business based on guessed numbers.')}</p>
+          <p set:html={tr('Saatat ajatella, että näin pienellä organisaatiolla täytyy olla yksinkertainen liiketoimintamalli. Majoituksen, ruoan, vuokrien, kurssimaksujen ja lahjoitusten tulolähteiden lisäksi oli kuitenkin monta asiakasryhmää omine toimintoineen: kursseja, juhlia, vuosittaisia tapahtumia, B&amp;B-majoitusta, asumista ja niin edelleen.', 'You may be thinking: such a small organization must have a simple business model, right? But in addition to the income sources of accommodation, food, rent, course fees and donations, there were many client groups with their own activities: courses, social events, annual events, B&amp;B, residence and so on.')} />
+          <p>{tr('Jos halusimme kasvattaa tuloja, meidän piti ymmärtää, mistä raha tällä hetkellä tuli ja millaiseen toimintaan kannatti panostaa.', 'If we wanted to increase our income, we had to understand where the money currently came from and what type of activity to capitalize on.')}</p>
+          <p>{tr('No, onnea onnettomuudessa: aloitusvuoteni toiminnanjohtajana oli ensimmäinen vuosi, jolloin yhdistys joutui perimään ja tilittämään arvonlisäveroa palveluistaan. Yhtäkkiä jokainen maksutapahtuma piti dokumentoida. Ja niin astuivat kuvaan pilvipohjainen kirjanpito ja kunnolliset liiketoiminta-analyysit.', 'Well, in a “fortune within a misfortune”, as we say in Finnish, the year I started as General Manager was the first year the organization was obligated to charge and pay VAT on its services. Suddenly, every transaction had to be documented. Enter cloud-based accounting and proper business analyses!')}</p>
+        </details>
+        <details class="acc"><summary>{tr('Työntekijöitä ei ollut tarpeeksi', 'Not enough employees')}</summary>
+          <p>{tr('Majatalossa oli keskimäärin vain kaksi palkattua työntekijää (toiminnanjohtaja ja emäntä/yhteisövastaava), ja suurimman osan arjen askareista, kuten majoituksen, maksujen käsittelyn, pihatöiden ja keittiötöiden, hoitivat vapaaehtoiset. Siksi suurimmasta osasta paikan päällä tehtävästä työstä ei voinut odottaa ammattitaitoa tai ammattimaista asennetta. Tämä puolestaan tarkoitti, että työ piti suunnitella niin, että sen pystyi oppimaan ja tekemään vähemmälläkin osaamisella.', 'The Inn had, on average, only two paid staff (General Manager and Host/Community Manager), and the bulk of the everyday chores, such as accommodation, payment handling, yard work and kitchen work, was done by volunteers. This meant you could not expect professional skill or a professional attitude for most of the work done on the premises. This in turn meant that the work had to be designed so that it could be learned and done even with little experience.')}</p>
+        </details>
+        <details class="acc"><summary>{tr('Järjestyssääntöjä ei ollut kirjattu', 'The House Rules were not written down')}</summary>
+          <p>{tr('Vaikka tietty ”jokainen saa olla oma itsensä aina” -henki oli Majatalon tunnelman kulmakivi, kirjattujen sääntöjen täydellinen puuttuminen aiheutti epämukavuutta, kiusallisuutta ja hämmennystä niin vieraiden kuin asukkaiden keskuudessa.', 'Although a certain “everyone is allowed to be themselves at all times” air was a cornerstone of the Inn’s ambiance, a complete lack of written rules made for discomfort, awkwardness and confusion among guests and residents alike.')}</p>
+          <p>{tr('Pahinta oli, että ristiriitojen ratkaiseminen oli vaikeaa, kun mitään kirjattua, yhdessä allekirjoitettua ja hyväksyttyä ei ollut, mihin nojata. Ihmiset olivat aiheellisesti huolissaan siitä, että oikeutta jaettiin perustajien oikkujen mukaan. Tämä vaikutti selvästi työmoraaliin päivittäin.', 'Worst of all, conflict resolution was difficult when there was nothing written and mutually signed and accepted to lean on. People had valid concerns that justice was dealt on the whim of the founders. This clearly affected morale on a daily basis.')}</p>
+        </details>
+        <details class="acc"><summary>{tr('Päivittäistä työtä ei ollut järjestetty tehokkaasti', 'Daily work was not efficiently organized')}</summary>
+          <p>{tr('Ilman järjestelmällisyyttä ja läpinäkyvyyttä työkuorma jakautui epätasaisesti, ja yleensä sitä kantoivat kaksi tai kolme tunnollisinta vapaaehtoista. Tämä aiheutti turhaa uupumusta ja heikensi yhtä yhdistyksen perustehtävistä: tarjota kriisissä oleville ihmisille paikka levätä ja toipua.', 'Without organization and transparency, the workload was unevenly distributed and usually carried by the two or three most conscientious volunteers around. This caused undue exhaustion and undermined one of the core functions of the organization: to provide people in crisis with a place to rest and recuperate.')}</p>
+        </details>
+        <details class="acc"><summary>{tr('Majatalon sisäinen aikataulu ei ollut kenenkään nähtävillä tai jaettuna', 'The Inn’s internal schedule wasn’t visible to or shared with anyone')}</summary>
+          <p>{tr('Sitä pidettiin paperisessa kalenterissa, joka kulki yhden ihmisen mukana. Talon sisäiselle viestinnälle ja asukkaiden väliselle viestinnälle ei ollut muuta keinoa kuin tavata kasvokkain. Vaikka vapaaehtoiset olisivat halunneet ja pystyneet koordinoimaan työtä keskenään, heillä ei yksinkertaisesti ollut siihen välineitä.', 'It was held in a physical calendar and carried around by a single person. There was no way to communicate around the house and between the residents without actually meeting face to face. Even if the volunteers had wanted and been able to coordinate work between themselves, they simply didn’t have the tools for it.')}</p>
+        </details>
+      </div>
+    </div>
+
+    <p class="display centered-title"><span aria-hidden="true">↶</span>{tr('Vahvuudet, joita hyödynnettiin molemmilla osa-alueilla', 'Strengths to capitalize on in both areas')}<span aria-hidden="true">↷</span></p>
+    <div class="strengths">
+      <div class="strength">
+        <img src={img('huonetaulu.jpg')} alt={tr('Vastaanoton huonetaulu', 'The room board at reception')} width="1000" height="1424" loading="lazy" />
+        <div class="prose">
+          <p set:html={tr('<strong>Epätavallinen paikka mahdollistaa epätavalliset (luovat ja edulliset) ratkaisut.</strong> Paikan perustaja ei juuri välittänyt tavanomaisista toimintatavoista. Se antoi minulle tilaisuuden yhdistellä UX-suunnittelu- ja ongelmanratkaisutaitojani epätavallisilla tavoilla. Nautin todella ratkaisujen etsimisestä, ja osa niistä toimisi vain Ystävyyden Majatalossa.', '<strong>An unconventional place allows for unconventional (creative, inexpensive) solutions.</strong> The founder of the place didn’t really care about the conventional way of doing things. That gave me an opportunity to combine my UX design and problem-solving skills in unconventional ways. I thoroughly enjoyed finding solutions, some of which would only work at the Friendship Inn.')} />
+          <p>{tr('Vastaanotossa esimerkiksi teimme majoitushuoneiden pohjapiirroksen, huoneiden nimet ja senhetkisen majoitustilanteen vieraille näkyviksi. Kun vieras alkoi varata huonetta, hän pystyi valitsemaan huoneensa sijainnin, huoneen teeman tai minkä tahansa muun tekijän perusteella. Koska kummihuoneilla oli nimet, huoneet saivat persoonallisuutta. Tämä oli vain yksi Majatalon erikoisuuksista, joita hyödynsimme asiakaskokemuksessa.', 'At reception, for instance, we made the layout of the accommodation rooms, the room names and the current accommodation situation visible to guests. As they started to book a room, they could choose it based on location, room theme or any number of factors. Because the patron rooms were named, the rooms gained personality. This was just one of the quirks of the Inn that we capitalized on in the customer experience.')}</p>
+        </div>
+      </div>
+      <div class="strength">
+        <img src={img('piled-wood.jpg')} alt={tr('Pinottuja polttopuita', 'Stacked firewood')} width="757" height="756" loading="lazy" />
+        <div class="prose">
+          <p set:html={tr('<strong>Vahva yhteisöllisyys tarkoitti vankkaa tukea yhteisöltä sekä työn että rahoituksen muodossa.</strong> Pienistä arjen tehtävistä, kuten saunapuiden pilkkomisesta, suurempiin projekteihin, kuten tonnin painoisen betonilohkareen siirtämiseen, apua sai aina asukkailta tai laajemmalta yhteisöltä. Naapurit toivat traktoreitaan, kaivinkoneitaan ja kuorma-autojaan avuksi rakentamiseen ja pihatöihin. Joka vuosi eräs lahjoitti metsästään polttopuut talven yli, ja toinen auras pihatien lumimyräkän jälkeen. Oli tärkeää antaa takaisin yhteisölle ja pitää huolta näistä suhteista.', '<strong>A strong community ethos meant solid community support in the form of both labor and sponsorship.</strong> From small everyday tasks such as chopping wood for the sauna to larger projects like moving a one-ton concrete block, you could always count on help from the residents or the broader community. Neighbors brought their tractors, excavators and trucks to help with construction and landscaping. Every year one person donated firewood from their forest to carry us through the winter, and another plowed the driveway after heavy snowfall. It was important to give back to the community and take care of these relations.')} />
+        </div>
+      </div>
+      <div class="strength">
+        <img src={img('founder.jpg')} alt={tr('Majatalon perustaja', 'The founder of the Inn')} width="1000" height="842" loading="lazy" />
+        <div class="prose">
+          <p set:html={tr('<strong>Paikan aate ja visio olivat vahvoja perustajan ja kaikkien Majatalossa ja sen hyväksi työskennelleiden mielissä.</strong> Se teki kaikista sitkeämpiä vastoinkäymisissä ja kantoi yhdistyksen niiden aikojen yli, jolloin käytännön järjestelyt oli pahasti laiminlyöty. Tämä aatteeseen perustuva yrittäjähenki tarttui satunnaisiinkin kävijöihin. Juuri tämä henki sai ihmiset lahjoittamaan aikaansa ja rahaansa paikan pitämiseksi pystyssä jopa 1990-luvun laman yli.', '<strong>The ideology and vision of the place were strong in the founder’s mind and in the minds of all who worked at and for the Inn.</strong> It made everyone more resilient in the face of adversity and carried the organization through the times when practical arrangements were severely overlooked. This ideology-based entrepreneurial spirit was contagious even for casual visitors. It was this spirit that led people to donate their time and money to keep the place afloat even through the recession of the 1990s.')} />
+        </div>
+      </div>
+    </div>
+  </Sheet>
+
+  <!-- Ratkaisut: tilat -->
+  <Sheet label={tr('Ratkaisut: tilat', 'Solutions: spaces')}>
+    <div class="block">
+      <p class="label kicker">{tr('Ratkaisut', 'Solutions')}</p>
+      <h2 class="display h2">{tr('Tilat', 'Spaces')}</h2>
+    </div>
+    <div class="split split--top split--plan">
+      <div class="plan" data-swap-group>
+        <div class="toggle" role="group" aria-label={tr('Valitse vuosi', 'Choose a year')}>
+          {years.map((y, i) => (
+            <button type="button" data-swap-target="plan-image" data-src={img(`layout-inn-${y}.png`)} data-alt={`${planAlt} ${y}`} aria-pressed={i === 0 ? 'true' : 'false'}>{y}</button>
+          ))}
+        </div>
+        <img id="plan-image" src={img('layout-inn-2013.png')} alt={`${planAlt} 2013`} width="1555" height="2437" loading="lazy" />
+      </div>
+      <div class="prose">
+        <h3 class="display h3">{tr('Tilajako vuosien varrella', 'Space layout over the years')}</h3>
+        <ul class="legend">
+          <li><img src={img('star.svg')} alt="" width="16" height="16" />{tr('Asukkaan huone', 'Resident room')}</li>
+          <li><img src={img('heart.svg')} alt="" width="16" height="16" />{tr('Kummihuone', 'Patron room')}</li>
+          <li><img src={img('renovated.svg')} alt="" width="16" height="16" />{tr('Remontoitu', 'Renovated')}</li>
+          <li><img src={img('organized.svg')} alt="" width="16" height="16" /><Fragment set:html={tr('Kunnostettu <span class="muted">(enemmän kuin järjestetty)</span>', 'Upgraded <span class="muted">(more than organized)</span>')} /></li>
+        </ul>
+        <p>{tr('Tässä näet Majatalon tilajaon: 1600 m² jaettuna kolmeen rakennukseen vuosina 2013–2018. Voit liikkua ajassa eteen- ja taaksepäin napauttamalla tai klikkaamalla vuosilukuja ja nähdä, miten tilajako on muuttunut ja mitkä huoneet on remontoitu.', 'Here you can see the layout of the Inn grounds: 1,600 m² divided among three buildings from 2013 to 2018. You can jump back and forward in time by tapping or clicking the years and see how the layout has changed and which rooms have been renovated.')}</p>
+        <p>{tr('Suurimmat muutokset tapahtuivat vuodesta 2013 vuoteen 2014. Huoneet numeroitiin uudelleen, jotta oli helpompi viestiä selkeästi, mistä huoneesta oli kyse. Näet myös, miten asukkaat siirrettiin lähemmäs toisiaan, jotta alueet voitiin jakaa selkeämmin ja kalustaa ja sisustaa asukkaille, vieraille tai yleisiksi tiloiksi.', 'The biggest changes happened from 2013 to 2014. Rooms were renumbered so it was easier to communicate clearly which room someone was referring to. You can also see how residents were moved closer together so that areas could be more clearly sectioned, furnished and decorated for residents, guests or public use.')}</p>
+        <p>{tr('Huonekummiprojekti alkoi yhdellä huoneella vuonna 2013 ja laajeni nopeasti moniin muihin huoneisiin vuosina 2014 ja 2015. Uusi ryhmätila Sovinto avattiin vihdoin yleisölle vuonna 2017.', 'The Room Patron project started with one room in 2013 and quickly expanded to many more rooms in 2014 and 2015. The new group room, Sovinto, was finally opened to the public in 2017.')}</p>
+      </div>
+    </div>
+
+    <div class="split split--top block--line">
+      <div class="prose">
+        <h3 class="display h3">{tr('Kaikki alkaa vastaanotosta', 'Where it all begins: the reception')}</h3>
+        <p>{tr('Asiakaskokemuksen parantaminen alkoi ilmeisimmästä paikasta, josta lähes jokainen kävijä sidosryhmästä riippumatta tulee sisään: vastaanotosta.', 'In improving the customer experience, we started with the obvious entry point for pretty much any visitor, regardless of their stakeholder profile: the reception.')}</p>
+        <p>{tr('Kartoitimme päätehtävät, jotka muodostaisivat rungon palvelupolulle, jota halusin vastaanoton tukevan.', 'We mapped out the main tasks that would frame the service flow I wanted the reception to support.')}</p>
+        <ul class="bullets bullets--box">
+          <li>{tr('Majoitusprosessi', 'The accommodation process')}
+            <ul>
+              <li>{tr('Henkilötietojen kirjaaminen', 'Recording personal data')}</li>
+              <li>{tr('Liinavaatteiden jakaminen (vieraat pedasivat sänkynsä itse)', 'Giving out bed linen (guests made their own beds)')}</li>
+              <li>{tr('Vieraan perehdyttäminen paikkaan', 'Briefing the guest on the place')}</li>
+            </ul>
+          </li>
+          <li>{tr('Maksujen käsittely', 'Handling payments')}
+            <ul><li>{tr('Kortti, käteinen, kuitit ja laskut', 'Card, cash, receipts and invoices')}</li></ul>
+          </li>
+          <li>{tr('Varausten tekeminen', 'Making reservations')}</li>
+          <li>{tr('Muut toimistotyöt', 'Miscellaneous office work')}</li>
+          <li>{tr('Asukkaiden omat postilokerot', 'Personal mail slots for the residents')}</li>
+          <li>{tr('Lautapelien säilytys', 'Storing board games')}</li>
+          <li>{tr('Pöytäliinojen sekä juhla- ja tapahtumakoristeiden säilytys', 'Storing tablecloths and party and event decorations')}</li>
+        </ul>
+        <p>{tr('Tilaan suunnittelemani avoin huonekartta toimi täydellisesti. Aidossa Majatalon hengessä saapuvat vieraat pääsivät osallistumaan siihen, missä huoneessa he yöpyisivät, ja hahmottamaan samalla tilojen koon ja suunnat. Kartta tuntui aina herättävän keskustelua majoittajan ja ensimmäistä kertaa Majataloon saapuvan vieraan välillä. Vieraat huomasivat huonekummien huoneille antamat erikoiset nimet ja kyselivät niistä sen lisäksi, että kysyivät, mistä aamiainen löytyy tai missä sauna on.', 'The open room map I designed for the space ended up working perfectly. In proper Inn style, arriving guests could take part in deciding which room to stay in and also get a grasp of the size and orientation of the premises. The map always seemed to spark conversations between the host and a guest arriving at the Inn for the first time. Guests would see the special names the Room Patrons had given the rooms and ask about them, in addition to asking where to find breakfast or the sauna.')}</p>
+        <p>{tr('Vastaanottovirkailijoille (vuorotteleva rooli) dokumentoin vastaanottotyön eri osat ja listasin, mitä pitää ottaa huomioon, kun asiakkaalle annetaan huone ja käsitellään rahaa. Käytin samaa materiaalia, kun perehdytin uusia asukkaita tehtävään.', 'For the receptionists (a rotating role) I documented the various parts of the reception work and listed what to take into account when giving a customer a room and handling money. I used the very same material when training new residents for the task.')}</p>
+        <p class="photo-links">
+          {tr('Lisää kuvia vastaanotosta:', 'More photos of the reception:')}
+          {['reception-01.jpg', 'reception-02.jpg', 'reception-03.jpg', 'reception-04.jpg'].map((f, i) => (
+            <>
+              <a href={img(f)} data-fancybox="reception">{`${tr('Kuva', 'Photo')} ${i + 1}`}</a>{i < 3 ? ' · ' : ''}
+            </>
+          ))}
+        </p>
+      </div>
+      <figure class="ba ba--tall" data-swap-group>
+        <a href={img('reception.jpg')} data-fancybox="reception" class="zoom"><img id="reception-image" src={img('reception.jpg')} alt={tr('Vastaanotto muutoksen jälkeen', 'The reception after the change')} width="800" height="3000" loading="lazy" /></a>
+        <div class="toggle toggle--overlay" role="group" aria-label={tr('Näytä kuva', 'Show photo')}>
+          <button type="button" data-swap-target="reception-image" data-src={img('reception-before.jpg')} data-alt={tr('Vastaanotto ennen muutosta', 'The reception before the change')} aria-pressed="false">{tr('Ennen', 'Before')}</button>
+          <button type="button" data-swap-target="reception-image" data-src={img('reception.jpg')} data-alt={tr('Vastaanotto muutoksen jälkeen', 'The reception after the change')} aria-pressed="true">{tr('Jälkeen', 'After')}</button>
+        </div>
+      </figure>
+    </div>
+
+    <div class="block block--line prose prose--wide">
+      <h3 class="display h3">{tr('Muita merkittäviä muutoksia tiloihin', 'Other notable changes to the spaces')}</h3>
+      <p>{tr('Vuosien varrella teimme kymmeniä toimia parantaaksemme Majatalon palvelupolkua ja kokemusta kaikille sidosryhmille. Tässä ovat merkittävimmät muutokset:', 'Over the years we made dozens of efforts to improve the service flow and experience of the Inn for all stakeholders. Here are the most notable changes:')}</p>
+      <details class="acc"><summary>{tr('Tilojen jakaminen', 'Space sectioning')}</summary>
+        <div class="acc__media">
+          <a href={img('sectioning.jpg')} data-fancybox="changes" class="zoom"><img src={img('sectioning.jpg')} alt={tr('Asukkaiden tiloja erotettuna yleisistä tiloista', 'Resident spaces separated from the public spaces')} width="968" height="677" loading="lazy" /></a>
+          <p>{tr('Jaoin osan tiloista uudelleen pelkästään asukkaiden käyttöön lisätäkseni kodinomaisuutta ja turvallisuuden tunnetta, jonka halusimme jokaisen asukkaan kokevan Majatalossa asuessaan. Oli tiloja, joihin vain he saivat mennä, ja se auttoi heitä vetäytymään kunnolla omaan rauhaan, kun yleisten tilojen hälinä alkoi tuntua liialta. Samalla numeroin kaikki huoneet uudelleen, jotta huoneremonttien dokumentointi (ja kaikki huoneisiin liittyvä viestintä) olisi selkeämpää.', 'I re-sectioned parts of the grounds exclusively for resident use to increase the homelike feel and safety we wanted every resident to feel while living at the Inn. There were spaces where only they were allowed, and it helped them retreat to proper solitude when the hustle and bustle of the public spaces started to feel overwhelming. While I was at it, I renumbered all the rooms so that documenting room renovations (and any communication about the rooms) would be clearer.')}</p>
+        </div>
+      </details>
+      <details class="acc"><summary>{tr('Varastotilojen tyhjentäminen ja järjestäminen', 'Clearing out and organizing storage spaces')}</summary>
+        <div class="acc__media">
+          <a href={img('storage-spaces.jpg')} data-fancybox="changes" class="zoom"><img src={img('storage-spaces.jpg')} alt={tr('Järjestetty varastotila', 'An organized storage space')} width="1000" height="665" loading="lazy" /></a>
+          <p>{tr('Lahjoitettujen huonekalujen, kodinkoneiden, työkalujen ja muun tavaran tulo ja meno oli olennainen osa Majatalon elämää. Tavaraa virtasi jatkuvasti, ja sitä piti hallita, jottei jokainen vapaa nurkka täyttyisi vanhoilla ja käyttämättömillä välineillä. Suunnittelin Majataloon erilaisia varastotiloja ja varmistin, että asukkaat tunsivat tavaran säännöllisen kierron ja tiesivät, mistä erilaiset tavarat löytyvät. Varastotilojen suunnittelu ja hallinta oli yllättävän suuri osa työtäni Majatalossa.', 'The coming and going of hand-me-down furniture, appliances, tools and so on was part and parcel of life at the Inn. There was a constant flux of stuff that needed to be managed, lest every available corner be filled with old and unused equipment. I designed various storage spaces around the Inn and made sure that the residents knew the regular flow of stuff and where to find different kinds of things. Storage space design and management was a surprisingly big part of my job at the Inn.')}</p>
+        </div>
+      </details>
+      <details class="acc"><summary>{tr('Huonekummiprojekti', 'Room Patron project')}</summary>
+        <figure class="ba" data-swap-group>
+          <a href={img('vesihiisi.jpg')} data-fancybox="changes" class="zoom"><img id="vesihiisi-image" src={img('vesihiisi.jpg')} alt={tr('Vesihiisi-huone muutoksen jälkeen', 'The Vesihiisi room after the change')} width="1000" height="518" loading="lazy" /></a>
+          <div class="toggle toggle--overlay" role="group" aria-label={tr('Näytä kuva', 'Show photo')}>
+            <button type="button" data-swap-target="vesihiisi-image" data-src={img('vesihiisi-before.jpg')} data-alt={tr('Vesihiisi-huone ennen muutosta', 'The Vesihiisi room before the change')} aria-pressed="false">{tr('Ennen', 'Before')}</button>
+            <button type="button" data-swap-target="vesihiisi-image" data-src={img('vesihiisi.jpg')} data-alt={tr('Vesihiisi-huone muutoksen jälkeen', 'The Vesihiisi room after the change')} aria-pressed="true">{tr('Jälkeen', 'After')}</button>
+          </div>
+        </figure>
+        <p>{tr('Kesäisin kysyntää oli paljon, ja useampi huone tai vuodepaikka tarkoitti silloin enemmän tuloja. Eräänä juhannuksena keskustelu ystävän kanssa synnytti idean: mitä jos kutsuisimme Majatalon tuhannet ystävät ja fanit mukaan remontoimaan vierashuoneita? Sanat muuttuivat pian teoiksi, ja muutaman vuoden yhteisellä ponnistuksella kunnostimme suurimman osan majoitushuoneista ja lisäsimme huoneiden määrää 20:stä 24:ään. Vuodepaikkojen määrä kasvoi lähes kolmanneksella.', 'We had great demand during the summers, and more rooms or beds then meant more income. One Midsummer, a conversation with a friend sparked an idea: why don’t we invite the thousands of friends and fans of the Inn to take part in renovating the guest rooms? Words soon became action, and through great mutual effort over a few years, we upgraded most of the accommodation rooms and increased the number of rooms from 20 to 24. The bed count went up by almost one-third.')}</p>
+      </details>
+      <details class="acc"><summary>{tr('Uusi ryhmätila Sovinto', 'The new group space, Sovinto (“reconciliation”)')}</summary>
+        <figure class="ba" data-swap-group>
+          <a href={img('sovinto.jpg')} data-fancybox="changes" class="zoom"><img id="sovinto-image" src={img('sovinto.jpg')} alt={tr('Ryhmätila Sovinto muutoksen jälkeen', 'The Sovinto group space after the change')} width="1170" height="437" loading="lazy" /></a>
+          <div class="toggle toggle--overlay" role="group" aria-label={tr('Näytä kuva', 'Show photo')}>
+            <button type="button" data-swap-target="sovinto-image" data-src={img('sovinto-before.jpg')} data-alt={tr('Ryhmätila Sovinto ennen muutosta', 'The Sovinto group space before the change')} aria-pressed="false">{tr('Ennen', 'Before')}</button>
+            <button type="button" data-swap-target="sovinto-image" data-src={img('sovinto.jpg')} data-alt={tr('Ryhmätila Sovinto muutoksen jälkeen', 'The Sovinto group space after the change')} aria-pressed="true">{tr('Jälkeen', 'After')}</button>
+          </div>
+        </figure>
+        <p>{tr('Kesän sesonkia lukuun ottamatta talo oli aivan liian usein tyhjä tai puolityhjä. Kesän ulkopuolisten arkipäivien kysynnälle emme voineet paljon, mutta viikonloppuisin kysyntää oli melko paljon ympäri vuoden. Ryhmät olivat niin pieniä, että huoneita riitti yleensä kahdelle ryhmälle, mutta rajoittavana tekijänä oli ainoa ryhmätila.', 'Apart from the summer high season, the house was empty or half-empty way too often. We couldn’t do much about the demand on off-summer weekdays, but weekends had pretty high demand year-round. Groups were small enough that we usually had enough rooms for two groups, but the limiting factor was the single group space.')}</p>
+        <p>{tr('Suunnittelin ja rakensin Majatalon asukkaiden ja vapaaehtoisten avulla uuden kurssi- ja kokoushuoneen. Uusi tila yhdessä huonekummiprojektin kanssa mahdollisti kahden kurssin (ja jopa kaksinkertaisen määrän kurssilaisia) majoittamisen samanaikaisesti, mikä kasvatti vuotuista tulopotentiaalia merkittävästi.', 'I designed, and with the help of the Inn’s residents and volunteers built, a new course and meeting room. The new space, combined with the Room Patron project, allowed us to accommodate two courses (and up to double the course guests) simultaneously, significantly growing the annual revenue potential.')}</p>
+      </details>
+      <details class="acc"><summary>{tr('Uudet opasteet', 'New signage')}</summary>
+        <div class="acc__media">
+          <a href={img('signage.jpg')} data-fancybox="changes" class="zoom"><img src={img('signage.jpg')} alt={tr('Majatalon uusia opasteita', 'The Inn’s new signage')} width="1000" height="1334" loading="lazy" /></a>
+          <p>{tr('Suunnittelin uudet merkinnät ja opasteet Majatalon työtiloihin, vierashuoneisiin ja yleisiin tiloihin. Kunnolliset opasteet auttoivat vieraita suunnistamaan laajalla tontilla ja Majatalon välillä labyrinttimaisilla käytävillä. Kunnolliset merkinnät auttoivat henkilökuntaa löytämään etsimänsä, mikä teki työstä nopeampaa ja mukavampaa.', 'I designed new labels and signs for the working areas, guest rooms and public spaces of the Inn. Proper signage helped guests navigate the large grounds and sometimes labyrinthine corridors of the Inn. Proper labels helped staff find what they were looking for, making work faster and more enjoyable.')}</p>
+        </div>
+      </details>
+    </div>
+  </Sheet>
+
+  <!-- Ratkaisut: työnjako -->
+  <Sheet label={tr('Ratkaisut: työnjako', 'Solutions: labor')}>
+    <img class="banner" src={img('volunteering.jpg')} alt={tr('Vapaaehtoisia töissä Majatalossa', 'Volunteers at work at the Inn')} width="2500" height="627" loading="lazy" />
+    <div class="block">
+      <p class="label kicker">{tr('Ratkaisut', 'Solutions')}</p>
+      <h2 class="display h2">{tr('Työnjako', 'Organization of labor')}</h2>
+    </div>
+    <div class="block prose prose--wide block--flush">
+      <details class="acc"><summary>{tr('Teimme suuria muutoksia sisäiseen viestintään', 'We made big changes to internal communications')}</summary>
+        <div class="acc__media">
+          <a href={img('keittion-padi.jpg')} data-fancybox="worksplit" class="zoom"><img src={img('keittion-padi.jpg')} alt={tr('Keittiön yhteinen tabletti', 'The communal tablet in the kitchen')} width="500" height="774" loading="lazy" /></a>
+          <p>{tr('Otimme käyttöön talon aikataulun ja tilavarauskalenterin (Google Kalenteri), tehtävälistat (taulukot), ostoslistat (Wunderlist), kymmeniä ohjeita (Google Docs ja paperilla), WhatsApp-ryhmät (tiedotus kaikille kävijöille, asukkaille, kunnossapidolle ja johdolle) sekä viikkopalaverien asialistat, jotka olivat kaikkien tietokoneen tai älypuhelimen omistavien saatavilla. Hankimme myös yhteisen tabletin ja asensimme sen keittiöön, jossa asukkaat kävivät päivän mittaan useimmin. Näin tieto siitä, mitä milloinkin tapahtui, oli aina käden ulottuvilla.', 'We set up a house schedule and space reservation calendar (Google Calendar), task lists (spreadsheets), shopping lists (Wunderlist), dozens of guides (Google Docs and print), WhatsApp groups (info for all visitors, residents, maintenance and management) and weekly meeting agendas that were available to anyone with a computer or smartphone. We also procured a communal tablet and set it up in the kitchen, where residents most often visited during the day. This way information about what was happening at any given time was always at hand.')}</p>
+        </div>
+      </details>
+      <details class="acc"><summary>{tr('Järjestyssäännöt kirjattiin ensimmäistä kertaa – tietysti yhdessä', 'The House Rules were written down for the first time – communally, of course')}</summary>
+        <p set:html={tr('Yksi suurimmista ponnistuksistamme oli <a href="https://docs.google.com/document/d/1u5rbNq4HkRg9z6EGcDd-wm2KWVHh_jK2PWbqCuyurxI/edit" target="_blank" rel="noopener">yhteisön sääntöjen ja arvojen (lyhyemmin järjestyssääntöjen)</a> kirjoittaminen. Ne annettiin jokaiselle Majataloon saapuvalle uudelle asukkaalle. Asiakirja auttoi hallitsemaan odotuksia jo pakollisen kahden viikon koeajan aikana, ja jos ihminen päätti jäädä Majataloon (ja henkilökunta ja muut asukkaat hyväksyivät sen), se toimi myös viitekohtana aina, kun joku koki tulleensa kohdelluksi epäreilusti.', 'One of our biggest efforts was writing the <a href="https://docs.google.com/document/d/1u5rbNq4HkRg9z6EGcDd-wm2KWVHh_jK2PWbqCuyurxI/edit" target="_blank" rel="noopener">Community Rules and Values (House Rules for short)</a>, which were handed to every new resident arriving at the Inn. The document served to manage expectations already during the obligatory two-week trial period and, if the person decided to stay at the Inn (and staff and other residents approved), also as a reference point whenever anyone felt they were being treated unfairly.')} />
+        <p>{tr('Ensimmäisen luonnoksen kirjoitti yhdessä viisi asukasta, ja se esiteltiin kaikkien asukkaiden viikkopalaverissa. Sääntöihin tehtiin muutoksia aina, kun yhteisö koki niiden olevan epäreiluja tai epäselviä. Noin 1000 sanan ensimmäinen luonnos kasvoi vuosien mittaan 4000 sanan käsikirjaksi, joka antoi monivivahteisen kuvan elämästä Ystävyyden Majatalossa. Koimme, että asiakirja auttoi kaikkia uusia yhteisön jäseniä kotiutumaan ja samalla ymmärtämään Majatalon tarkoituksen ja sitoutumaan siihen.', 'The first draft was written communally by five residents and introduced in a weekly meeting with all residents. Amendments were made whenever the community felt that the rules were unfair or unclear. The first draft of about 1,000 words gradually grew over the years into a 4,000-word manual that gave a nuanced picture of life at the Friendship Inn. We felt that the document helped all new community members settle in while also understanding and committing to the purpose of the Inn.')}</p>
+      </details>
+      <details class="acc"><summary>{tr('Menot laitettiin suurennuslasin alle ja tehtiin strategisia investointeja', 'Expenditures were put under the magnifying glass and strategic investments made')}</summary>
+        <p set:html={tr('Monia turhia kuluja karsittiin, kuten vanhoja lankapuhelinliittymiä ja eri B&amp;B-markkinointisivustojen listausmaksuja. Aloimme ostaa mahdollisimman paljon tavaraa isoissa erissä ja vähensimme kauppareissuja. (Kävi ilmi, että 20 kilometriä suuntaansa viisi kertaa viikossa tekee yhteensä paljon rahaa.) Pidimme tarpeellisena investoida kunnolla tärkeimpiin hankintoihin, koska heikkolaatuisten välineiden ostaminen tai pelkkien lahjoitustavaroiden hyväksyminen saattoi tulla pitkällä aikavälillä kalliimmaksi. Uusi kirjanpitojärjestelmä auttoi paljon kulujen seurannassa ja talouden suunnittelussa. Näiden muutosten ansiosta pystyimme maksamaan pois 20 000 euron verovelan kahden ensimmäisen toiminnanjohtajavuoteni aikana.', 'Many superfluous expenses were cut, such as old landline contracts and listing fees on various B&amp;B marketing websites. We started buying as many things in bulk as we could and made fewer trips to the store. (Turns out 20 km one way, five trips a week, adds up to a lot of money.) We deemed it necessary to invest properly in the most crucial purchases, because buying subpar equipment or simply accepting hand-me-downs could cost more in the long run. The new accounting system went a long way in tracking expenses and planning our finances better. Thanks to these changes we were able to pay off a €20,000 tax debt during my first two years as General Manager.')} />
+      </details>
+      <details class="acc"><summary>{tr('Majatalon eri käyttäjäprofiileille kirjoitettiin sivukaupalla dokumentaatiota', 'Pages upon pages of documentation were written for the Inn’s different user profiles')}</summary>
+        <p>{tr('Säilytimme dokumentit Google Docsissa ja jaoimme ne asukkaiden, vapaaehtoisten, hallituksen jäsenten sekä Majatalon läheisten ystävien ja neuvonantajien kanssa. Kaikki saivat osallistua. Tavoitteena oli kerätä kokeneimpien asukkaiden ja ”alumnien” kartuttama hiljainen tieto ja tuoda se kaikkien saataville. Olisihan kaksinkertainen tragedia menettää äkillisen auto-onnettomuuden tai sydänkohtauksen takia rakkaan ystävän lisäksi kokonainen tietoaarre. Asioiden kirjaaminen oli myös tapa vakiinnuttaa Majatalon visiot, suunnitelmat, säännöt sekä yleinen tarkoitus ja viesti kaikille, myös meille itsellemme.', 'We housed these in Google Docs and shared them with residents, volunteers, Board members and close friends and advisors of the Inn. Everyone could contribute. The goal was to gather the “silent knowledge” accumulated by the most experienced residents and “alumni” and make it available to everyone. After all, losing a treasure trove of information in addition to a dear friend because of a sudden car crash or heart attack would be double the tragedy. Writing things down was also a way to solidify the visions, plans, rules and general purpose and message of the Inn for everyone, including ourselves.')}</p>
+      </details>
+      <details class="acc"><summary>{tr('Hallituksen kokoukset dokumentoitiin tarkemmin', 'Board meetings were documented in more detail')}</summary>
+        <p>{tr('Kirjasimme hallituksen kokousten pöytäkirjat yksityiskohtaisemmin. Liitimme mukaan tilastoja, jotka antoivat tehdyille päätöksille taustaa, ja tarvittaessa liitteitä. Asialistat kirjoitettiin nyt oikeasti etukäteen ja jaettiin hallituksen jäsenille ennen kokousta, jotta he pystyivät valmistautumaan. Tavoitteenamme oli läpinäkyvämpi ja informatiivisempi päätöksenteon historia tuleville hallituksen jäsenille ja työntekijöille.', 'We put more detail into the minutes of Board meetings. We included statistics to provide context for decisions, and attachments when necessary. Agendas were now actually written in advance and shared with Board members before the meeting, so they could prepare. Our aim was a more transparent and informative history of decision making for future Board and staff members.')}</p>
+      </details>
+    </div>
+  </Sheet>
+
+  <!-- Tulokset -->
+  <Sheet label={tr('Tulokset', 'Results')}>
+    <img class="banner" src={img('winter.jpg')} alt={tr('Majatalo talvella', 'The Inn in winter')} width="2500" height="618" loading="lazy" />
+    <div class="block">
+      <p class="label kicker">{tr('Yhteenveto', 'Wrapping up')}</p>
+      <h2 class="display h2">{tr('Tulokset', 'Results')}</h2>
+    </div>
+    <p class="display centered-title"><span aria-hidden="true">↶</span>{tr('Pohdintaa vuosien työn tuloksista', 'Some reflection on the results of our efforts over the years')}<span aria-hidden="true">↷</span></p>
+    <div class="cols2">
+      <div class="col prose">
+        <h3 class="display h3">{tr('Tilat', 'Spaces')}</h3>
+        <p>{tr('Vuosien aikana saimme paljon asiakaspalautetta tehdyistä parannuksista. Palaute oli valtaosin positiivista ja innostunutta.', 'Over the years we got a lot of customer feedback on the improvements. It was overwhelmingly positive and enthusiastic.')}</p>
+        <p>{tr('UI-suunnittelijana olen tottunut arvioimaan onnistumistani yleisön hiljaisuudella. Käyttäjät ovat hiljaa, kun he ovat tyytyväisiä, ja ääntä kuuluu vasta, kun jokin on vialla. En siksi odottanut saavani palautetta pienimmistäkin parannuksista. Jopa pienet suuntaopasteet ja lyhyet ohjeet, joita tein ympäri taloa, keräsivät kiitosta. Ihmiset arvostivat mikrotekstien positiivista asennetta ja huomasivat, että ohjeita oli juuri sopivasti: ei niin paljon, että ne olisivat uuvuttaneet, mutta tarpeeksi vastaamaan useimpiin kysymyksiin nopeasti.', 'As a UI designer I’m used to evaluating my success by the silence of the audience. Users are silent when content, and only speak up when something is wrong. So I didn’t expect to receive feedback for even the smallest improvements. Even the little direction signs and short guides I made around the house got exclamations of appreciation. People appreciated the positive attitude in the microcopy and noted that there was just the right amount of instruction: not so much that it’s overwhelming, and enough to answer most questions quickly.')}</p>
+        <p>{tr('Parannukset näkyivät selvimmin näissä asioissa:', 'The improvements were most noticeable in these areas:')}</p>
+        <ul class="bullets">
+          <li>{tr('Vastaanottoprosessi oli tehokkaampi ja mukavampi niin henkilökunnalle kuin asiakkaille.', 'The reception process was more efficient and more enjoyable for staff and customers alike.')}</li>
+          <li>{tr('Asiakkaat olivat rennompia ja sanoivat usein nukkuneensa parhaat yöunensa kuukausiin.', 'Customers were more relaxed and often said they got their best night’s sleep in months.')}</li>
+          <li>{tr('Asukkaat ja vapaaehtoiset olivat rennompia ja itsenäisempiä päätöksenteossa. Uusien jäsenten oli helpompi päästä kiinni Majatalon arkeen, koska dokumentaatiota oli runsaasti ja se oli perusteellista.', 'Residents and volunteers were more relaxed and more self-reliant in decision making. It was easier for new members to get into the everyday life of the Inn, as documentation was plentiful and thorough.')}</li>
+          <li>{tr('Palaavat kävijät yleistyivät. Useimmat kurssien ja tapahtumien järjestäjät palasivat Majataloon vuodesta toiseen, koska he kokivat paikan omakseen ja luottivat siihen.', 'Returning visitors became more common. Most course and event organizers came back to the Inn year after year, because they felt at home there and trusted the place.')}</li>
+        </ul>
+      </div>
+      <div class="col prose">
+        <h3 class="display h3">{tr('Työnjako', 'Organization of labor')}</h3>
+        <p>{tr('Majatalon väki – niin asukkaat kuin vapaaehtoiset – pystyi tekemään työnsä tehokkaammin. Tilojen jakaminen, työtilojen siivoaminen ja uudelleenjärjestely sekä välineiden parantaminen ympäri taloa tekivät työstä helpompaa ja mukavampaa.', 'The Inn’s people – residents and volunteers alike – were able to be more effective in their work. Sectioning the premises, cleaning and reorganizing the working areas, and improving equipment all around the house made work easier and more enjoyable.')}</p>
+        <p>{tr('Selvästi näki, että järjestyssäännöt olivat tehneet ihmisistä rennompia, varmempia ja itsenäisempiä työskentelemään talon askareissa. Yleensä väärinymmärryksistä syntyneitä ristiriitatilanteita oli helpompi ratkaista, kun kaikki tiesivät paremmin, mitä odottaa ja mitä ei.', 'One could clearly see that the House Rules had made people more relaxed, confident and self-reliant working around the house. It was easier to resolve conflicts, which usually arose from miscommunication, as everyone knew better what to expect and what not to.')}</p>
+        <p>{tr('Viikkopalaverit tuntuivat parantavan kaikkien Majatalossa asuvien (myös minun) vuorovaikutustaitoja, ja niillä oli tärkeä rooli siinä, että heikon itsetunnon tai heikkojen sosiaalisten taitojen asukkaat pystyivät (taas) olemaan tuottavia yhteiskunnan jäseniä.', 'The weekly meetings seemed to improve the soft skills of everyone living at the Inn (myself included) and played an important role in helping residents with low self-esteem or weak social skills become productive members of society (again).')}</p>
+      </div>
+    </div>
+
+    <ul class="quotes" aria-label={tr('Suosituksia', 'Recommendations')}>
+      {quotes.map((q, i) => (
+        <li class:list={['quote', { 'quote--plum': i === 1 }]}>
+          <span class="quote__mark" aria-hidden="true">”</span>
+          <blockquote>{q.text}</blockquote>
+          <div class="quote__person">
+            <img src={q.photo} alt="" width="56" height="56" loading="lazy" />
+            <p><strong>{q.name}</strong><br /><span class="quote__role">{q.role}</span></p>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <div class="block prose prose--wide">
+      <h3 class="display h3">{tr('Taloudelliset tulokset', 'Financial results')}</h3>
+      <p>{tr('Puhutaan rahasta. Paikan talouden todellisia muutoksia on vaikea näyttää, koska se koostuu kahdesta organisaatiosta (yhdistyksestä ja asunto-osakeyhtiöstä), jotka kietoutuvat tiiviisti toisiinsa. Liiketoiminnan kasvattaminen olisi suhteellisen suoraviivaista, mutta vapaaehtoistyöhön ja lahjoituksiin perustuva voittoa tavoittelematon yhdistys asettaa kasvustrategioille rajoja.', 'Let’s talk money. It’s hard to show the real changes in the finances of the place because it consists of two organizations (the non-profit association and the housing company) that are intimately intertwined. Growing a business would be relatively straightforward, but a non-profit based on volunteer work and donations places some limits on growth strategies.')}</p>
+      <p>{tr('Olen silti ylpeä siitä, että saavutimme todellisia tuloksia. Katsotaan lähtötilannetta: vuonna 2011 molemmat organisaatiot olivat konkurssin partaalla. Sanoa, että kirjanpito oli hoidettu huonosti, olisi rankkaa vähättelyä. Jopa erittäin taitavan ystävän avun jälkeen verovelkaa oli 20 000 euroa, mikä oli tuolloin 25 % vuotuisesta liikevaihdosta. Asunto-osakeyhtiön vuokria oli maksamatta noin 15 000 euron edestä. Palkat olivat myöhässä, ja velkaa oli kertynyt muutama tuhat euroa.', 'I am still proud to say that some real feats were achieved. Let’s look at the outset: in 2011 both organizations were on the verge of bankruptcy. To say that bookkeeping had been done badly would be a gross understatement. Even after help from a very talented friend the tax debt stood at €20,000, which was 25% of the annual revenue at the time. About €15,000 of rent to the housing company was overdue. Salaries had been delayed, and that debt was up to a few thousand euros.')}</p>
+      <p>{tr('Käytännössä yhdistyksen toimintaa oli pidetty pystyssä myymällä joka vuosi sen omistamia asunto-osakeyhtiön osakkeita. Yhdistys ei ollut koskaan ollut kannattava, eikä se ollut lähelläkään nollatulosta lähiaikoina. Oli vain ajan kysymys, milloin rahat loppuisivat kokonaan.', 'Essentially the association had been kept afloat by selling some of its shares in the housing company every year. It had never been profitable, and it wasn’t even close to breaking even anytime soon. It was only a matter of time before the money ran out completely.')}</p>
+      <p set:html={tr('Tilanne vaikutti siis, öh, hieman toivottomalta. Ja silti pystyimme kasvattamaan tuloja noin 5 % vuodessa, maksamaan vuokrat (velkoineen) asunto-osakeyhtiölle, saamaan palkat ajan tasalle ja maksamaan verovelan pois kahden ensimmäisen vuoden aikana. Tämä onnistui paitsi tuloja kasvattamalla myös <em>karsimalla turhia kuluja rajusti</em>. Vuoteen 2017 mennessä vuositulot olivat kasvaneet 20 000 eurolla 120 000 euroon ja kattoivat kaikki kulut. Pääsimme vihdoin nollatulokseen ja maksoimme samalla velkoja pois.', 'So the situation seemed, uh, a bit desperate. And yet, we were able to grow the income by about 5% a year, pay rents (with debts) to the housing company, get up to speed on salaries and pay off the tax debt within the first two years. This was done not only by growing the revenue, but by <em>cutting redundant expenses drastically</em>. By 2017 the annual income had grown by €20,000 to €120,000, covering all expenses. We were finally breaking even while paying off debts.')} />
+      <p>{tr('Ja asunto-osakeyhtiöllä oli vihdoin rahaa tehdä kauan kaivattuja remontteja tiloissa. (Arvioin tosin, että seuraavan kymmenen vuoden aikana tarvitaan vielä 150 000–200 000 euron investoinnit perustuksiin, putkiin, suihkuihin ja yleisiin wc-tiloihin, viemäröintiin, kattoon, ikkunoihin, keittiöremonttiin ja muihin kohteisiin.)', 'And the housing company finally had the funds to make long-needed renovations around the premises. (Though I estimate that an additional €150,000–200,000 of investment will be needed over the next ten years for the foundations, pipes, showers and public toilets, sewage system, roof, windows, kitchen overhaul and other targets.)')}</p>
+    </div>
+
+    <div class="block block--line">
+      <h3 class="display h3">{tr('Muita tilastoja', 'Other statistics')}</h3>
+      <div class="table-wrap" tabindex="0" role="region" aria-label={tr('Tilastot 2013–2017', 'Statistics 2013–2017')}>
+        <table class="stats">
+          <thead>
+            <tr>
+              <th scope="col"><span class="visually-hidden">{tr('Mittari', 'Metric')}</span></th>
+              {['2013', '2014', '2015', '2016', '2017'].map((y) => <th scope="col">{y}</th>)}
+              <th scope="col"><Fragment set:html={tr('Kokonais&shy;muutos', 'Total change')} /></th>
+            </tr>
+          </thead>
+          <tbody>
+            {stats.map((s) => (
+              <tr>
+                <th scope="row">{s.label}</th>
+                {s.values.map((v) => <td>{num(v)}</td>)}
+                <td class="stats__total">{num(s.total)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <dl class="stat-notes">
+        {statNotes.map((n) => (
+          <div>
+            <dt class="label">{n.year}</dt>
+            {n.notes.map((t) => <dd>{t}</dd>)}
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="block block--line">
+      <h3 class="display h3">{tr('Itsereflektio ja opit', 'Self-reflection and learning')}</h3>
+      <ul class="learned">
+        <li>
+          <img src={img('survey.svg')} alt="" width="64" height="64" loading="lazy" />
+          <p set:html={tr('Luotin enimmäkseen omiin havaintoihini ja intuitiooni asiakkaiden käyttäytymisestä. Olisin voinut tehdä <strong>järjestelmällisempiä asiakaskyselyjä</strong> joko verkkolomakkeilla tai paperisilla palautelomakkeilla tietyissä Majatalon tiloissa.', 'I relied mostly on my own observations and intuition about customer behavior. I could have done more <strong>systematic customer surveys</strong>, either through web forms or as paper feedback forms in specific areas of the Inn.')} />
+        </li>
+        <li>
+          <img src={img('hiring.svg')} alt="" width="64" height="64" loading="lazy" />
+          <p set:html={tr('Vaikka saavutimme taloudellisen vakauden haastavassa tilanteessa, koin, että olisin voinut tehdä enemmän pitkän aikavälin ratkaisujen eteen yhteen perusongelmaan: <strong>palkattua henkilökuntaa ei ollut tarpeeksi</strong>. Yksi tapa rahoittaa lisähenkilökuntaa olisi ollut hintojen nostaminen. Sitä oli lopulta vaikea myydä hallitukselle, jolla oli vahvoja aatteellisia tavoitteita yhdistykselle. Tämän vuoksi lankesin ehdottomasti suomalaiseen ”kyllä minä tämän itse hoidan” -ajatteluun, ja uskon, että se <em>kavensi näkökulmaani</em>. (Voin kuitenkin iloisena kertoa, että pohjatyö, jonka tein toiminnan rajojen näkyväksi tekemiseksi uusien raportointikäytäntöjen avulla, auttoi vuoden 2018 hallitusta päättämään hintojen huomattavasta tarkistamisesta vuoden 2019 alusta.)', 'In spite of reaching financial stability in a challenging situation, I felt I could have done more for long-term solutions to one fundamental problem: <strong>not enough paid staff</strong>. One way to finance more staff would have been to raise prices, which ultimately proved a challenging thing to sell to a Board with strong ideological goals for the organization. Because of this, I definitely fell into the Finnish mentality of “I can handle this myself”, and I think that <em>narrowed my perspective</em>. (However, I can happily report that the groundwork I laid to make the operational limits more visible through new reporting practices helped the Board of 2018 agree to adjust prices considerably from the start of 2019.)')} />
+        </li>
+        <li>
+          <img src={img('planning.svg')} alt="" width="64" height="64" loading="lazy" />
+          <p set:html={tr('Kaventuneen näkökulmani takia en pystynyt keskittymään <strong>ennakoivaan suunnitteluun</strong> niin paljon kuin olisin halunnut. Sen sijaan käytin suurimman osan ajastani johtamiseen ja niin sanotusti ”kädet savessa” -työhön. (No, joskus ihan kirjaimellisesti. Kaivoin paljon.)', 'Because of my narrowed perspective I couldn’t concentrate as much as I had wanted on <strong>planning ahead</strong>. Instead I spent most of my time on managing and on the “hands in the mud” part, so to speak. (Well, sometimes literally. I did a lot of digging!)')} />
+        </li>
+      </ul>
+    </div>
+  </Sheet>
+
+  <!-- Luovutus -->
+  <Sheet label={tr('Jatko', 'What came next')}>
+    <img class="banner" src={img('patron-rooms.jpg')} alt={tr('Huonekummien remontoimia huoneita', 'Rooms renovated by the Room Patrons')} width="2500" height="774" loading="lazy" />
+    <div class="block prose">
+      <h2 class="display h2">{tr('Sydämen asian luovuttaminen eteenpäin', 'Handing over the labor of love')}</h2>
+      <p>{tr('Vuoden 2016 puolivälissä aloin tuntea, että työni Majatalossa saattoi olla tehty. Suurin osa huoneista oli remontoitu, talous oli vakautettu, dokumentaatio oli hyvässä kunnossa ja yhteisö näytti voivan hyvin. Oli aika alkaa etsiä seuraavaa seikkailua.', 'In mid-2016 I started to feel like my work at the Inn might be done. Most of the rooms were renovated, the finances were stabilized, documentation was in good condition and the community seemed to thrive. It was time to start looking for the next adventure.')}</p>
+      <p>{tr('Mutta miten lähteä kaatamatta aaltoa, jolla paikka nyt surffasi? Yksi suurimmista tavoitteistani oli aina auttaa Majataloa muuttumaan instituutioksi, eikä instituutio saa koskaan nojata yhteen ihmiseen. Sen pitää nojata ihmisyhteisön rakkauteen ja työhön. Onneksi tässä kohtaa kova työni Majatalon prosessien läpinäkyvyyden ja työmme dokumentoinnin eteen alkoi kantaa hedelmää.', 'But how to leave without crashing the wave the place was now surfing on? One of my biggest aims was always to help the Inn become an institution, and an institution should never lean on one individual. It should lean on the love and effort of a community of people. Fortunately, this was where my hard work on making the Inn’s processes transparent and documenting our work started to pay off.')}</p>
+      <p>{tr('Kerroin hallitukselle suunnitelmistani hyvissä ajoin. Kahdessa kuukaudessa laadimme strategian uuden toiminnanjohtajan rekrytoimiseksi tilalleni. Helmikuussa 2017 julkaisimme työpaikkailmoituksen, ja se otettiin vastaan suurella kiinnostuksella ja hälinällä. Majatalon verkkotilastoissa näkyy tuolle kuukaudelle valtava piikki (+7500 [+300 %] kävijää, +15 000 [+150 %] sivun katselukertaa), sillä ilmoitus levisi Majatalon laajan tukiverkoston ansiosta melkoisesti.', 'I let the Board know about my plans way ahead of time. In two months we laid out a strategy for hiring a new General Manager to replace me. In February 2017 we posted the job ad, and it was received with great interest and hubbub. The Inn’s web statistics show a huge spike for that month (+7,500 [+300%] visitors, +15,000 [+150%] page views), since the post went somewhat viral thanks to the Inn’s extended support network.')}</p>
+      <p>{tr('Noin kahdeksan kuukautta sen jälkeen, kun kerroin hallitukselle lähtöaikeistani, meillä oli uusi toiminnanjohtaja. Jäin Majataloon vielä kolmeksi kuukaudeksi mentoroimaan seuraajaani, mikä oli paljon helpompaa edellisten vuosien laajan dokumentaation ja pohjatyön ansiosta. Sen jälkeen jatkoin osa-aikaisesti vielä seitsemän kuukautta. Kävin paikalla pari päivää viikossa varmistamassa, että kaikki sujui, ja viimeistelin muutaman viimeisen remonttiprojektin. Kirjoittaessani tätä vuoden 2019 alussa tuen edelleen etänä WhatsAppin kautta, kun kysymyksiä tai uusia tilanteita tulee vastaan.', 'About eight months after I told the Board about my plan to leave, we had a new General Manager in place. I stayed at the Inn for another three months mentoring my successor, which was made so much easier by the extensive documentation and groundwork of the previous years. After that, I stayed on part-time for another seven months, visiting a couple of days a week to make sure everything was running smoothly and finishing a few last renovation projects. At the time of writing this, in early 2019, I still provide long-distance support via WhatsApp when questions or new situations arise.')}</p>
+
+      <h3 class="display h3">{tr('P.S.', 'P.S.')}</h3>
+      <p>{tr('Viiden vuoden pestiin kuuluu tietysti paljon enemmän kuin mitä olen näiden viiden otsikon alle kirjoittanut. Jotta tämä työnäyte pysyisi hallittavana, jouduin jättämään pois monia isompia ja pienempiä asioita. Toiminnanjohtajan työhön kuuluu kuitenkin paljon tylsiä asioita, jotka eivät kiinnosta ketään. :D Tässä muutamia asioita, jotka jätin raportistani pois:', 'A five-year stint of course involves much more than I have expressed under these five headings. To keep this case study manageable I had to leave out many bigger and smaller things. Being a General Manager, after all, involves a lot of tedious business that no one is interested in. :D Here are some things I left out of my report:')}</p>
+      <ul class="bullets">
+        <li>{tr('Kunnan viranomaisten edellyttämät muutokset (paloturvallisuus-, terveys- ja hygienia-, ympäristö- ja rakennusmääräykset)', 'Changes mandated by local officials (fire safety, health and hygiene, environmental and construction regulations)')}</li>
+        <li>{tr('Kaikki muutokset, jotka arvonlisäveroraportointi, uusi kirjanpitojärjestelmä sekä osakkeiden ja osakasluettelon tarkistaminen ja päivittäminen toivat mukanaan', 'All the changes brought on by VAT reporting, the new accounting system, and checking and updating the shares and shareholder list')}</li>
+        <li>{tr('Sadat pienet remontti-, siivous- ja rakennusprojektit sisällä ja ulkona', 'Hundreds of little renovation, cleaning and construction projects inside and out')}</li>
+        <li>{tr('Lukemattomat pienet graafiset tehtävät osakekirjoista käyntikortteihin ja esitteisiin', 'Countless small graphic design tasks, from share certificates to business cards and brochures')}</li>
+      </ul>
+      <p set:html={tr('<strong>Jos haluat kuulla näistä lisää, kerron niistä mielelläni kasvokkain.</strong>', '<strong>If you are interested in hearing more about any of these, I will gladly talk about them face to face.</strong>')} />
+
+      <h3 class="display h3">{tr('Keskeneräiset unelmat', 'Unfinished dreams')}</h3>
+      <p>{tr('Sitten on vielä keskeneräiset projektit ja tulevaisuuden suunnitelmat, jotka seuraajani otti hoitaakseen. Isoja suunnitelmia oli monia, joiden toteuttamiseen en vain vielä ehtinyt.', 'Then there are the unfinished projects and future plans that the new General Manager took on. There were many big plans that I just didn’t have time to carry out yet.')}</p>
+      <figure class="figure">
+        <img src={img('kitchen-plans.jpg')} alt={tr('Keittiön pohjapiirrossuunnitelma', 'Kitchen layout plan')} width="700" height="477" loading="lazy" />
+      </figure>
+      <p>{tr('Yksi esimerkki on varojen kerääminen Majatalon sydämen, yhteisen keittiön, remonttiin. Tein pohjapiirroksia ja suunnitelmia, joissa työnkulut oli optimoitu tälle ainutlaatuiselle, voittoa tavoittelemattoman yhteisön kodinomaiselle puoliammattimaiselle keittiölle, joka eroaa tavallisista koti- tai ravintolakeittiöistä. Mutta noh, ehkä joskus tulevaisuudessa ;)', 'One example is raising the funds to overhaul the heart of the Inn, the communal kitchen. I made layout plans and designs with optimized workflows for this unique non-profit, homelike, semi-industrial kitchen that differs from more conventional home or restaurant kitchens. But ah well, maybe one day in the future ;)')}</p>
+    </div>
+    <ul class="gallery">
+      {Array.from({ length: 10 }, (_, i) => String(i + 1).padStart(2, '0')).map((n) => (
+        <li><a href={img(`loppukuva-${n}.jpg`)} data-fancybox="gallery" class="zoom" aria-label={`${tr('Avaa kuva', 'Open photo')} ${Number(n)} / 10`}><img src={img(`loppukuva-${n}.jpg`)} alt="" width="900" height="1160" loading="lazy" /></a></li>
+      ))}
+    </ul>
+    <p class="credits" set:html={tr('Kiitos monista tämän työnäytteen kuvista kuuluu <a href="https://www.flickr.com/photos/-virta-" target="_blank" rel="noopener">Frans Ojalalle</a> ja <a href="https://www.instagram.com/give.wave/" target="_blank" rel="noopener">Anna Aallolle</a>.', 'Credit for many of the photos in this case study goes to <a href="https://www.flickr.com/photos/-virta-" target="_blank" rel="noopener">Frans Ojala</a> and <a href="https://www.instagram.com/give.wave/" target="_blank" rel="noopener">Anna Aalto</a>.')} />
+  </Sheet>
+
+  <ContactSheet />
+</PortfolioLayout>
+
+<script>
+  // Image swap toggles (floor plan years, before/after photos).
+  document.querySelectorAll<HTMLButtonElement>('[data-swap-target]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.swapTarget!) as HTMLImageElement | null;
+      if (!target || !btn.dataset.src) return;
+      target.src = btn.dataset.src;
+      target.alt = btn.dataset.alt ?? '';
+      // Keep the lightbox link in sync with the visible image
+      const link = target.closest<HTMLAnchorElement>('a[data-fancybox]');
+      if (link) link.href = btn.dataset.src;
+      const group = btn.closest('[data-swap-group]');
+      group?.querySelectorAll('[data-swap-target]').forEach((b) =>
+        b.setAttribute('aria-pressed', String(b === btn)),
+      );
+    });
+  });
+</script>
+
+<style>
+  /* Images that open in fancyBox */
+  .zoom { display: block; cursor: zoom-in; }
+  .zoom img { transition: opacity 0.15s ease; }
+  .zoom:hover img { opacity: 0.9; }
+  .zoom:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+
+  /* Shared case-page bits */
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 120px var(--pad) 48px;
+    border-bottom: var(--line);
+  }
+  .intro__num { color: var(--plum); }
+  .intro__title { font-size: clamp(48px, 9vw, 128px); line-height: 0.92; color: var(--orange); }
+  .intro__lead { display: flex; flex-direction: column; gap: 16px; max-width: 760px; font-size: 19px; line-height: 30px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags li { font-size: 16px; line-height: 1.2; padding: 7px 14px; border: var(--line); border-radius: 999px; }
+
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .facts__col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 32px var(--pad);
+    border-right: var(--line);
+    line-height: 26px;
+  }
+  .facts__col:last-child { border-right: none; }
+  .facts__col .label { color: var(--plum); }
+
+  /* Layout blocks */
+  .banner { display: block; width: 100%; height: auto; border-bottom: var(--line); }
+  .block { padding: 40px var(--pad); }
+  .block--flush { padding-top: 0; }
+  .block--line { border-top: var(--line); }
+  .kicker { color: var(--plum); margin-bottom: 8px; }
+  .h2 { font-size: clamp(36px, 5vw, 64px); line-height: 1; margin-bottom: 8px; }
+  .h3 { font-size: 26px; letter-spacing: -0.01em; line-height: 1.1; margin: 8px 0 4px; }
+
+  .prose { display: flex; flex-direction: column; gap: 16px; line-height: 28px; font-size: 17px; overflow-wrap: break-word; }
+  .prose > * { max-width: 720px; }
+  .prose--wide > * { max-width: 960px; }
+  .prose :global(a), .side :global(a), .figure a, .photo-links a, .credits :global(a), .acc :global(a) { color: var(--plum); }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 48px;
+    padding: 40px var(--pad);
+    align-items: start;
+  }
+  .split--top { padding-top: 0; }
+  .split.block--line { padding-top: 40px; }
+  .split--plan { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+
+  .box { padding: 28px; display: flex; flex-direction: column; gap: 14px; line-height: 26px; }
+  .box--plum { background: var(--plum); color: var(--paper); }
+  .box--plum .label { color: var(--plum-soft); }
+
+  .side { display: flex; flex-direction: column; gap: 16px; line-height: 26px; }
+  .numbered { counter-reset: n; display: flex; flex-direction: column; gap: 12px; }
+  .numbered li {
+    counter-increment: n;
+    position: relative;
+    padding: 16px 16px 16px 60px;
+    border: var(--line);
+  }
+  .numbered li::before {
+    content: counter(n, decimal-leading-zero);
+    position: absolute;
+    left: 16px;
+    top: 14px;
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--orange);
+  }
+
+  .centered-title {
+    text-align: center;
+    font-size: clamp(22px, 3vw, 34px);
+    line-height: 1.1;
+    padding: 32px var(--pad);
+    border-top: var(--line);
+    border-bottom: var(--line);
+  }
+  .centered-title span { color: var(--plum); }
+
+  .cols2 { display: grid; grid-template-columns: 1fr 1fr; }
+  .col { display: flex; flex-direction: column; gap: 12px; padding: 32px var(--pad); }
+  .col:first-child { border-right: var(--line); }
+
+  .bullets { display: flex; flex-direction: column; gap: 8px; line-height: 26px; }
+  .bullets > li { position: relative; padding-left: 22px; }
+  .bullets > li::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 10px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--orange);
+  }
+  .bullets ul { margin-top: 6px; display: flex; flex-direction: column; gap: 4px; color: var(--muted); }
+  .bullets ul li::before { content: '– '; }
+  .bullets--box { padding: 24px; background: var(--page); }
+
+  .figure { display: flex; flex-direction: column; gap: 8px; }
+  .figure img { display: block; width: 100%; height: auto; border: var(--line); }
+  .figure--plain img { border: none; }
+  .figure figcaption { font-size: 16px; line-height: 24px; color: var(--muted); }
+
+  /* Accordions */
+  .acc { border-top: var(--line); }
+  .acc:last-child { border-bottom: var(--line); }
+  .acc summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    font-weight: 700;
+    line-height: 26px;
+  }
+  .acc summary::-webkit-details-marker { display: none; }
+  .acc summary::after {
+    content: '+';
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--orange);
+    border-radius: 50%;
+    color: var(--orange);
+    font-size: 20px;
+    line-height: 1;
+  }
+  .acc[open] summary::after { content: '−'; background: var(--orange); color: var(--paper); }
+  .acc summary:hover { color: var(--plum); }
+  .acc > p, .acc > .acc__media, .acc > .ba { margin-bottom: 16px; }
+  .acc > p { line-height: 28px; max-width: 760px; }
+  .acc__media { display: grid; grid-template-columns: 240px 1fr; gap: 24px; align-items: start; line-height: 28px; }
+  .acc__media img { width: 100%; height: auto; display: block; }
+
+  /* Strengths */
+  .strengths { display: flex; flex-direction: column; }
+  .strength {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 40px;
+    padding: 32px var(--pad);
+    border-bottom: var(--line);
+    align-items: start;
+  }
+  .strength:last-child { border-bottom: none; }
+  .strength img { width: 100%; height: auto; display: block; }
+
+  /* Image toggles */
+  .toggle { display: flex; flex-wrap: wrap; gap: 6px; }
+  .toggle button {
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border: 1px solid var(--plum);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--plum);
+    cursor: pointer;
+  }
+  .toggle button:hover { background: var(--plum-soft); }
+  .toggle button[aria-pressed='true'] { background: var(--plum); color: var(--paper); }
+  .toggle button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+  .plan { display: flex; flex-direction: column; gap: 16px; }
+  .plan img { width: 100%; height: auto; display: block; border: var(--line); }
+  .legend { display: flex; flex-direction: column; gap: 6px; }
+  .legend li { display: flex; align-items: center; gap: 10px; }
+
+  .ba { position: relative; }
+  .ba img { width: 100%; height: auto; display: block; }
+  .toggle--overlay { position: absolute; right: 12px; bottom: 12px; }
+  .ba--tall { max-height: 900px; overflow: auto; border: var(--line); }
+  .ba--tall .toggle--overlay { position: sticky; bottom: 12px; justify-content: flex-end; padding-right: 12px; margin-top: -48px; }
+
+  .photo-links { font-size: 16px; color: var(--muted); }
+
+  /* Quotes */
+  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); border-top: var(--line); border-bottom: var(--line); }
+  .quote {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 32px var(--pad);
+    border-right: var(--line);
+  }
+  .quote:last-child { border-right: none; }
+  .quote--plum { background: var(--plum); color: var(--paper); }
+  .quote__mark { font-family: var(--font-display); font-size: 80px; line-height: 0.6; height: 32px; }
+  .quote blockquote { margin: 0; flex-grow: 1; line-height: 27px; }
+  .quote__person { display: flex; align-items: center; gap: 14px; padding-top: 16px; border-top: 1px dashed currentColor; }
+  .quote__person img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; filter: grayscale(1); flex-shrink: 0; }
+  .quote__role { color: var(--muted); }
+  .quote--plum .quote__role { color: var(--plum-soft); }
+
+  /* Stats */
+  .table-wrap { position: relative; overflow-x: auto; margin-top: 16px; }
+  .table-wrap:focus-visible { outline: 2px solid var(--orange); }
+  .stats { width: 100%; min-width: 820px; border-collapse: collapse; font-size: 16px; }
+  .stats th, .stats td { padding: 12px 14px; text-align: left; border-bottom: var(--line); vertical-align: top; }
+  .stats thead th { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; color: var(--plum); }
+  .stats tbody th { font-weight: 600; width: 26%; }
+  .stats__total { font-weight: 800; color: var(--plum); white-space: nowrap; }
+  .stat-notes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 24px; line-height: 24px; }
+  .stat-notes dt { color: var(--plum); margin-bottom: 6px; }
+  .stat-notes dd { margin: 0 0 4px; }
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+
+  .learned { display: flex; flex-direction: column; gap: 24px; margin-top: 16px; }
+  .learned li { display: grid; grid-template-columns: 64px 1fr; gap: 24px; align-items: start; line-height: 28px; max-width: 960px; }
+
+  .gallery { display: grid; grid-template-columns: repeat(5, 1fr); border-top: var(--line); }
+  .gallery img { display: block; width: 100%; height: auto; }
+  .credits { padding: 24px var(--pad); text-align: center; color: var(--muted); border-top: var(--line); }
+
+  @media (max-width: 1100px) {
+    .quotes { grid-template-columns: 1fr; }
+    .quote { border-right: none; border-bottom: var(--line); }
+    .quote:last-child { border-bottom: none; }
+    .stat-notes { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 900px) {
+    .intro { padding-top: 56px; }
+    .intro__title { font-size: clamp(34px, 10vw, 64px); }
+    .h2 { font-size: clamp(28px, 8.5vw, 40px); }
+    .centered-title { font-size: clamp(18px, 5.4vw, 22px); }
+    .facts, .cols2, .split, .split--plan { grid-template-columns: minmax(0, 1fr); }
+    .facts__col { border-right: none; border-bottom: var(--line); }
+    .facts__col:last-child { border-bottom: none; }
+    .col:first-child { border-right: none; border-bottom: var(--line); }
+    .split { gap: 32px; }
+    .strength, .acc__media { grid-template-columns: 1fr; gap: 20px; }
+    .strength img { max-width: 360px; }
+    .gallery { grid-template-columns: repeat(2, 1fr); }
+    .stat-notes { grid-template-columns: 1fr; }
+    .learned li { grid-template-columns: 48px 1fr; gap: 16px; }
+    .learned img { width: 48px; height: 48px; }
+  }
+</style>

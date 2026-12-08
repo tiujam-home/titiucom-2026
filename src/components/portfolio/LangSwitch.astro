@@ -1,0 +1,52 @@
+---
+/** FI / EN switch: links to this same page in the other language. */
+import { alternates, useLang } from '../../i18n';
+
+const { lang, tr } = useLang(Astro.url);
+const urls = alternates(Astro.url);
+const options = [
+  { code: 'fi', short: 'FI', name: 'Suomeksi' },
+  { code: 'en', short: 'EN', name: 'In English' },
+] as const;
+---
+
+<div class="lang" role="group" aria-label={tr('Kieli', 'Language')}>
+  {options.map((o) => (
+    <a
+      href={urls[o.code]}
+      lang={o.code}
+      hreflang={o.code}
+      aria-label={`${o.short} – ${o.name}`}
+      aria-current={o.code === lang ? 'true' : undefined}
+    >{o.short}</a>
+  ))}
+</div>
+
+<style>
+  .lang {
+    display: inline-flex;
+    flex-shrink: 0;
+    border: 1px solid var(--plum);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .lang a {
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 22px;
+    color: var(--plum);
+    text-decoration: none;
+    transition: background 0.15s ease;
+  }
+  .lang a:hover { background: var(--plum-soft); }
+  .lang a[aria-current] { background: var(--plum); color: var(--paper); }
+  .lang a:focus-visible { outline: 2px solid var(--orange); outline-offset: -3px; }
+  .lang a:first-child { border-radius: 999px 0 0 999px; }
+  .lang a:last-child { border-radius: 0 999px 999px 0; }
+
+  @media (max-width: 900px) {
+    .lang a { padding: 10px 14px; }
+  }
+</style>

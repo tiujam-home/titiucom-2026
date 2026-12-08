@@ -2,12 +2,12 @@
 import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
 import Sheet from '../../components/portfolio/Sheet.astro';
 import ContactSheet from '../../components/portfolio/ContactSheet.astro';
-import { cases } from '../../data/cases';
+import { getCases } from '../../data/cases';
 
 export function getStaticPaths() {
   // Cases with their own page file in this folder (e.g. ystavyyden-majatalo.astro)
   const customPages = ['kansan-budjetti', 'ystavyyden-majatalo', 'e21', 'logot'];
-  return cases
+  return getCases((fi) => fi)
     .map((c, i) => ({ params: { slug: c.slug }, props: { item: c, index: i } }))
     .filter((p) => !customPages.includes(p.params.slug));
 }

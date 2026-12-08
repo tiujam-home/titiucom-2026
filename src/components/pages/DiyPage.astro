@@ -1,0 +1,224 @@
+---
+/**
+ * Omat tee-se-itse-projektit. Content from titiu.com/product-design.
+ * Linked from the "Tutustutaan" section (AboutSheet).
+ */
+import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
+import Sheet from '../../components/portfolio/Sheet.astro';
+import BackNav from '../../components/portfolio/BackNav.astro';
+import ContactSheet from '../../components/portfolio/ContactSheet.astro';
+import Fancybox from '../../components/portfolio/Fancybox.astro';
+import { useLang } from '../../i18n';
+
+const { tr } = useLang(Astro.url);
+
+const img = (f: string) => `/img/tee-se-itse/${f}`;
+
+type Photo = { file: string; alt: string; width: number; height: number };
+type Project = {
+  id: string;
+  name: string;
+  version?: string;
+  photos: Photo[];
+  before?: string[];
+  listIntro?: string;
+  list?: string[];
+  after?: string[];
+};
+
+const projects: Project[] = [
+  {
+    id: tr('projektorihylly', 'projector-shelf'),
+    name: tr('Projektori­hylly', 'Projector shelf'),
+    version: '1.0',
+    photos: [{ file: 'projector-shelf.webp', alt: tr('Titiu Rajannon projektorihylly 1.0', 'Projector Shelf 1.0 by Titiu Rajanto'), width: 1600, height: 1745 }],
+  },
+  {
+    id: tr('takki-ja-hattuteline', 'coat-and-hat-rack'),
+    name: tr('Takki- ja hattuteline', 'Coat & hat rack'),
+    version: '1.0',
+    photos: [
+      { file: 'coat-rack.webp', alt: tr('Titiu Rajannon takkiteline 1.0', 'Coat Rack 1.0 by Titiu Rajanto'), width: 1000, height: 990 },
+      { file: 'hat-rack.webp', alt: tr('Titiu Rajannon hattuteline 1.0', 'Hat Rack 1.0 by Titiu Rajanto'), width: 764, height: 1380 },
+    ],
+    before: [
+      tr('Nykyisessä asunnossamme on pieni eteinen. Siis <em>tosi</em> pieni. Aluksi ajattelin, että pärjään sen kanssa, koska meillä ei ole muutenkaan kovin paljon tavaraa. Lopulta hankaluus alkoi kuitenkin ärsyttää. Tarvitsin jotain, joka täyttäisi tietyt kriteerit:', 'In our current apartment we have a tiny entry hall. I mean <em>tiny</em>. At first I thought I would be OK with it, since we don’t have that much stuff anyway. Eventually I got annoyed by the inconvenience of it all. I needed something that would fulfill certain criteria:'),
+    ],
+    list: [
+      tr('Sen piti mahtua tilaan, joka oli enintään 13 cm syvä ja 55 cm leveä.', 'It needed to fit in a space no more than 13 cm deep and 55 cm wide.'),
+      tr('Ei laatikoita tai kaappeja hatuille, huiveille ja hanskoille. Halusin niiden kaikkien olevan näkyvillä.', 'No boxes or cupboards for hats, scarves and gloves. I wanted them all to be visible.'),
+      tr('Henkarit vapaaehtoisia. En pidä henkareista. Mieheni pitää.', 'Optional hangers. I don’t like hangers. My husband does.'),
+    ],
+    after: [
+      tr('Olen tosi tyytyväinen lopputulokseen ja olen jo suunnitellut seuraavan version, jonka voisi asentaa lapsille sopivalle korkeudelle. Huivien ja lapasten tunkeminen kuminauhojen väliin ja sieltä pois on todella tyydyttävää ja helppoa. Tykkään myös siitä, että kosteahkot vaatteet kuivuvat avoimessa tilassa ihan hyvin. Mitään ei huku, koska näet <em>kaiken</em>, ja sivuille ja yläosaan mahtuu pienempiä tavaroita.', 'I’m super happy with how it turned out and have already planned the next version, which could be installed at the perfect height for kids. Stuffing scarves and mittens between the rubber bands and pulling them out again is super satisfying and easy. And I like the fact that wet-ish items dry out decently in the open space. Nothing gets lost, since you see <em>everything</em>, and the sides and top can hold smaller items.'),
+    ],
+  },
+  {
+    id: tr('sohva', 'sofa'),
+    name: tr('Sohva', 'Sofa'),
+    photos: [{ file: 'diy-sofa.webp', alt: tr('Titiu Rajannon sohva', 'Sofa by Titiu Rajanto'), width: 1000, height: 635 }],
+    before: [
+      tr('En usko rakentavani uutta sohvaa ihan heti, koska sen tekeminen oli tosi työlästä (lähinnä kaiken ompelun ja nappien paikoilleen laittamisen takia). Seuraavaan sohvaan on jo suunnitteilla uusia ominaisuuksia (vaikka en siis rakenna sitä ihan heti), mutta taidan kutsua sitä nimellä ”Parempi sohva” enkä ”Sohva 2.0”. Niin moni asia muuttuu, että lopputulos on liian erilainen samaan versiosarjaan.', 'I don’t think I’m gonna build a new sofa anytime soon, since it was a hard-ass thing to build (mainly with all the sewing and button placing). I already have new features planned for the next sofa (which, again, I’m not gonna build anytime soon), but I think I’ll call it “Better Sofa” instead of “Sofa 2.0”. So many things will change that the end result will be too different for the same version line.'),
+      tr('Suunnitteluperiaate pysyy kuitenkin samana:', 'The design principle will be the same, though:'),
+    ],
+    list: [
+      tr('Rakenna sohva, jonka saa helposti muutettua parisängyksi… tai kahdeksi erilliseksi sängyksi.', 'Build a sofa that can easily morph into a double bed… or two separate beds.'),
+      tr('Tee siitä kevyt ja purettava, jotta muuttomiesten on helppo kantaa se ;)', 'Make it light and easy to take apart, so the movers can carry it easily ;)'),
+      tr('Rakenna se niin, että se kestää maailman loppuun asti (tai neljä sen päällä hyppivää lasta).', 'Build it to last until the end of time (or four kids jumping on it).'),
+    ],
+  },
+  {
+    id: 'rauhalan-tila',
+    name: 'Rauhalan tila',
+    photos: [],
+    before: [
+      tr('Vuonna 2021 muutimme <a href="https://rauhantila.net" target="_blank" rel="noopener">pientilalle<span class="visually-hidden"> (avautuu uuteen välilehteen)</span></a>, jossa jatkan tuotteideni rakentamista ja remontointia.', 'In 2021 we moved to a small <a href="https://rauhantila.net" target="_blank" rel="noopener">homestead<span class="visually-hidden"> (opens in a new tab)</span></a>, where I continue building my products and renovating.'),
+    ],
+  },
+];
+---
+
+<PortfolioLayout title={tr('Omat projektit – Titiu Rajanto', 'Personal projects – Titiu Rajanto')} description={tr('Titiu Rajannon tee-se-itse-projekteja: huonekaluja ja muita rakennelmia.', 'DIY projects by Titiu Rajanto: furniture and other builds.')}>
+  <Fancybox slot="head" />
+
+  <Sheet label={tr('Omat projektit', 'Personal projects')}>
+    <BackNav to="about" />
+    <header class="intro">
+      <p class="label intro__kicker">{tr('Tee se itse', 'DIY')}</p>
+      <h1 class="display intro__title" set:html={tr('Omat<br />projektit', 'Personal<br />projects')} />
+      <div class="intro__lead">
+        <p>{tr('Rakennan juttuja. Rakennan juttuja tulevaisuudessakin. Ja tulevaisuus on pian täällä.', 'I build stuff. I will build more stuff in the future. The future is here soon!')}</p>
+        <p>{tr('Joskus aivoja on vaikea saada pois päältä. Aina kun suunnittelen jotain uutta ja olen käyttänyt sitä hetken, keksin vähintään viisi uutta ominaisuutta, jotka pitäisi lisätä tai suunnitella uudelleen. Siksi joissakin töissäni on versionumero: se kertoo, että parempi versio on jo tulossa tuotantolinjalta.', 'Sometimes it’s hard to shut down my brain. Every time I design something new and have used it for a while, I come up with at least five new features that should be added or redesigned. That’s why I put a version number on some of my work: to indicate that a better version is already making its way down the production line.')}</p>
+      </div>
+    </header>
+    <nav class="toc" aria-label={tr('Siirry projektiin', 'Jump to project')}>
+      {projects.map((p) => <a href={`#${p.id}`}>{p.name}</a>)}
+    </nav>
+  </Sheet>
+
+  {projects.map((p, i) => (
+    <Sheet label={p.name} id={p.id} bottomLabel={String(i + 1).padStart(2, '0')}>
+      <div class="proj-head">
+        <h2 class="display proj-head__title">{p.name}</h2>
+        {p.version && <span class="proj-head__version">{tr('Versio', 'Version')} {p.version}</span>}
+      </div>
+
+      {p.photos.length > 0 && (
+        <div class:list={['photos', { 'photos--pair': p.photos.length > 1 }]}>
+          {p.photos.map((ph) => (
+            <a class="photo" href={img(ph.file)} data-fancybox={`diy-${p.id}`} data-caption={ph.alt}>
+              <img src={img(ph.file)} alt={ph.alt} width={ph.width} height={ph.height} loading="lazy" decoding="async" />
+            </a>
+          ))}
+        </div>
+      )}
+
+      {(p.before || p.list || p.after) && (
+        <div class="prose">
+          {p.before?.map((t) => <p set:html={t} />)}
+          {p.list && <ol class="numbered">{p.list.map((li) => <li>{li}</li>)}</ol>}
+          {p.after?.map((t) => <p set:html={t} />)}
+        </div>
+      )}
+    </Sheet>
+  ))}
+
+  <ContactSheet />
+</PortfolioLayout>
+
+<style>
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 120px var(--pad) 48px;
+    border-bottom: var(--line);
+  }
+  .intro__kicker { color: var(--plum); }
+  .intro__title { font-size: clamp(44px, 8vw, 112px); line-height: 0.92; color: var(--orange); }
+  .intro__lead { display: flex; flex-direction: column; gap: 16px; max-width: 760px; font-size: 19px; line-height: 30px; }
+
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; padding: 24px var(--pad); }
+  .toc a {
+    font-size: 16px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border: 1px solid var(--plum);
+    border-radius: 999px;
+    color: var(--plum);
+    text-decoration: none;
+  }
+  .toc a:hover { background: var(--plum); color: var(--paper); }
+
+  .proj-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    padding: 40px var(--pad);
+    background: var(--plum);
+    color: var(--paper);
+  }
+  .proj-head__title { font-size: clamp(32px, 5vw, 64px); line-height: 1; }
+  .proj-head__version {
+    padding: 4px 12px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 999px;
+    background: var(--orange);
+    color: var(--ink);
+  }
+
+  .photos { display: grid; border-bottom: var(--line); background: var(--page); }
+  .photos--pair { grid-template-columns: 1fr 1fr; }
+  .photos--pair .photo + .photo { border-left: var(--line); }
+  .photo { display: flex; align-items: center; justify-content: center; cursor: zoom-in; }
+  .photo:focus-visible { outline: 2px solid var(--orange); outline-offset: -4px; }
+  .photo img { display: block; width: 100%; height: auto; max-height: 900px; object-fit: contain; transition: opacity 0.15s ease; }
+  .photo:hover img { opacity: 0.92; }
+
+  .prose {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 40px var(--pad) 48px;
+    font-size: 17px;
+    line-height: 28px;
+    overflow-wrap: break-word;
+  }
+  .prose > * { max-width: 720px; }
+  .prose :global(a) { color: var(--plum); }
+
+  .numbered { counter-reset: n; display: flex; flex-direction: column; gap: 12px; }
+  .numbered li {
+    counter-increment: n;
+    position: relative;
+    padding: 16px 16px 16px 60px;
+    border: var(--line);
+  }
+  .numbered li::before {
+    content: counter(n, decimal-leading-zero);
+    position: absolute;
+    left: 16px;
+    top: 14px;
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--orange);
+  }
+
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+
+  @media (max-width: 900px) {
+    .intro { padding-top: 56px; }
+    .intro__title { font-size: clamp(34px, 11vw, 64px); }
+    .proj-head { padding: 32px var(--pad); }
+    .proj-head__title { font-size: clamp(26px, 8vw, 40px); }
+    .toc a { padding: 9px 14px; }
+    .photos--pair { grid-template-columns: 1fr; }
+    .photos--pair .photo + .photo { border-left: none; border-top: var(--line); }
+  }
+</style>

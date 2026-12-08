@@ -1,46 +1,49 @@
 ---
 import Sheet from './Sheet.astro';
+import { useLang } from '../../i18n';
+
+const { tr } = useLang(Astro.url);
 
 const facts = [
-  { term: 'Sijainti', text: 'Etelä-Suomi, Lohja' },
-  { term: 'Perhe', text: 'Mies ja tytär' },
+  { term: tr('Sijainti', 'Location'), text: tr('Etelä-Suomi, Lohja', 'Lohja, Southern Finland') },
+  { term: tr('Perhe', 'Family'), text: tr('Mies ja tytär', 'Husband and daughter') },
   {
-    term: 'Harras­tukset', // ­ = &shy;
-    text: 'Podcastien kuuntelu tuplanopeudella, kirjojen ahmiminen, flirttailu biohakkeroinnin kanssa, vaeltaminen, puutarhanhoito, videopelit ja kaikenlaiset tee-se-itse-projektit.',
+    term: tr('Harras­tukset', 'Hobbies'), // ­ = &shy;
+    text: tr('Podcastien kuuntelu tuplanopeudella, kirjojen ahmiminen, flirttailu biohakkeroinnin kanssa, vaeltaminen, puutarhanhoito, videopelit ja kaikenlaiset tee-se-itse-projektit.', 'Listening to podcasts at 2x speed, reading prolifically, flirting with biohacking, hiking, gardening, video games and all sorts of DIY projects.'),
   },
   {
-    term: 'Luonne',
-    text: 'Olen luonteeltani utelias oppija. Uusi tieto, työkalut ja ilmiöt vetävät minua puoleensa, ja keräilen niitä mielelläni käyttöön myöhempää varten. Ajattelen strategisesti: näen nopeasti eri vaihtoehdot ja polun, joka vie parhaiten perille, ja vien asiat myös maaliin asti. Viihdyn ihmisten kanssa ja olen innostunut ja sosiaalinen, mutta parhaimmillaan olen syvissä ja luottamuksellisissa työsuhteissa, joissa voi puhua suoraan. Pysyn rauhallisena paineen alla ja epävarmoissakin tilanteissa, mikä tuo tiimiin vakautta silloin, kun sitä eniten tarvitaan.',
+    term: tr('Luonne', 'Character'),
+    text: tr('Olen luonteeltani utelias oppija. Uusi tieto, työkalut ja ilmiöt vetävät minua puoleensa, ja keräilen niitä mielelläni käyttöön myöhempää varten. Ajattelen strategisesti: näen nopeasti eri vaihtoehdot ja polun, joka vie parhaiten perille, ja vien asiat myös maaliin asti. Viihdyn ihmisten kanssa ja olen innostunut ja sosiaalinen, mutta parhaimmillaan olen syvissä ja luottamuksellisissa työsuhteissa, joissa voi puhua suoraan. Pysyn rauhallisena paineen alla ja epävarmoissakin tilanteissa, mikä tuo tiimiin vakautta silloin, kun sitä eniten tarvitaan.', 'I’m a curious learner by nature. New knowledge, tools and phenomena draw me in, and I like to collect them for later use. I think strategically: I quickly see the different options and the path that gets us there best, and I also see things through to the finish. I enjoy people and I’m enthusiastic and social, but I’m at my best in deep, trusting working relationships where you can speak plainly. I stay calm under pressure and in uncertain situations, which brings stability to the team when it’s needed the most.'),
   },
 ];
 
 const links = [
   {
-    title: 'Verkostoidu kanssani LinkedInissä.',
-    text: 'Lue, mitä entiset työkaverini sanovat yhteistyöstä kanssani, ja verkostoidu samalla.',
+    title: tr('Verkostoidu kanssani LinkedInissä.', 'Connect with me on LinkedIn.'),
+    text: tr('Lue, mitä entiset työkaverini sanovat yhteistyöstä kanssani, ja verkostoidu samalla.', 'Read what my former colleagues say about working with me, and connect while you’re there.'),
     href: 'https://www.linkedin.com/in/titiu/',
     icon: '↗',
     external: true,
   },
   {
-    title: 'Lataa ansio­luetteloni.',
-    text: 'Suosin ansioluettelossakin verkon joustavuutta, mutta jos olet PDF-ihmisiä, tämä on varsinainen koukuttava lukuelämys ;)',
-    href: '/titiu-rajanto-cv-anon.pdf',
+    title: tr('Lataa ansio­luetteloni.', 'Download my résumé.'),
+    text: tr('Suosin ansioluettelossakin verkon joustavuutta, mutta jos olet PDF-ihmisiä, tämä on varsinainen koukuttava lukuelämys ;)', 'I prefer the fluidity of the web for résumé material, but if you’re really into PDFs, this is a real page-turner ;)'),
+    href: tr('/titiu-rajanto-cv-anon.pdf', '/titiu-rajanto-resume.pdf'),
     icon: '↓',
     featured: true,
   },
   {
-    title: 'Katso omat tee-se-itse-projektini.',
-    text: 'Jotain puuseppä-isoisältäni on selvästi tarttunut, sillä olen aina tykännyt näprätä fyysisten asioiden parissa bittien ja pikselien lisäksi. Vasara käteen.',
-    href: '/tee-se-itse',
+    title: tr('Katso omat tee-se-itse-projektini.', 'See my personal DIY projects.'),
+    text: tr('Jotain puuseppä-isoisältäni on selvästi tarttunut, sillä olen aina tykännyt näprätä fyysisten asioiden parissa bittien ja pikselien lisäksi. Vasara käteen.', 'Something definitely stuck from my carpenter grandfather, because I’ve always liked to tinker with physical things in addition to bytes and pixels. Stop. Hammer time!'),
+    href: tr('/tee-se-itse', '/en/diy'),
     icon: '→',
   },
 ];
 ---
 
-<Sheet label="Tutustutaan" id="tutustutaan">
+<Sheet label={tr('Tutustutaan', 'About me')} id={tr('tutustutaan', 'about')}>
   <div class="about__head">
-    <h2 class="display about__title">Tutustutaan</h2>
+    <h2 class="display about__title">{tr('Tutustutaan', 'About me')}</h2>
   </div>
 
   <div class="about">
@@ -52,45 +55,24 @@ const links = [
         </div>
       ))}
       <div class="facts__row facts__row--featured">
-        <dt class="label">Erikoi&shy;suudet</dt>
-        <dd>Yksi lempijälkiruoistani on sitkeä ruisleipä juuston ja banaaniviipaleiden kera.</dd>
+        <dt class="label" set:html={tr('Erikoi&shy;suudet', 'Quirks')} />
+        <dd>{tr('Yksi lempijälkiruoistani on sitkeä ruisleipä juuston ja banaaniviipaleiden kera.', 'One of my favorite desserts is tough, chewy rye bread topped with cheese and banana slices.')}</dd>
       </div>
     </dl>
 
     <div class="story">
-      <h3 class="label">Miten päädyin tänne?</h3>
-      <p>
-        Kun olin liian nuori tietääkseni paremmin, halusin näyttelijäksi. Tavoittelin tätä unelmaa
-        iloisesti 15-vuotiaaksi asti, kunnes näin Jurassic Parkin elokuvateatterissa isäni kanssa.
-        Sen lisäksi, että velociraptorit pelottivat minut puolikuoliaaksi, häikäistyin valkokankaan
-        digitaalisen todellisuuden kauneudesta. Lopputekstien alkaessa tiesin, että halusin nimeni
-        otsikon ”Special Effects” alle enkä otsikon ”Cast” alle.
-      </p>
-      <p class="display story__pull">Ja katso: näin astui muotoilu elämääni.</p>
-      <p>
-        Tämä onnekas sattuma vei minut uudelle polulle, joka on johtanut ammattiin. Olen tehnyt sitä
-        yli 20 vuotta, ja se on yhä lähellä <img class="heart" src="/img/love.svg" alt="" title="Sydän" width="20" height="20" /> sydäntäni.
-      </p>
-      <p>
-        Osaamiseni pohjautuu graafiseen suunnitteluun, josta se laajeni käyttöliittymäsuunnitteluun
-        ja front-end-kehitykseen. Myöhemmin Bed &amp; Breakfastin vetäjänä pääsin soveltamaan
-        UX-taitojani fyysiseen maailmaan.
-      </p>
-      <p>
-        Kaikki edellä mainittu yhdistyy palvelumuotoilussa. Kokemukseni ansiosta olen voinut
-        suunnitella sekä digitaalisia palveluja että fyysisiä tiloja, jotka palvelevat käyttäjiään
-        parhaalla mahdollisella tavalla.
-      </p>
+      <h3 class="label">{tr('Miten päädyin tänne?', 'How did I end up here?')}</h3>
+      <p>{tr('Kun olin liian nuori tietääkseni paremmin, halusin näyttelijäksi. Tavoittelin tätä unelmaa iloisesti 15-vuotiaaksi asti, kunnes näin Jurassic Parkin elokuvateatterissa isäni kanssa. Sen lisäksi, että velociraptorit pelottivat minut puolikuoliaaksi, häikäistyin valkokankaan digitaalisen todellisuuden kauneudesta. Lopputekstien alkaessa tiesin, että halusin nimeni otsikon ”Special Effects” alle enkä otsikon ”Cast” alle.', 'When I was too young to know any better, I wanted to be an actress. I happily pursued this goal until I turned 15 and saw Jurassic Park in a theater with my dad. Aside from being scared half to death by velociraptors, I was awed by the beauty of the digital reality on screen. By the time the credits started rolling, I knew I wanted my name under “Special Effects” rather than under “Cast”.')}</p>
+      <p class="display story__pull">{tr('Ja katso: näin astui muotoilu elämääni.', 'And behold: thus entereth design in my life.')}</p>
+      <p set:html={tr('Tämä onnekas sattuma vei minut uudelle polulle, joka on johtanut ammattiin. Olen tehnyt sitä yli 20 vuotta, ja se on yhä lähellä <img class="heart" src="/img/love.svg" alt="" title="Sydän" width="20" height="20" /> sydäntäni.', 'This lucky event took me on a new path that led to my line of work. I’ve been doing it for over 20 years, and it’s still close to my <img class="heart" src="/img/love.svg" alt="" title="Heart" width="20" height="20" /> heart.')} />
+      <p set:html={tr('Osaamiseni pohjautuu graafiseen suunnitteluun, josta se laajeni käyttöliittymäsuunnitteluun ja front-end-kehitykseen. Myöhemmin Bed &amp; Breakfastin vetäjänä pääsin soveltamaan UX-taitojani fyysiseen maailmaan.', 'My expertise was founded in graphic design, which grew to include UI design and front-end development. Later, running a Bed &amp; Breakfast allowed me to apply my UX skills to the physical world.')} />
+      <p>{tr('Kaikki edellä mainittu yhdistyy palvelumuotoilussa. Kokemukseni ansiosta olen voinut suunnitella sekä digitaalisia palveluja että fyysisiä tiloja, jotka palvelevat käyttäjiään parhaalla mahdollisella tavalla.', 'All of the above comes together in service design. My experience has allowed me to design both digital services and physical spaces that serve their users in the best possible way.')}</p>
     </div>
   </div>
 
   <div class="more__intro">
-    <p class="label">Lisää minusta</p>
-    <p>
-      Olen viime vuosina ollut aivan liian kiireinen luomaan ja tekemään, joten verkkonäkyvyyteni
-      rakentaminen on jäänyt jälkeen. Muutan tätä parhaillaan, mutta toistaiseksi parhaat tavat
-      tutustua minuun ovat nämä:
-    </p>
+    <p class="label">{tr('Lisää minusta', 'More about me')}</p>
+    <p>{tr('Olen viime vuosina ollut aivan liian kiireinen luomaan ja tekemään, joten verkkonäkyvyyteni rakentaminen on jäänyt jälkeen. Muutan tätä parhaillaan, mutta toistaiseksi parhaat tavat tutustua minuun ovat nämä:', 'In recent years I’ve been way too busy creating and doing, so I’m behind in building my online presence. I’m in the process of changing this, but for now, the best ways to get to know me better are these:')}</p>
   </div>
   <ul class="more">
     {links.map((l) => (
@@ -112,7 +94,7 @@ const links = [
 </Sheet>
 
 <style>
-  .heart { display: inline-block; vertical-align: -3px; }
+  .story :global(.heart) { display: inline-block; vertical-align: -3px; }
   .about__head {
     display: flex;
     align-items: flex-end;

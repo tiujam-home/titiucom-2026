@@ -1,0 +1,23 @@
+---
+import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
+import HeroSheet from '../../components/portfolio/HeroSheet.astro';
+import ServicesSheet from '../../components/portfolio/ServicesSheet.astro';
+import ToolsSheet from '../../components/portfolio/ToolsSheet.astro';
+import WorkSheet from '../../components/portfolio/WorkSheet.astro';
+import RecommendationsSheet from '../../components/portfolio/RecommendationsSheet.astro';
+import AboutSheet from '../../components/portfolio/AboutSheet.astro';
+import ContactSheet from '../../components/portfolio/ContactSheet.astro';
+import { useLang } from '../../i18n';
+
+const { tr } = useLang(Astro.url);
+---
+
+<PortfolioLayout title={tr('Titiu Rajanto – UI/UX-suunnittelija ja front-end-kehittäjä', 'Titiu Rajanto – UI/UX designer and front-end developer')}>
+  <HeroSheet />
+  <ServicesSheet />
+  <ToolsSheet />
+  <WorkSheet />
+  <RecommendationsSheet />
+  <AboutSheet />
+  <ContactSheet />
+</PortfolioLayout>

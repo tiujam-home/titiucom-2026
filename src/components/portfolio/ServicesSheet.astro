@@ -1,38 +1,41 @@
 ---
 import Sheet from './Sheet.astro';
+import { useLang } from '../../i18n';
+
+const { tr } = useLang(Astro.url);
 
 const items = [
   {
-    title: 'Käyttöliittymäsuunnittelua',
-    text: 'verkkosivuille ja verkkosovelluksille. Pohjana ovat käyttöliittymämallit ja käyttäjien todellinen, mitattava käyttäytyminen.',
+    title: tr('Käyttöliittymäsuunnittelua', 'User interface design'),
+    text: tr('verkkosivuille ja verkkosovelluksille. Pohjana ovat käyttöliittymämallit ja käyttäjien todellinen, mitattava käyttäytyminen.', 'for websites and web applications, based on UI patterns and actual, measurable user behavior.'),
   },
   {
-    title: 'Ideasta toimivaksi prototyypiksi päivissä.',
-    text: 'Rakennan tekoälyn kanssa, ja front-end-osaamiseni pitää huolen, että lopputulos on saavutettava ja kehittäjien helppo viedä eteenpäin.',
+    title: tr('Ideasta toimivaksi prototyypiksi päivissä.', 'From idea to working prototype in days.'),
+    text: tr('Rakennan tekoälyn kanssa, ja front-end-osaamiseni pitää huolen, että lopputulos on saavutettava ja kehittäjien helppo viedä eteenpäin.', 'I build with AI, and my front-end skills make sure the result is accessible and easy for developers to take forward.'),
   },
   {
-    title: 'Käyttäjäkokemuksen suunnittelua',
-    text: ', joka perustuu muotoiluajatteluun, empaattiseen kuunteluun ja strategiatyöhön.',
+    title: tr('Käyttäjäkokemuksen suunnittelua', 'User experience design'),
+    text: tr(', joka perustuu muotoiluajatteluun, empaattiseen kuunteluun ja strategiatyöhön.', 'founded on design thinking, empathetic listening and strategy building.'),
   },
   {
-    title: 'Rauhallista ja strategista projektinjohtoa',
-    text: 'kokemuksella useilta toimialoilta sekä työntekijän, esihenkilön että yrittäjän näkökulmasta.',
+    title: tr('Rauhallista ja strategista projektinjohtoa', 'Calm, strategic project leadership'),
+    text: tr('kokemuksella useilta toimialoilta sekä työntekijän, esihenkilön että yrittäjän näkökulmasta.', 'with experience in multiple industries and from the perspectives of the employee, the manager and the entrepreneur.'),
   },
   {
-    title: 'Innokasta uteliaisuutta',
-    text: 'kehittää itseäni työssä, terveydessä ja elämässä ylipäätään.',
+    title: tr('Innokasta uteliaisuutta', 'Giddy curiosity'),
+    text: tr('kehittää itseäni työssä, terveydessä ja elämässä ylipäätään.', 'for self-development at work, in health and in life in general.'),
   },
   {
-    title: 'Tiimipelaajan',
-    text: ', joka arvostaa yhteisöä ja pysyy aurinkoisena loskasäälläkin.',
+    title: tr('Tiimipelaajan', 'A team player'),
+    text: tr(', joka arvostaa yhteisöä ja pysyy aurinkoisena loskasäälläkin.', 'who appreciates community and maintains a sunny disposition, even in the slushiest weather.'),
   },
 ];
 ---
 
-<Sheet label="Näin työskentelen" id="nain-tyoskentelen">
+<Sheet label={tr('Näin työskentelen', 'How I work')} id={tr('nain-tyoskentelen', 'how-i-work')}>
   <div class="services">
     <div class="services__intro">
-      <h2 class="display services__title">Mitä<br />tuon<br />mukanani</h2>
+      <h2 class="display services__title" set:html={tr('Mitä<br />tuon<br />mukanani', 'What<br />I bring<br />with me')} />
     </div>
     <ol class="services__list">
       {items.map((item, i) => (

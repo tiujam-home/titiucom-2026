@@ -1,13 +1,17 @@
 ---
 import Sheet from './Sheet.astro';
-import { recommendations } from '../../data/recommendations';
+import { getRecommendations } from '../../data/recommendations';
+import { useLang } from '../../i18n';
+
+const { tr } = useLang(Astro.url);
+const recommendations = getRecommendations(tr);
 
 const linkedInUrl = 'https://www.linkedin.com/in/titiu/details/recommendations/';
 ---
 
-<Sheet label="Suositukset" id="suositukset">
+<Sheet label={tr('Suositukset', 'Recommendations')} id={tr('suositukset', 'recommendations')}>
   <div class="recs__head">
-    <h2 class="display recs__title">Suositukset</h2>
+    <h2 class="display recs__title">{tr('Suositukset', 'Recommendations')}</h2>
   </div>
 
   <ul class="recs">
@@ -16,7 +20,7 @@ const linkedInUrl = 'https://www.linkedin.com/in/titiu/details/recommendations/'
         <div class="rec__inner">
           <div class="rec__face rec__face--front">
             <span class="rec__mark" aria-hidden="true">”</span>
-            <blockquote class="rec__quote"><p>{r.quote}</p></blockquote>
+            <blockquote class="rec__quote">{r.quote.map((t) => <p>{t}</p>)}</blockquote>
             <div class="rec__person">
               <img src={r.photo} alt="" width="72" height="72" loading="lazy" decoding="async" />
               <div>
@@ -40,7 +44,7 @@ const linkedInUrl = 'https://www.linkedin.com/in/titiu/details/recommendations/'
           </div>
         </div>
         <button type="button" class="rec__flip" aria-pressed="false">
-          Käännä<span class="visually-hidden"> kortti: näytä suositus, jonka antaja on {r.back.name}</span>
+          {tr('Käännä', 'Flip')}<span class="visually-hidden"> {tr('kortti: näytä suositus, jonka antaja on', 'card: show the recommendation by')} {r.back.name}</span>
           <span aria-hidden="true">↻</span>
         </button>
       </li>
@@ -48,7 +52,7 @@ const linkedInUrl = 'https://www.linkedin.com/in/titiu/details/recommendations/'
   </ul>
 
   <a href={linkedInUrl} target="_blank" rel="noopener" class="recs__more">
-    <span>Lue lisää suosituksia LinkedInistä</span>
+    <span>{tr('Lue lisää suosituksia LinkedInistä', 'Read more recommendations on LinkedIn')}</span>
     <span class="circle" aria-hidden="true">↗</span>
   </a>
 </Sheet>
@@ -224,5 +228,9 @@ const linkedInUrl = 'https://www.linkedin.com/in/titiu/details/recommendations/'
   }
   @media (max-width: 380px) {
     .recs__title { font-size: 11vw; }
+  }
+  /* "Recommendations" is longer than "Suositukset" */
+  @media (max-width: 600px) {
+    :global(html[lang='en']) .recs__title { font-size: min(40px, 6.8vw); }
   }
 </style>

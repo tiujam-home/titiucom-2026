@@ -1,36 +1,38 @@
 ---
 import Sheet from './Sheet.astro';
+import LangSwitch from './LangSwitch.astro';
+import { useLang } from '../../i18n';
+
+const { tr } = useLang(Astro.url);
 
 const links = [
-  { label: 'Näin työskentelen', href: '#nain-tyoskentelen' },
-  { label: 'Työnäytteet', href: '#tyonaytteet' },
-  { label: 'Tutustutaan', href: '#tutustutaan' },
-  { label: 'Ota yhteyttä', href: '#ota-yhteytta' },
+  { label: tr('Näin työskentelen', 'How I work'), href: tr('#nain-tyoskentelen', '#how-i-work') },
+  { label: tr('Työnäytteet', 'Work'), href: tr('#tyonaytteet', '#work') },
+  { label: tr('Tutustutaan', 'About me'), href: tr('#tutustutaan', '#about') },
+  { label: tr('Ota yhteyttä', 'Contact'), href: tr('#ota-yhteytta', '#contact') },
 ];
 ---
 
-<nav class="tabs" aria-label="Päävalikko" data-scrollspy>
-  <a href="#alkuun" class="tabs__brand" aria-label="Titiu Rajanto – alkuun"><img src="/img/tiu-logo.svg" alt="Titiu Rajanto" width="40" height="40" /></a>
+<nav class="tabs" aria-label={tr('Päävalikko', 'Main menu')} data-scrollspy>
+  <a href={tr('#alkuun', '#start')} class="tabs__brand" aria-label={tr('Titiu Rajanto – alkuun', 'Titiu Rajanto – to the top')}><img src="/img/tiu-logo.svg" alt="Titiu Rajanto" width="40" height="40" /></a>
   <ul>
-    <li><a href="#alkuun" class="is-active" aria-current="location">Alkuun</a></li>
+    <li><a href={tr('#alkuun', '#start')} class="is-active" aria-current="location">{tr('Alkuun', 'Start')}</a></li>
     {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
   </ul>
+  <LangSwitch />
 </nav>
 
-<Sheet label="Portfolio" id="alkuun">
+<Sheet label="Portfolio" id={tr('alkuun', 'start')}>
 
   <div class="hero">
     <div class="hero__title">
-      <p class="label hero__hello"><span class="hero__hello-text">Heips! Olen</span></p>
-      <h1 class="display hero__name"><a href="#tutustutaan"><span class="hero__first">Titiu</span><br />Rajanto.</a></h1>
+      <p class="label hero__hello"><span class="hero__hello-text">{tr('Heips! Olen', 'Hi there, I’m')}</span></p>
+      <h1 class="display hero__name"><a href={tr('#tutustutaan', '#about')}><span class="hero__first">Titiu</span><br />Rajanto.</a></h1>
     </div>
     <div class="hero__side">
-      <p class="label">UI/UX-suunnittelija ja front-end-kehittäjä</p>
-      <p class="hero__lead">
-        Suunnittelen hyviksi todetuilla käyttöliittymämalleilla, prototypoin HTML:llä ja CSS:llä ja rakennan nopeammin
-        tekoälyavusteisella kehityksellä.
-      </p>
-      <a href="#tyonaytteet" class="hero__link">Katso työnäytteet ⟶</a>
+      <p class="label">{tr('UI/UX-suunnittelija ja front-end-kehittäjä', 'UI/UX designer and front-end developer')}</p>
+      <p class="hero__lead">{tr('Suunnittelen hyviksi todetuilla käyttöliittymämalleilla, prototypoin HTML:llä ja CSS:llä ja rakennan nopeammin tekoälyavusteisella kehityksellä.', 'I design with proven UI patterns, prototype in HTML and CSS and build faster with AI-assisted development.')}</p>
+      <a href={tr('#tyonaytteet', '#work')} class="hero__link">{tr('Katso työnäytteet ⟶', 'See my work ⟶')}</a>
     </div>
   </div>
 </Sheet>
@@ -56,7 +58,7 @@ const links = [
   .tabs a:hover { color: var(--plum); }
   .tabs__brand { display: flex; align-items: center; }
   .tabs__brand img { display: block; width: 40px; height: 40px; }
-  .tabs ul { display: flex; gap: 48px; }
+  .tabs ul { display: flex; gap: 48px; margin-left: auto; }
   .tabs .is-active {
     font-weight: 700;
     color: var(--plum);
@@ -128,8 +130,8 @@ const links = [
   }
   @media (max-width: 900px) {
     .tabs {
-      flex-direction: column;
-      align-items: flex-start;
+      /* Logo and language switch on the first row, links below */
+      flex-wrap: wrap;
       gap: 2px;
       padding: 10px var(--pad) 4px;
       /* .page gap is 16px here (not 32px): overlap only the gap + 1px so the borders merge
@@ -138,7 +140,7 @@ const links = [
     }
     .tabs__brand img { width: 36px; height: 36px; }
     /* All links stay visible: they wrap onto a second row instead of scrolling off-screen */
-    .tabs ul { flex-wrap: wrap; column-gap: 18px; row-gap: 0; }
+    .tabs ul { order: 1; width: 100%; margin-left: 0; flex-wrap: wrap; column-gap: 18px; row-gap: 0; }
     .tabs ul a { display: inline-block; padding: 8px 0; white-space: nowrap; }
     .hero__link { display: inline-block; padding: 10px 0; }
     .hero {
@@ -155,7 +157,7 @@ const links = [
 </style>
 
 <script>
-  // Size "Heips! Olen" so it is exactly as wide as "Titiu". Width scales linearly with
+  // Size the greeting ("Heips! Olen") so it is exactly as wide as "Titiu". Width scales linearly with
   // font-size (letter-spacing is in em), so one measurement is enough.
   const hello = document.querySelector<HTMLElement>('.hero__hello');
   const helloText = document.querySelector<HTMLElement>('.hero__hello-text');
