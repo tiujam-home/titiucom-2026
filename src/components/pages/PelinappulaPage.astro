@@ -1,0 +1,293 @@
+---
+/**
+ * Pelinappula: own learning-game site for Finnish children aged 2–8.
+ * Four games (Aakkoskupla, Tavujuna, Satukylä, Marjasiili), a brand and a published website.
+ * Used by both the Finnish and the English page in src/pages.
+ */
+import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
+import Sheet from '../../components/portfolio/Sheet.astro';
+import BackNav from '../../components/portfolio/BackNav.astro';
+import ContactSheet from '../../components/portfolio/ContactSheet.astro';
+import Fancybox from '../../components/portfolio/Fancybox.astro';
+import CaseGallery from '../../components/portfolio/CaseGallery.astro';
+import { getCases } from '../../data/cases';
+import { useLang } from '../../i18n';
+
+const { tr } = useLang(Astro.url);
+
+const slug = 'pelinappula';
+const cases = getCases(tr);
+const index = cases.findIndex((c) => c.slug === slug);
+const item = cases[index];
+const number = String(index + 1).padStart(2, '0');
+const img = (f: string) => `/img/pelinappula/${f}`;
+
+// The live games; the "Kokeile" button is hidden while this is empty.
+// Switch to 'https://pelinappula.fi/' once the domain points to the site.
+const siteUrl = 'https://pelinappula.titiu.com/';
+
+type Point = { lead: string; text: string };
+const process: Point[] = [
+  { lead: tr('Ideasta suoraan tekemiseen.', 'Straight from idea to making.'), text: tr('Valitsin Tavujunan ideaksi ja aloitin heti. Ensimmäinen pelattava näkymä syntyi nopeasti, ja sen ympärille kasvoivat tavukylä, Kuuntele- ja Sahaa-tilat, vapaa leikki ja tasot 3–5.', 'I picked Tavujuna as the idea and started right away. The first playable screen came together quickly, and around it grew the syllable village, the Listen and Split modes, free play and levels 3–5.') },
+  { lead: tr('Unettoman yön jälkeen nimi ja logo.', 'After a sleepless night, a name and a logo.'), text: tr('Yöllä syntyi nimi Pelinappula ja kuva logosta. Aamulla pyysin Claudelta logosta eri versioita, ja kun yksi osui lähelle näkemääni, viimeistelin sen käsin Illustratorissa.', 'During the night came the name Pelinappula and a picture of the logo. In the morning I asked Claude for different versions of it, and when one landed close to what I had seen, I finished it by hand in Illustrator.') },
+  { lead: tr('Koko peli maalattiin uudelleen kuvakirjaksi.', 'The whole game was repainted as a picture book.'), text: tr('Pinterest-moodboardin pohjalta vaihdoin ilmeen vesiväreihin, paperiin ja huopaan. Kirjasin värit, typografian ja komponentit design systemiksi, jotta seuraava peli voi käyttää samaa maailmaa.', 'Based on a Pinterest mood board, I changed the look to watercolour, paper and felt. I documented the colours, type and components as a design system, so the next game could live in the same world.') },
+  { lead: tr('Design system nopeutti seuraavia pelejä.', 'The design system sped up the next games.'), text: tr('Marjasiili rakentui valmiin design systemin päälle, ja siihen tulivat kuusi tasoa, 53 äänitettä, edistymisen seuranta ja offline-pelaaminen.', 'Marjasiili was built on the finished design system, and it got six levels, 53 recordings, progress tracking and offline play.') },
+  { lead: tr('Kaksi peliä lisää samaan maailmaan.', 'Two more games in the same world.'), text: tr('Aakkoskupla tuli pienimmille ennen Tavujunaa, ja Satukylä jatkaa Tavujunan jälkeen tavuista lauseisiin. Näin pelit muodostavat polun äänteistä tavuihin ja lauseisiin, ja Marjasiili kulkee rinnalla laskemisessa.', 'Aakkoskupla came in for the youngest, before Tavujuna, and Satukylä picks up after Tavujuna, from syllables to sentences. Together the games form a path from letter sounds to syllables and sentences, with Marjasiili alongside for numbers.') },
+  { lead: tr('Käyntikortista oikeaksi sivustoksi.', 'From a business card to a real website.'), text: tr('Ensimmäinen sivu oli yhden sivun käyntikortti. Rakensin sen uudelleen Astrolla, tein sille käytettävyysarvion ja karsin kaiken, mikä ei auttanut vanhempaa valitsemaan peliä. Nyt jokaisella pelillä on oma kortti, ikäsuositus, pelitavat ja laitemerkit, ja pelit avautuvat suoraan selaimessa.', 'The first page was a one-page business card. I rebuilt it in Astro, ran a usability review on it and cut everything that didn’t help a parent pick a game. Now each game has its own card with an age range, ways to play and device badges, and the games open right in the browser.') },
+  { lead: tr('Kritiikki matkan varrella.', 'Critique along the way.'), text: tr('Käytin Impeccable-työkalua ideoiden hiomiseen ja työn arviointiin, jotta lopputulos ei näyttäisi geneeriseltä tekoälyjäljeltä.', 'I used Impeccable, a design critique tool, to refine ideas and review the work, so the result wouldn’t look like generic AI output.') },
+];
+const solutions: Point[] = [
+  { lead: tr('Tyttäreni löysi oikotien, joten suljin sen.', 'My daughter found a shortcut, so I closed it.'), text: tr('Ensimmäinen testipelaaja oli viisivuotias tyttäreni. Tavupalikat tulivat aluksi aina samassa järjestyksessä, ja hän oppi valitsemaan aina saman palikan lukematta sitä. Lisäsin satunnaisuutta, joten nyt jokainen tavu täytyy lukea. Yksi havainto muutti sen, mitä peli oikeasti opettaa.', 'The first test player was my five-year-old daughter. At first the syllable blocks always came in the same order, and she learned to pick the same block every time without reading it. I added randomisation, so every syllable now has to be read. One observation changed what the game actually teaches.') },
+  { lead: tr('Lapsi pelaa ilman, että kukaan lukee hänelle.', 'Children play without anyone reading to them.'), text: tr('Kaikki ohjeet puhutaan, ja Marjasiilissä luvut näytetään kolmella tavalla: puheena, pistekuviona ja numerona. Sanan pituus näkyy Tavujunassa vaunujen määränä. Aakkoskupla sanoo kirjaimesta äänteen, kuten “mmm”, eikä kirjaimen nimeä, koska lukemaan opitaan äänteillä.', 'Every instruction is spoken, and in Marjasiili numbers are shown three ways: spoken, as a dot pattern and as a numeral. In Tavujuna, the number of carriages shows how long the word is. Aakkoskupla says the letter’s sound, like “mmm”, not its name, because children learn to read with sounds.') },
+  { lead: tr('Apu ei ole virhe.', 'Help is not a mistake.'), text: tr('Satukylässä sanaa napauttamalla peli lukee sen tavu kerrallaan, ja tavuviivat haalistuvat pois sitä mukaa kuin lukeminen sujuu. Tuki vähenee lapsen tahdissa eikä aikataulun mukaan.', 'In Satukylä, tapping a word makes the game read it syllable by syllable, and the syllable dashes fade away as reading gets easier. Support fades at the child’s pace, not on a schedule.') },
+  { lead: tr('Mikään ei rankaise.', 'Nothing punishes.'), text: tr('Ei ajastinta, pisteitä eikä elämiä. Väärä tavu pomppaa lempeästi takaisin, ja liian monta marjaa saa siilin puhaltamaan posket pulleiksi. Vihjeet hehkuvat vasta kahden virheen jälkeen.', 'No timer, no score and no lives. A wrong syllable bounces back gently, and too many berries make the hedgehog puff its cheeks. Hints glow only after two misses.') },
+  { lead: tr('Harjoitusta siellä, missä sitä tarvitaan.', 'Practice where it’s needed.'), text: tr('Hankalat kierrokset tulevat useammin vastaan, kunnes ne onnistuvat kahdesti peräkkäin.', 'Rounds the child found tricky come back more often until they go right twice in a row.') },
+  { lead: tr('Jokainen sana tarkistetaan kuvaa vasten.', 'Every word is checked against its picture.'), text: tr('LAMA poistui, koska sana kirjoitetaan LAAMA, ja RUSINA vaihtui RYPÄLEEKSI, koska kuvassa oli tuoreita rypäleitä. Pienet yksityiskohdat ratkaisevat, luottavatko vanhemmat ja opettajat peliin.', 'LAMA was removed because the Finnish word is spelled LAAMA, and RUSINA (raisin) became RYPÄLE (grape) because its picture showed fresh grapes. Small details decide whether parents and teachers trust a game.') },
+  { lead: tr('Oma ääni, koottu kuin legoista.', 'My own voice, built like Lego.'), text: tr('Neljässä pelissä on yhteensä 443 äänitettä omalla äänelläni, ja nauhoitin ne Audacityllä, jota käytin ensimmäistä kertaa. Marjasiilissä lauseet kootaan paloista: “Haluan” + “kolme” + “mustikkaa”. 53 palasta siili sanoo jokaisen pelin lauseen ilman taukoja.', 'The four games have 443 clips in my own voice, recorded in Audacity, which I used for the first time. In Marjasiili, sentences are assembled from pieces: “Haluan” + “kolme” + “mustikkaa” (“I want three blueberries”). From 53 pieces, the hedgehog says every sentence in the game with no gaps.') },
+  { lead: tr('Aikuisilla on oma tilansa.', 'Adults have their own space.'), text: tr('Pienen lukon painaminen kolmen sekunnin ajan avaa aikuisten näkymän, joka näyttää edistymisen tasoittain. Se on ainoa näkymä, jossa on luettavaa tekstiä.', 'Holding a small lock for three seconds opens the adult view, which shows progress per level. It is the only screen with text to read.') },
+  { lead: tr('Toimii kaikkialla.', 'Works anywhere.'), text: tr('Pelit toimivat selaimessa tabletilla, tietokoneella ja puhelimella ilman asennusta. Isot kosketusalueet pienille käsille, liikkeen vähentäminen, suomenkieliset ruudunlukijan nimet ja pelaaminen ilman verkkoa tabletille asennettuna.', 'The games run in the browser on tablets, computers and phones with nothing to install. Large touch targets for small hands, reduced-motion support, Finnish screen reader labels, and offline play once installed on a tablet.') },
+  { lead: tr('Ei mainoksia eikä tietojen keräämistä.', 'No ads and no data collection.'), text: tr('Pelit eivät kerää lapsista mitään, eikä pelaaminen vaadi tunnusta. Edistyminen tallentuu vain laitteen omaan selaimeen. Kävijöiden laskemiseen tein oman evästeettömän PHP-laskurin, joka tallentaa vain nimettömiä lukumääriä, joten sivustolla ei ole ulkopuolisia analytiikkapalveluita.', 'The games collect nothing about children, and playing needs no account. Progress is saved only in the device’s own browser. To count visitors I built my own cookieless PHP counter that stores only anonymous totals, so the site has no third-party analytics.') },
+];
+const stats = [
+  { value: '4', text: tr('peliä samassa maailmassa 2–8-vuotiaille', 'games in one world for ages 2–8') },
+  { value: '2–8', text: tr('vuotiaille: kirjaimista lauseisiin ja laskemiseen', 'year-olds: from letters to sentences and counting') },
+  { value: '443', text: tr('äänitettä omalla äänelläni', 'voice clips in my own voice') },
+  { value: '0', text: tr('mainosta, evästettä ja pelinsisäistä ostosta', 'ads, cookies and in-app purchases') },
+];
+const siteShots = [
+  { file: 'sivusto-etusivu.webp', caption: tr('Pelinappulan etusivu: vesiväripilvet, kuvakirjamaisema ja logon kaksi pelinappulaa', 'The Pelinappula front page: watercolour clouds, a picture-book landscape and the two game pieces from the logo') },
+  { file: 'sivusto-pelit.webp', caption: tr('Pelikortit: ikäsuositus, kuvaus, pelitavat, lyhyt huomio aikuiselle ja laitemerkit', 'Game cards: age range, description, ways to play, a short note for grown-ups and device badges') },
+  { file: 'sivusto-tekija.webp', caption: tr('Hei, olen Tiu: kuka pelien takana on ja miksi', 'Hei, olen Tiu: who is behind the games and why') },
+];
+const phoneShots = [
+  { file: 'sivusto-mobiili-etusivu.webp', caption: tr('Etusivu puhelimella', 'Front page on a phone') },
+  { file: 'sivusto-mobiili-pelit.webp', caption: tr('Pelikortti puhelimella', 'A game card on a phone') },
+  { file: 'sivusto-mobiili-tekija.webp', caption: tr('Tekijä-osio puhelimella', 'The maker section on a phone') },
+];
+const aakkoskuplaShots = [
+  { file: 'aakkoskupla-kuplat.webp', caption: tr('Aakkoskupla: jokainen näppäin tekee kuplan, ja peli sanoo kirjaimen äänteen', 'Aakkoskupla: every key makes a bubble, and the game says the letter’s sound') },
+  { file: 'aakkoskupla-aloitus.webp', caption: tr('Aloitusnäkymä: neljä tasoa ikäsuosituksineen 2-vuotiaasta ylöspäin', 'Start screen: four levels with age suggestions from age 2 up') },
+];
+const satukylaShots = [
+  { file: 'satukyla-missa.webp', caption: tr('Satukylä, Missä?: MA-TO ON TUO-LIL-LA, ja lapsi vie madon tuolille', 'Satukylä, Where?: MA-TO ON TUO-LIL-LA (“the worm is on the chair”), and the child moves the worm onto the chair') },
+  { file: 'satukyla-aloitus.webp', caption: tr('Aloitusnäkymä: neljä tasoa ja höpsölauseet', 'Start screen: four levels and silly sentences') },
+  { file: 'satukyla-lue-ja-valitse.webp', caption: tr('Kuka tekee?: lue lause ja valitse siihen sopiva kuva', 'Who does it?: read the sentence and pick the picture that fits') },
+  { file: 'satukyla-millainen.webp', caption: tr('Millainen?: pieni vai iso sukka?', 'What kind?: a small sock or a big one?') },
+];
+const tavujunaShots = [
+  { file: 'tavujuna-rakenna.webp', caption: tr('Tavujuna, Rakenna: kuva näyttää sanan, vaunujen määrä sen pituuden, ja tavupalikat raahataan vaunuihin', 'Tavujuna, Build: the picture shows the word, the carriages its length, and the syllable blocks are dragged into them') },
+  { file: 'tavujuna-aloitus.webp', caption: tr('Aloitusnäkymä: neljä pelitilaa ja tasot kuvina, ei luettavaa', 'Start screen: four game modes and the levels as pictures, nothing to read') },
+  { file: 'tavujuna-kuuntele.webp', caption: tr('Kuuntele: lapsi kuulee sanan ja valitsee oikean junan kolmesta', 'Listen: the child hears a word and picks the right train out of three') },
+  { file: 'tavujuna-sahaa.webp', caption: tr('Sahaa: koko sana saapuu yhdellä vaunulla, ja lapsi sahaa sen tavuiksi', 'Split: a whole word arrives on one carriage, and the child saws it into syllables') },
+  { file: 'tavujuna-vapaa-leikki.webp', caption: tr('Vapaa leikki: oikea sana tuo kuvan, keksitty sana hassun otuksen', 'Free play: a real word brings its picture, a made-up word a funny creature') },
+];
+const marjasiiliShots = [
+  { file: 'marjasiili-laskeminen.webp', caption: tr('Marjasiili, taso 1: siili haluaa kolme mustikkaa, ja jokainen marja lasketaan ääneen', 'Marjasiili, level 1: the hedgehog wants three blueberries, and each berry is counted out loud') },
+  { file: 'marjasiili-aloitus.webp', caption: tr('Aloitusnäkymä: iso pelaa-nappi ja kuusi tasoa kuvina', 'Start screen: a big play button and six levels as pictures') },
+  { file: 'marjasiili-vertailu.webp', caption: tr('Taso 3, vertailu: kumpi siili on nälkäisempi?', 'Level 3, comparing: which hedgehog is hungrier?') },
+  { file: 'marjasiili-hajottaminen.webp', caption: tr('Taso 4, lukujen hajottaminen: lautasella on jo marjoja, montako vielä?', 'Level 4, splitting numbers: there are already berries on the plate, how many more?') },
+  { file: 'marjasiili-yhteenlasku.webp', caption: tr('Taso 5, yhteenlasku: kaksi mustikkaa ja kaksi puolukkaa', 'Level 5, adding: two blueberries and two lingonberries') },
+];
+---
+
+<PortfolioLayout
+  title={`${item.title} – Titiu Rajanto`}
+  description={tr('Pelinappula: neljä suomenkielistä oppimispeliä 2–8-vuotiaille, brändi ja julkaistu sivusto. Palvelumuotoilu, pelisuunnittelu, käyttöliittymä, ääni ja tekoälyavusteinen kehitys.', 'Pelinappula: four Finnish learning games for children aged 2–8, a brand and a published website. Service design, game design, UI, voice and AI-assisted development.')}
+>
+  <Fancybox slot="head" />
+
+  <!-- Intro -->
+  <Sheet label={tr('Työnäytteet', 'Work')} bottomLabel={number}>
+    <BackNav to="work" />
+    <header class="intro">
+      <p class="label intro__num">{tr('Työnäyte', 'Case')} {number} · {tr('Oma tuote', 'Own product')}</p>
+      <h1 class="display intro__title">Pelinappula</h1>
+      <div class="intro__lead">{item.intro.map((p) => <p>{p}</p>)}</div>
+      <ul class="tags">{item.tags.map((t) => <li>{t}</li>)}</ul>
+    </header>
+  </Sheet>
+
+  <!-- Case -->
+  <Sheet label="Pelinappula">
+    <div class="proj-head">
+      <div>
+        <p class="label proj-head__kicker">{tr('Oma tuote · 2026', 'Own product · 2026')}</p>
+        <h2 class="display proj-head__title">{tr('Ideasta neljäksi peliksi ja julkaistuksi sivustoksi', 'From idea to four games and a published website')}</h2>
+      </div>
+      {siteUrl && (
+        <a href={siteUrl} class="visit" target="_blank" rel="noopener">
+          {tr('Kokeile', 'Try it (in Finnish)')}<span class="visually-hidden"> {tr('Pelinappulan pelejä', '– the Pelinappula games')} {tr('(avautuu uuteen välilehteen)', '(opens in a new tab)')}</span> ↗
+        </a>
+      )}
+    </div>
+
+    <div class="banner">
+      <img src={img('pelinappula-banner.webp')} alt={tr('Pelinappulan logo ja iskulause: Pieniä pelejä, joissa oppiminen tuntuu leikiltä. Alla maisema, jossa seisovat sininen ja ruosteenpunainen pelinappula.', 'The Pelinappula logo and tagline: Small games where learning feels like play, above a landscape with a blue and a rust-red game piece')} width="1200" height="630" decoding="async" />
+    </div>
+
+    <div class="split">
+      <div class="prose">
+        <h3 class="step">{tr('Kipinä', 'The spark')}</h3>
+        <p>{tr('Kaipasin jotain tekemistä käsille ja päälle. Työpaikkojen välissä etsin projektia, joka saisi minut liikkeelle ja kehittäisi taitojani rakentavana suunnittelijana. Oppimispeli esikouluikäisille kolahti heti.', 'I needed something to do with my hands and my head. Between jobs, I was looking for a project that would get me moving and grow my skills as a designer who builds. A learning game for preschoolers clicked at once.')}</p>
+        <p>{tr('Sinä yönä en saanut unta. Pää oli täynnä pelejä, logoa, brändiä, kilpailijoita ja ajatuksia siitä, miten tästä voisi tulla oikea sivubisnes. Sitten keksin nimen: Pelinappula. Se on sanaleikki, sillä pelinappula siirtyy pelilaudalla, ja nappula on myös hellä sana pienelle lapselle. Kun nimi oli olemassa, koko juttu vaihtoi isommalle vaihteelle.', 'That night I couldn’t sleep. My head was full of the games, the logo, the brand, the competition and how this could become a real side business. Then the name came: Pelinappula. It’s a play on words: a pelinappula is a game piece, and nappula is also an affectionate Finnish word for a small child. Once the name existed, the whole thing shifted into another gear.')}</p>
+
+        <h3 class="step">{tr('Neljä peliä, yksi maailma', 'Four games, one world')}</h3>
+        <p>{tr('Pelinappulan pelit muodostavat polun kirjaimista lukemiseen. Aakkoskupla (2–5 v.) on pienimmille: jokainen näppäin tekee kuplan, jossa on iso kirjain, peli sanoo kirjaimen äänteen, ja kuplan puhjetessa esiin kurkistaa kuva. Tasoilla lapsi paukuttelee vapaasti, etsii kirjaimia, löytää oman nimensä kirjaimet ja kirjoittaa sanoja.', 'Pelinappula’s games form a path from letters to reading. Aakkoskupla (“alphabet bubble”, ages 2–5) is for the youngest: every key makes a bubble with a big capital letter, the game says the letter’s sound, and when the bubble pops a picture peeks out. Across its levels the child bangs keys freely, finds letters, finds the letters of their own name and spells words.')}</p>
+        <p>{tr('Tavujuna (4–6 v.) opettaa yhdistämään tavuja sanoiksi, eli askeleen kirjainten tuntemisesta lukemiseen. Tavupalikat raahataan junanvaunuihin, ja valmis juna yhdistää tavut sanaksi ja vie sen lapsen omaan kylään. Suomessa tavut ovat säännöllisiä, joten peli on rakennettu juuri suomen kielen ympärille.', 'Tavujuna (“syllable train”, ages 4–6) teaches children to blend syllables into words, the step between knowing letters and reading. Syllable blocks are dragged into train carriages, and the finished train blends them into a word and drives it to the child’s own village. Finnish syllables are regular, so the game is built around Finnish specifically.')}</p>
+        <p>{tr('Satukylä (5–8 v.) jatkaa Tavujunan jälkeen tavuista lauseisiin. Lapsi lukee lyhyen lauseen, ja se tapahtuu kuvassa: SII-LI NUK-KUU, ja siili nukahtaa. Lapsi valitsee lauseeseen sopivan kuvan, etsii oikean värisen tai kokoisen esineen, vie hahmon oikeaan paikkaan ja rakentaa omia höpsölauseita.', 'Satukylä (“story village”, ages 5–8) picks up after Tavujuna, from syllables to sentences. The child reads a short sentence and it happens in the picture: SII-LI NUK-KUU (“the hedgehog sleeps”), and the hedgehog falls asleep. The child picks the picture that fits, finds the thing of the right colour or size, moves a character to the right place and builds silly sentences of their own.')}</p>
+        <p>{tr('Marjasiili (3–5 v.) opettaa lukukäsitettä: laskemista, vertailua, lukujen hajottamista, yhteenlaskua ja jakamista. Nälkäinen siili pyytää marjoja, lapsi raahaa ne lautaselle, ja jokainen marja lasketaan ääneen. Sama siili kulkee kaikissa peleissä, ja kaikki neljä elävät samassa käsinmaalatussa kuvakirjamaailmassa.', 'Marjasiili (“berry hedgehog”, ages 3–5) teaches number sense: counting, comparing, splitting numbers, adding and sharing. A hungry hedgehog asks for berries, the child drags them onto its plate, and each berry is counted out loud. The same hedgehog appears in every game, and all four live in the same hand-painted picture-book world.')}</p>
+
+        <h3 class="step">{tr('Sivusto', 'The website')}</h3>
+        <p>{tr('Sivusto on rakennettu Astrolla. Ilme jatkaa pelien kuvakirjamaailmaa: kermanvärinen paperi, vesiväripilvet yläpalkissa, maisema, jossa logon kaksi pelinappulaa seisovat, ja otsikoissa leikkisä Grandstander leipätekstin Nunitoa vasten. Logossa PELINAPPULA-sanan kaksi A-kirjainta ovat hymyileviä pelinappuloita.', 'The site is built with Astro. Its look continues the games’ picture-book world: cream paper, watercolour clouds in the header, a landscape where the two game pieces from the logo stand, and playful Grandstander headings against Nunito body text. In the logo, the two A letters of PELINAPPULA are smiling game pieces.')}</p>
+        <p>{tr('Etusivu on tehty vanhemmalle, joka miettii, sopiiko peli omalle lapselle. Jokaisella pelillä on kortti, jossa on ikäsuositus, lyhyt kuvaus, pelitavat, lyhyt huomio aikuiselle ja laitemerkit. Aikuisille-osiossa voi antaa palautetta tai liittyä sähköpostilistalle, ja Hei, olen Tiu -osio kertoo, kuka pelien takana on ja miksi.', 'The front page is made for a parent wondering whether a game suits their child. Each game has a card with an age range, a short description, ways to play, a short note for grown-ups and device badges. In the For grown-ups section you can give feedback or join the email list, and the Hei, olen Tiu (“Hi, I’m Tiu”) section tells who is behind the games and why.')}</p>
+
+        <h3 class="step">{tr('Roolini', 'My role')}</h3>
+        <p>{tr('Kaikki: konsepti, palvelu- ja pelisuunnittelu, käyttöliittymä, brändi, sivusto, äänitykset ja tuotepäätökset. Minä määritin suunnan, arvioin jokaisen version, testasin oikean lapsen kanssa ja äänitin puheet. Claude Code kirjoitti koodin, piirsi kuvitukset SVG:nä ja hoiti yksityiskohdat.', 'Everything: the concept, service and game design, UI, brand, website, voice recordings and product decisions. I set the direction, judged every version, tested with a real child and recorded the voice. Claude Code wrote the code, drew the illustrations as SVG and handled the details.')}</p>
+
+        <h3 class="step">{tr('Miten etenin', 'How I went about it')}</h3>
+        <ul class="bullets">{process.map((p) => <li><b>{p.lead}</b> {p.text}</li>)}</ul>
+
+        <h3 class="step">{tr('Keskeiset ratkaisut', 'Key solutions')}</h3>
+        <ul class="bullets">{solutions.map((p) => <li><b>{p.lead}</b> {p.text}</li>)}</ul>
+
+        <h3 class="step">{tr('Ansaintamalli ja jatko', 'Business model and what’s next')}</h3>
+        <p>{tr('Pelit ovat ilmaisia testivaiheen ajan, jotta saan palautetta perheiltä. Myöhemmin pelit tulevat käyttöön tilauksella. Sivustolla ei ole mainoksia eikä pelinsisäisiä ostoksia, eikä tule olemaan.', 'The games are free during the test phase, so I can gather feedback from families. Later they will be available by subscription. The site has no ads or in-app purchases, and never will.')}</p>
+        <p>{tr('Seuraavaksi kerään palautetta perheiltä, otan käyttöön oman pelinappula.fi-osoitteen ja teen seuraavia pelejä samaan maailmaan. Tulossa ovat kellopeli ja seikkailu, ja Päätä sinä! -kortilla vanhemmat ja lapset voivat ehdottaa seuraavaa peliä.', 'Next I’ll gather feedback from families, move the site to its own pelinappula.fi address and make more games for the same world. A clock game and an adventure are coming, and with the “You decide!” card parents and children can suggest the next game.')}</p>
+
+        <h3 class="step">{tr('Mitä opin', 'What I learned')}</h3>
+        <p>{tr('Suurin yllätys oli nopeus. Tällä tavalla työskentely on rentouttavaa: saan pysyä suunnittelijan ja päättäjän roolissa, kun rakentaminen tapahtuu ympärillä. Pelinappula näyttää, että pystyn viemään tuotteen itsenäisesti ideasta julkaisuun, ja miten teen työtä tekoälyn kanssa: minä johdan, päätän ja testaan oikeilla käyttäjillä, ja tekoäly auttaa rakentamaan tahdilla, joka ennen vaati kokonaisen tiimin.', 'The biggest surprise was the speed. Working this way is relaxing: I can stay in the role of designer and decision maker while the building happens around me. Pelinappula shows that I can take a product from idea to release on my own, and how I work with AI: I lead, decide and test with real users, and AI helps me build at a pace that used to need a team.')}</p>
+      </div>
+      <div class="media">
+        <img src={img('pelinappula-logo.svg')} alt={tr('Pelinappulan logo, jossa kaksi A-kirjainta ovat hymyileviä pelinappuloita, sininen poika ja ruosteenpunainen lettipäinen tyttö', 'The Pelinappula logo, where the two A letters are smiling game pieces, a blue boy and a rust-red girl with pigtails')} width="1060" height="140" loading="lazy" decoding="async" />
+      </div>
+    </div>
+
+    <div class="results">
+      <p class="label">{tr('Lyhyesti', 'At a glance')}</p>
+      <div class="stats">
+        {stats.map((s) => <div class="stat"><b class="display">{s.value}</b><span>{s.text}</span></div>)}
+      </div>
+    </div>
+
+    <div class="block block--line">
+      <p class="label gallery-label">{tr('Sivusto', 'Website')}</p>
+      <CaseGallery kind="shots" group="sivusto" items={siteShots} base="/img/pelinappula/" heroFirst />
+      <CaseGallery kind="phones" group="sivusto" items={phoneShots} base="/img/pelinappula/" small />
+    </div>
+
+    <div class="block block--line">
+      <p class="label gallery-label">Aakkoskupla</p>
+      <CaseGallery kind="shots" group="aakkoskupla" items={aakkoskuplaShots} base="/img/pelinappula/" />
+    </div>
+
+    <div class="block block--line">
+      <p class="label gallery-label">Tavujuna</p>
+      <CaseGallery kind="shots" group="tavujuna" items={tavujunaShots} base="/img/pelinappula/" heroFirst />
+    </div>
+
+    <div class="block block--line">
+      <p class="label gallery-label">Satukylä</p>
+      <CaseGallery kind="shots" group="satukyla" items={satukylaShots} base="/img/pelinappula/" heroFirst />
+    </div>
+
+    <div class="block block--line">
+      <p class="label gallery-label">Marjasiili</p>
+      <CaseGallery kind="shots" group="marjasiili" items={marjasiiliShots} base="/img/pelinappula/" heroFirst />
+    </div>
+  </Sheet>
+
+  <ContactSheet />
+</PortfolioLayout>
+
+<style>
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 120px var(--pad) 48px;
+  }
+  .intro__num { color: var(--plum); }
+  .intro__title { font-size: clamp(44px, 8vw, 112px); line-height: 0.92; color: var(--orange); }
+  .intro__lead { display: flex; flex-direction: column; gap: 16px; max-width: 760px; font-size: 19px; line-height: 30px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags li { font-size: 16px; line-height: 1.2; padding: 7px 14px; border: var(--line); border-radius: 999px; }
+
+  .proj-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 40px var(--pad);
+    background: var(--plum);
+    color: var(--paper);
+  }
+  .proj-head__kicker { color: var(--plum-soft); margin-bottom: 8px; }
+  .proj-head__title { font-size: clamp(32px, 5vw, 64px); line-height: 1; }
+  .visit {
+    flex-shrink: 0;
+    padding: 10px 20px;
+    border: 1px solid var(--paper);
+    border-radius: 999px;
+    font-weight: 700;
+    color: var(--paper);
+    text-decoration: none;
+  }
+  .visit:hover { background: var(--paper); color: var(--plum); }
+
+  .banner { background: #f1ece0; border-bottom: var(--line); }
+  .banner img { display: block; width: 100%; max-width: 1200px; height: auto; margin: 0 auto; }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 48px;
+    padding: 40px var(--pad);
+    align-items: start;
+  }
+  .prose { display: flex; flex-direction: column; gap: 14px; line-height: 28px; font-size: 17px; overflow-wrap: break-word; }
+  .prose > * { max-width: 720px; }
+  .step { font-family: var(--font-display); font-weight: 400; font-size: 18px; text-transform: uppercase; color: var(--plum); margin-top: 10px; }
+  .step:first-child { margin-top: 0; }
+  .bullets { display: flex; flex-direction: column; gap: 8px; }
+  .bullets > li { position: relative; padding-left: 22px; }
+  .bullets > li::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 10px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--orange);
+  }
+  .media { position: sticky; top: 24px; }
+  .media img { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; }
+
+  .block { padding: 40px var(--pad); }
+  .block--line { border-top: var(--line); }
+  .gallery-label { color: var(--plum); }
+
+  .results { padding: 32px var(--pad); border-top: var(--line); background: var(--plum-soft); }
+  .results .label { color: var(--plum); margin-bottom: 16px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; }
+  .stat { display: flex; flex-direction: column; gap: 6px; line-height: 24px; }
+  .stat b { font-size: clamp(32px, 4vw, 48px); line-height: 1; color: var(--plum); font-weight: 400; }
+
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+
+  @media (max-width: 900px) {
+    .intro { padding-top: 56px; }
+    .intro__title { font-size: clamp(32px, 9.5vw, 56px); }
+    .proj-head { flex-direction: column; align-items: flex-start; padding: 32px var(--pad); }
+    .proj-head__title { font-size: clamp(26px, 7.5vw, 40px); }
+    .split { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .media { position: static; }
+    .media img { max-width: 280px; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
+    .stat b { font-size: 30px; }
+    .visit { padding: 12px 20px; }
+  }
+</style>

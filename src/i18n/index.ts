@@ -14,6 +14,7 @@ export const useLang = (url: URL) => {
 const routes: Record<string, Record<Lang, string>> = {
   home: { fi: '/', en: '/en/' },
   diy: { fi: '/tee-se-itse', en: '/en/diy' },
+  pelinappula: { fi: '/tyonaytteet/pelinappula', en: '/en/work/pelinappula' },
   'kansan-budjetti': { fi: '/tyonaytteet/kansan-budjetti', en: '/en/work/peoples-budget' },
   e21: { fi: '/tyonaytteet/e21', en: '/en/work/e21' },
   'ystavyyden-majatalo': { fi: '/tyonaytteet/ystavyyden-majatalo', en: '/en/work/friendship-inn' },

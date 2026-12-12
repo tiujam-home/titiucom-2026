@@ -11,6 +11,14 @@ export interface Case {
 
 export const getCases = (tr: Tr): Case[] => [
   {
+    slug: 'pelinappula',
+    title: 'Pelinappula',
+    tags: [tr('Oma tuote', 'Own product'), tr('Palvelumuotoilu', 'Service design'), tr('Pelisuunnittelu', 'Game design'), tr('Käyttöliittymäsuunnittelu', 'UI design'), tr('Brändi', 'Branding'), 'Astro', tr('Äänisuunnittelu', 'Voice recording'), tr('Tekoälyavusteinen kehitys', 'AI-assisted development'), 'Claude Code', tr('Käyttäjätestaus', 'User testing')],
+    intro: [
+      tr('Pelinappula on oma pieni oppimispelien sivustoni 2–8-vuotiaille suomalaislapsille. Siinä on neljä peliä samassa kuvakirjamaailmassa: Aakkoskuplassa opitaan kirjaimia ja äänteitä, Tavujunassa yhdistetään tavuja sanoiksi, Satukylässä luetaan ensimmäisiä lauseita ja Marjasiilissä nälkäinen siili opettaa laskemaan. Suunnittelin pelit, brändin ja sivuston, ja sivusto on julkaistu. Pelit ovat ilmaisia testivaiheen ajan, eikä niissä ole mainoksia eikä tietojen keräämistä. Minä tein päätökset ja äänitin puheet, ja Claude Code teki raskaan työn.', 'Pelinappula is my own small learning-game site for Finnish children aged 2–8. It has four games in one picture-book world: Aakkoskupla teaches letters and sounds, Tavujuna blends syllables into words, Satukylä is for reading first sentences, and in Marjasiili a hungry hedgehog teaches counting. I designed the games, the brand and the website, and the site is live. The games are free during the test phase, with no ads and no data collection. I made the decisions and recorded the voice, and Claude Code did the heavy lifting.'),
+    ],
+  },
+  {
     slug: 'kansan-budjetti',
     title: tr('Kansan budjetti', 'The People’s Budget'),
     tags: [tr('Oma konsepti', 'Own concept'), tr('Palvelumuotoilu', 'Service design'), tr('Käyttöliittymäsuunnittelu', 'UI design'), tr('Tekoälyavusteinen kehitys', 'AI-assisted development'), 'Claude Code', tr('Saavutettavuus', 'Accessibility')],
