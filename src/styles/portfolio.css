@@ -5,6 +5,9 @@
   --plum: #812C6C;
   --plum-soft: #F2DDED;
   --orange: #FF9C00;
+  /* Orange for text, icons and outlines on white: #FF9C00 is only 2.1:1 on white,
+     this one is 3.5:1 (WCAG AA for large text and UI parts). Use --orange for fills. */
+  --orange-deep: #CC7400;
   --paper: #FFFFFF;
   --page: #EEEEEE;
   --line: 1px solid var(--ink);
@@ -71,8 +74,8 @@ a { color: inherit; }
   height: 56px;
   flex-shrink: 0;
   border-radius: 50%;
-  border: 1px solid var(--orange);
-  color: var(--orange);
+  border: 1px solid var(--orange-deep);
+  color: var(--orange-deep);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -80,7 +83,7 @@ a { color: inherit; }
   text-decoration: none;
   transition: background 0.15s ease, color 0.15s ease;
 }
-a:hover .circle, .circle:hover { background: var(--orange); color: var(--paper); }
+a:hover .circle, .circle:hover { background: var(--orange); border-color: var(--orange); color: var(--ink); }
 .circle--filled { background: var(--paper); border-color: var(--paper); }
 
 @media (max-width: 900px) {
@@ -90,3 +93,16 @@ a:hover .circle, .circle:hover { background: var(--orange); color: var(--paper);
 
 /* Keeps a brand name's own casing inside uppercase text (see src/utils/keepCase.ts) */
 .keep-case { text-transform: none; }
+
+/* Text for screen readers only */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
