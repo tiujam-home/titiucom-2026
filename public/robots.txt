@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://titiu.com/sitemap-index.xml
