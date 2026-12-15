@@ -7,7 +7,6 @@ import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
 import Sheet from '../../components/portfolio/Sheet.astro';
 import BackNav from '../../components/portfolio/BackNav.astro';
 import ContactSheet from '../../components/portfolio/ContactSheet.astro';
-import Fancybox from '../../components/portfolio/Fancybox.astro';
 import { useLang } from '../../i18n';
 
 const { tr } = useLang(Astro.url);
@@ -79,7 +78,6 @@ const projects: Project[] = [
 ---
 
 <PortfolioLayout title={tr('Omat projektit – Titiu Rajanto', 'Personal projects – Titiu Rajanto')} description={tr('Titiu Rajannon tee-se-itse-projekteja: huonekaluja ja muita rakennelmia.', 'DIY projects by Titiu Rajanto: furniture and other builds.')}>
-  <Fancybox slot="head" />
 
   <Sheet label={tr('Omat projektit', 'Personal projects')}>
     <BackNav to="about" />
@@ -106,7 +104,7 @@ const projects: Project[] = [
       {p.photos.length > 0 && (
         <div class:list={['photos', { 'photos--pair': p.photos.length > 1 }]}>
           {p.photos.map((ph) => (
-            <a class="photo" href={img(ph.file)} data-fancybox={`diy-${p.id}`} data-caption={ph.alt}>
+            <a class="photo" href={img(ph.file)} data-lightbox={`diy-${p.id}`} data-caption={ph.alt}>
               <img src={img(ph.file)} alt={ph.alt} width={ph.width} height={ph.height} loading="lazy" decoding="async" />
             </a>
           ))}

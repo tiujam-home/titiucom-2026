@@ -1,0 +1,87 @@
+---
+/**
+ * At-a-glance strip at the top of a case page: challenge, role, solution and result,
+ * plus an optional link to the live site or demo. Goes inside the intro Sheet.
+ */
+import { useLang } from '../../i18n';
+
+interface Props {
+  challenge: string;
+  role: string;
+  solution: string;
+  result: string;
+  link?: { href: string; label: string; srLabel: string };
+}
+
+const { tr } = useLang(Astro.url);
+const { challenge, role, solution, result, link } = Astro.props;
+const items = [
+  { term: tr('Haaste', 'Challenge'), text: challenge },
+  { term: tr('Roolini', 'My role'), text: role },
+  { term: tr('Ratkaisu', 'Solution'), text: solution },
+  { term: tr('Tulos', 'Result'), text: result },
+];
+---
+
+<section class="summary" aria-label={tr('Työnäyte lyhyesti', 'Case at a glance')}>
+  <dl class="summary__grid">
+    {items.map((i) => (
+      <div class="summary__item">
+        <dt class="label">{i.term}</dt>
+        <dd>{i.text}</dd>
+      </div>
+    ))}
+  </dl>
+  {link && (
+    <div class="summary__cta">
+      <a href={link.href} class="summary__link" target="_blank" rel="noopener">
+        {link.label}<span class="visually-hidden"> {link.srLabel} {tr('(avautuu uuteen välilehteen)', '(opens in a new tab)')}</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  )}
+</section>
+
+<style>
+  .summary { border-top: var(--line); }
+  .summary__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .summary__item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px var(--pad);
+    border-right: var(--line);
+    line-height: 24px;
+  }
+  .summary__item:last-child { border-right: none; background: var(--plum); color: var(--paper); }
+  .summary__item dt { color: var(--plum); font-size: 14px; }
+  .summary__item:last-child dt { color: var(--plum-soft); }
+  .summary__cta { border-top: var(--line); }
+  .summary__link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 20px var(--pad);
+    background: var(--orange);
+    color: var(--ink);
+    font-size: 20px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.15s ease;
+  }
+  .summary__link:hover { background: #FFB233; }
+  .summary__link:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
+
+  @media (max-width: 1100px) {
+    .summary__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .summary__item:nth-child(2) { border-right: none; }
+    .summary__item:nth-child(-n + 2) { border-bottom: var(--line); }
+  }
+  @media (max-width: 640px) {
+    .summary__grid { grid-template-columns: 1fr; }
+    .summary__item { border-right: none; border-bottom: var(--line); padding: 20px var(--pad); }
+    .summary__item:last-child { border-bottom: none; }
+    .summary__link { font-size: 18px; }
+  }
+</style>

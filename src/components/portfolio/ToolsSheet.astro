@@ -7,17 +7,17 @@ const { tr } = useLang(Astro.url);
 const groups = [
   {
     title: tr('Suunnittelu', 'Design'),
-    tools: ['Adobe Suite', tr('Käyttöliittymämallit', 'UI patterns'), tr('Prototypointi', 'Prototyping'), tr('Graafinen suunnittelu', 'Graphic design'), tr('Palvelumuotoilu ja CX', 'Service and CX design'), 'Paper', 'Figma', tr('Tuotemuotoilu', 'Product design'), tr('Painotuotteet', 'Print'), tr('Brändistrategia', 'Brand strategy'), tr('Sisustussuunnittelu', 'Interior design')],
+    tools: [tr('Käyttöliittymämallit', 'UI patterns'), tr('Design systemit', 'Design systems'), tr('Saavutettavuus (WCAG)', 'Accessibility (WCAG)'), tr('Prototypointi', 'Prototyping'), tr('Graafinen suunnittelu', 'Graphic design'), tr('Palvelumuotoilu ja CX', 'Service and CX design'), 'Figma', 'Paper', 'Adobe Illustrator', tr('Tuotemuotoilu', 'Product design'), tr('Painotuotteet', 'Print'), tr('Brändistrategia', 'Brand strategy'), tr('Sisustussuunnittelu', 'Interior design')],
     growing: [tr('Työpajojen fasilitointi', 'Workshop facilitation')],
   },
   {
     title: tr('Kehitys', 'Development'),
-    tools: [tr('Tekoälyavusteinen kehitys', 'AI-assisted development'), 'Claude Code', 'HTML5', 'CSS3/SASS/LESS', 'Bootstrap 5.3', 'Astro', 'Wordpress', tr('Verkkostandardit', 'Web standards'), 'Visual Studio', 'VS Code'],
-    growing: ['JavaScript'],
+    tools: [tr('Tekoälyavusteinen kehitys', 'AI-assisted development'), 'Claude Code', 'HTML', 'CSS/Sass', 'Bootstrap 5.3', 'Astro', 'WordPress', tr('Verkkostandardit', 'Web standards'), 'Git & GitHub', 'VS Code'],
+    growing: [tr('JavaScript ja TypeScript', 'JavaScript and TypeScript')],
   },
   {
     title: tr('Johtaminen', 'Management'),
-    tools: [tr('Avainasiakkuuksien hoito', 'Key account management'), tr('Projektijohtaminen', 'Project management'), 'Google Workspace', 'MS Office', tr('Dokumentointi', 'Documentation'), tr('Tiedonhallinta', 'Information management'), tr('Kirjanpito', 'Accounting'), tr('Mentorointi', 'Mentoring')],
+    tools: [tr('Avainasiakkuuksien hoito', 'Key account management'), tr('Projektijohtaminen', 'Project management'), 'Google Workspace', 'Microsoft 365', tr('Dokumentointi', 'Documentation'), tr('Tiedonhallinta', 'Information management'), tr('Kirjanpito', 'Accounting'), tr('Mentorointi', 'Mentoring')],
     growing: [tr('Liiketoimintastrategia', 'Business strategy')],
   },
 ];

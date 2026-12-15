@@ -7,7 +7,6 @@ import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
 import Sheet from '../../components/portfolio/Sheet.astro';
 import BackNav from '../../components/portfolio/BackNav.astro';
 import ContactSheet from '../../components/portfolio/ContactSheet.astro';
-import Fancybox from '../../components/portfolio/Fancybox.astro';
 import CaseGallery from '../../components/portfolio/CaseGallery.astro';
 import { getCases } from '../../data/cases';
 import { keepCase } from '../../utils/keepCase';
@@ -345,7 +344,6 @@ const projects: Project[] = [
 >
   <Fragment slot="head">
     <meta name="robots" content="noindex, nofollow" />
-    <Fancybox />
   </Fragment>
 
   <!-- Intro -->

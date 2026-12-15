@@ -1,7 +1,7 @@
 ---
 /**
- * Screenshot or phone gallery for case pages. Images open in fancyBox
- * (needs <Fancybox slot="head" /> on the page). Same `group` = one gallery.
+ * Screenshot or phone gallery for case pages. Images open in the lightbox
+ * (see Lightbox.astro, included by PortfolioLayout). Same `group` = one gallery.
  */
 interface Props {
   kind: 'shots' | 'phones';
@@ -20,7 +20,7 @@ const src = (f: string) => `${base}${f}`;
   <div class:list={['shots', { 'shots--hero': heroFirst, 'shots--n3': heroFirst && items.length === 4 }]}>
     {items.map((s) => (
       <figure class="shot">
-        <a href={src(s.file)} data-fancybox={`case-${group}`} data-caption={s.caption}>
+        <a href={src(s.file)} data-lightbox={`case-${group}`} data-caption={s.caption}>
           <span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>
           <img src={src(s.file)} alt={s.caption} loading="lazy" decoding="async" />
         </a>
@@ -32,7 +32,7 @@ const src = (f: string) => `${base}${f}`;
   <div class:list={['phones', { 'phones--small': small }]}>
     {items.map((s) => (
       <figure class="phone">
-        <a href={src(s.file)} data-fancybox={`case-${group}`} data-caption={s.caption}>
+        <a href={src(s.file)} data-lightbox={`case-${group}`} data-caption={s.caption}>
           <img src={src(s.file)} alt={s.caption} loading="lazy" decoding="async" />
         </a>
         <figcaption>{s.caption}</figcaption>
