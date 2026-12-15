@@ -23,8 +23,7 @@ const number = String(index + 1).padStart(2, '0');
 const img = (f: string) => `/img/pelinappula/${f}`;
 
 // The live games; the "Kokeile" button is hidden while this is empty.
-// Switch to 'https://pelinappula.fi/' once the domain points to the site.
-const siteUrl = 'https://pelinappula.titiu.com/';
+const siteUrl = 'https://pelinappula.fi/';
 
 type Point = { lead: string; text: string };
 const process: Point[] = [
@@ -158,7 +157,7 @@ const marjasiiliShots = [
 
         <h3 class="step">{tr('Ansaintamalli ja jatko', 'Business model and what’s next')}</h3>
         <p>{tr('Pelit ovat ilmaisia testivaiheen ajan, jotta saan palautetta perheiltä. Myöhemmin pelit tulevat käyttöön tilauksella. Sivustolla ei ole mainoksia eikä pelinsisäisiä ostoksia, eikä tule olemaan.', 'The games are free during the test phase, so I can gather feedback from families. Later they will be available by subscription. The site has no ads or in-app purchases, and never will.')}</p>
-        <p>{tr('Seuraavaksi kerään palautetta perheiltä, otan käyttöön oman pelinappula.fi-osoitteen ja teen samaan maailmaan paljon uusia pelejä. Tulossa ovat kellopeli ja seikkailu, ja Päätä sinä! -kortilla vanhemmat ja lapset voivat ehdottaa seuraavaa peliä.', 'Next I’ll gather feedback from families, move the site to its own pelinappula.fi address and make many more games for the same world. A clock game and an adventure are coming, and with the “You decide!” card parents and children can suggest the next game.')}</p>
+        <p>{tr('Seuraavaksi kerään palautetta perheiltä ja teen samaan maailmaan paljon uusia pelejä. Tulossa ovat kellopeli ja seikkailu, ja Päätä sinä! -kortilla vanhemmat ja lapset voivat ehdottaa seuraavaa peliä.', 'Next I’ll gather feedback from families and make many more games for the same world. A clock game and an adventure are coming, and with the “You decide!” card parents and children can suggest the next game.')}</p>
 
         <h3 class="step">{tr('Mitä opin', 'What I learned')}</h3>
         <p>{tr('Suurin yllätys oli nopeus. Tällä tavalla työskentely on rentouttavaa: saan pysyä suunnittelijan ja päättäjän roolissa, kun rakentaminen tapahtuu ympärillä. Pelinappula näyttää, että pystyn viemään tuotteen itsenäisesti ideasta julkaisuun, ja miten teen työtä tekoälyn kanssa: minä johdan, päätän ja testaan oikeilla käyttäjillä, ja tekoäly auttaa rakentamaan tahdilla, joka ennen vaati kokonaisen tiimin.', 'The biggest surprise was the speed. Working this way is relaxing: I can stay in the role of designer and decision maker while the building happens around me. Pelinappula shows that I can take a product from idea to release on my own, and how I work with AI: I lead, decide and test with real users, and AI helps me build at a pace that used to need a team.')}</p>
