@@ -7,7 +7,6 @@ import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
 import Sheet from '../../components/portfolio/Sheet.astro';
 import BackNav from '../../components/portfolio/BackNav.astro';
 import ContactSheet from '../../components/portfolio/ContactSheet.astro';
-import Fancybox from '../../components/portfolio/Fancybox.astro';
 import { useLang } from '../../i18n';
 
 const { tr } = useLang(Astro.url);
@@ -79,7 +78,6 @@ const projects: Project[] = [
 ---
 
 <PortfolioLayout title={tr('Omat projektit – Titiu Rajanto', 'Personal projects – Titiu Rajanto')} description={tr('Titiu Rajannon tee-se-itse-projekteja: huonekaluja ja muita rakennelmia.', 'DIY projects by Titiu Rajanto: furniture and other builds.')}>
-  <Fancybox slot="head" />
 
   <Sheet label={tr('Omat projektit', 'Personal projects')}>
     <BackNav to="about" />
@@ -106,7 +104,7 @@ const projects: Project[] = [
       {p.photos.length > 0 && (
         <div class:list={['photos', { 'photos--pair': p.photos.length > 1 }]}>
           {p.photos.map((ph) => (
-            <a class="photo" href={img(ph.file)} data-fancybox={`diy-${p.id}`} data-caption={ph.alt}>
+            <a class="photo" href={img(ph.file)} data-lightbox={`diy-${p.id}`} data-caption={ph.alt}>
               <img src={img(ph.file)} alt={ph.alt} width={ph.width} height={ph.height} loading="lazy" decoding="async" />
             </a>
           ))}
@@ -135,7 +133,7 @@ const projects: Project[] = [
     border-bottom: var(--line);
   }
   .intro__kicker { color: var(--plum); }
-  .intro__title { font-size: clamp(44px, 8vw, 112px); line-height: 0.92; color: var(--orange); }
+  .intro__title { font-size: clamp(44px, 8vw, 112px); line-height: 0.92; color: var(--orange-deep); }
   .intro__lead { display: flex; flex-direction: column; gap: 16px; max-width: 760px; font-size: 19px; line-height: 30px; }
 
   .toc { display: flex; flex-wrap: wrap; gap: 8px; padding: 24px var(--pad); }
@@ -174,7 +172,7 @@ const projects: Project[] = [
   .photos--pair { grid-template-columns: 1fr 1fr; }
   .photos--pair .photo + .photo { border-left: var(--line); }
   .photo { display: flex; align-items: center; justify-content: center; cursor: zoom-in; }
-  .photo:focus-visible { outline: 2px solid var(--orange); outline-offset: -4px; }
+  .photo:focus-visible { outline: 2px solid var(--orange-deep); outline-offset: -4px; }
   .photo img { display: block; width: 100%; height: auto; max-height: 900px; object-fit: contain; transition: opacity 0.15s ease; }
   .photo:hover img { opacity: 0.92; }
 
@@ -204,7 +202,7 @@ const projects: Project[] = [
     top: 14px;
     font-family: var(--font-display);
     font-size: 20px;
-    color: var(--orange);
+    color: var(--orange-deep);
   }
 
   .visually-hidden {

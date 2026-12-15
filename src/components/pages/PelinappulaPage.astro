@@ -8,8 +8,8 @@ import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
 import Sheet from '../../components/portfolio/Sheet.astro';
 import BackNav from '../../components/portfolio/BackNav.astro';
 import ContactSheet from '../../components/portfolio/ContactSheet.astro';
-import Fancybox from '../../components/portfolio/Fancybox.astro';
 import CaseGallery from '../../components/portfolio/CaseGallery.astro';
+import CaseSummary from '../../components/portfolio/CaseSummary.astro';
 import { getCases } from '../../data/cases';
 import { useLang } from '../../i18n';
 
@@ -94,7 +94,6 @@ const marjasiiliShots = [
   title={`${item.title} – Titiu Rajanto`}
   description={tr('Pelinappula: neljä suomenkielistä oppimispeliä 2–8-vuotiaille, brändi ja julkaistu sivusto. Palvelumuotoilu, pelisuunnittelu, käyttöliittymä, ääni ja tekoälyavusteinen kehitys.', 'Pelinappula: four Finnish learning games for children aged 2–8, a brand and a published website. Service design, game design, UI, voice and AI-assisted development.')}
 >
-  <Fancybox slot="head" />
 
   <!-- Intro -->
   <Sheet label={tr('Työnäytteet', 'Work')} bottomLabel={number}>
@@ -105,6 +104,13 @@ const marjasiiliShots = [
       <div class="intro__lead">{item.intro.map((p) => <p>{p}</p>)}</div>
       <ul class="tags">{item.tags.map((t) => <li>{t}</li>)}</ul>
     </header>
+    <CaseSummary
+      challenge={tr('Suomenkielisiä oppimispelejä 2–8-vuotiaille, joita lapsi pystyy pelaamaan ilman, että kukaan lukee hänelle.', 'Finnish learning games for ages 2–8 that a child can play without anyone reading to them.')}
+      role={tr('Kaikki: konsepti, peli- ja käyttöliittymäsuunnittelu, brändi, sivusto ja äänitykset. Claude Code kirjoitti koodin.', 'Everything: concept, game and UI design, brand, website and voice recordings. Claude Code wrote the code.')}
+      solution={tr('Neljä peliä samassa kuvakirjamaailmassa, puhutut ohjeet, ei rangaistuksia ja yhteinen design system.', 'Four games in one picture-book world, spoken instructions, no penalties and a shared design system.')}
+      result={tr('Julkaistu sivusto, 443 äänitettä omalla äänelläni ja testaus oikean lapsen kanssa. Ei mainoksia eikä tietojen keräämistä.', 'A published website, 443 clips in my own voice and testing with a real child. No ads and no data collection.')}
+      link={siteUrl ? { href: siteUrl, label: tr('Kokeile pelejä', 'Try the games (in Finnish)'), srLabel: 'Pelinappula' } : undefined}
+    />
   </Sheet>
 
   <!-- Case -->
@@ -207,7 +213,7 @@ const marjasiiliShots = [
     padding: 120px var(--pad) 48px;
   }
   .intro__num { color: var(--plum); }
-  .intro__title { font-size: clamp(44px, 8vw, 112px); line-height: 0.92; color: var(--orange); }
+  .intro__title { font-size: clamp(44px, 8vw, 112px); line-height: 0.92; color: var(--orange-deep); }
   .intro__lead { display: flex; flex-direction: column; gap: 16px; max-width: 760px; font-size: 19px; line-height: 30px; }
   .tags { display: flex; flex-wrap: wrap; gap: 8px; }
   .tags li { font-size: 16px; line-height: 1.2; padding: 7px 14px; border: var(--line); border-radius: 999px; }

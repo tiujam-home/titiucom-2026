@@ -1,6 +1,7 @@
 ---
 import '../styles/portfolio.css';
 import { alternates, useLang } from '../i18n';
+import Lightbox from '../components/portfolio/Lightbox.astro';
 
 interface Props {
   title: string;
@@ -10,6 +11,8 @@ interface Props {
 const { lang, tr } = useLang(Astro.url);
 const urls = alternates(Astro.url);
 const absolute = (path: string) => new URL(path, Astro.site).href;
+// Page addresses end in a slash: the server redirects /page to /page/
+const pageUrl = (path: string) => absolute(path.endsWith('/') ? path : `${path}/`);
 
 const {
   title,
@@ -22,9 +25,10 @@ const {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <link rel="alternate" hreflang="fi" href={absolute(urls.fi)} />
-    <link rel="alternate" hreflang="en" href={absolute(urls.en)} />
-    <link rel="alternate" hreflang="x-default" href={absolute(urls.fi)} />
+    <link rel="canonical" href={pageUrl(urls[lang])} />
+    <link rel="alternate" hreflang="fi" href={pageUrl(urls.fi)} />
+    <link rel="alternate" hreflang="en" href={pageUrl(urls.en)} />
+    <link rel="alternate" hreflang="x-default" href={pageUrl(urls.fi)} />
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.ico" />
@@ -36,6 +40,18 @@ const {
       href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Titiu Rajanto" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl(urls[lang])} />
+    <meta property="og:image" content={absolute(`/og-image-${lang}.png`)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={tr('Heips! Olen Titiu Rajanto. UI/UX-suunnittelija ja front-end-kehittäjä.', 'Hi there, I’m Titiu Rajanto. UI/UX designer and front-end developer.')} />
+    <meta property="og:locale" content={tr('fi_FI', 'en_US')} />
+    <meta property="og:locale:alternate" content={tr('en_US', 'fi_FI')} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <slot name="head" />
@@ -44,5 +60,6 @@ const {
     <main class="page">
       <slot />
     </main>
+    <Lightbox />
   </body>
 </html>

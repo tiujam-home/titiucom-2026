@@ -7,7 +7,7 @@ import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
 import Sheet from '../../components/portfolio/Sheet.astro';
 import BackNav from '../../components/portfolio/BackNav.astro';
 import ContactSheet from '../../components/portfolio/ContactSheet.astro';
-import Fancybox from '../../components/portfolio/Fancybox.astro';
+import CaseSummary from '../../components/portfolio/CaseSummary.astro';
 import { getCases } from '../../data/cases';
 import { useLang } from '../../i18n';
 
@@ -106,7 +106,6 @@ const statNotes = [
 ---
 
 <PortfolioLayout title={`${item.title} – Titiu Rajanto`} description={tr('Ystävyyden Majatalo: palvelumuotoilua, muutosjohtamista ja operatiivista johtamista 2013–2017.', 'The Friendship Inn: service design, change management and operational management, 2013–2017.')}>
-  <Fancybox slot="head" />
 
   <!-- Intro -->
   <Sheet label={tr('Työnäytteet', 'Work')} bottomLabel={number}>
@@ -121,6 +120,12 @@ const statNotes = [
       </div>
       <ul class="tags">{item.tags.map((t) => <li>{t}</li>)}</ul>
     </header>
+    <CaseSummary
+      challenge={tr('1 600 m²:n voittoa tavoittelematon majatalo oli lähellä konkurssia, ja sen sivusto ja tilat kaipasivat uudistusta.', 'A 1,600 m² non-profit inn was close to bankruptcy, and its website and spaces needed an overhaul.')}
+      role={tr('Toiminnanjohtaja ja toimitusjohtaja 2013–2017: palvelumuotoilu, muutosjohtaminen ja operatiivinen johtaminen.', 'General manager and CEO 2013–2017: service design, change management and operational management.')}
+      solution={tr('Uusi WordPress-sivusto ja uutiskirje, tilojen ja opasteiden uudistus sekä selkeä työnjako ja ohjeet.', 'A new WordPress site and newsletter, renewed spaces and signage, and a clear division of work with written guides.')}
+      result={tr('Verovelka maksettiin kahdessa vuodessa, vuositulot kasvoivat 120 000 euroon, vuodepaikat +31 % ja kurssit ja tapahtumat +45 %.', 'The tax debt was paid off in two years, annual income grew to €120,000, beds +31% and courses and events +45%.')}
+    />
     <div class="facts">
       <div class="facts__col">
         <h2 class="label">{tr('Aikajana', 'Timeline')}</h2>
@@ -194,17 +199,17 @@ const statNotes = [
         <p>{tr('Varmistin, että koodi läpäisi W3C-validoinnin ja että sisältö oli hakukoneoptimoitu sivu- ja artikkelitageineen ja muine metatietoineen. Välimuistitin myös suurimman osan sisällöstä nopeampien latausaikojen vuoksi.', 'I made sure the code passed W3C validation and that the content was SEO’d, complete with page and post tags and other metadata. I also cached most of the content for faster load times.')}</p>
         <p>{tr('Majatalon väen keskuudessa oli vakiovitsi, että suomalaiset suhtautuvat paikkoihin, joiden nimessä on sana ”ystävyys”, hyvin epäluuloisesti. Jos joku mainostaa ystävällisyyttään, siinä täytyy olla jokin juju, eikö niin? Eikö? Päivitin ilmeen tämä yleisö mielessäni. Hain tasapainoa sen välillä, että ilme on ”tarpeeksi rustiikki pysyäkseen uskollisena Majatalon kodinomaisuudelle” ja ”tarpeeksi moderni hälventääkseen turhaa epäluuloa”. Sivuston responsiivisuus oli erityisen tärkeää, jotta ohi ajavat pariskunnat ja perheet huomaisivat paikan.', 'It was a running joke among the Inn folk that Finns regard places with the name “Friendship” in them with great suspicion. After all, if someone flaunts their friendliness, it has to be a ruse, right? Right? I updated the visuals with this audience in mind. I wanted to find a balance between “rustic enough to stay true to the Inn’s homelike nature” and “modern enough to ease unnecessary suspicion”. Responsiveness was especially important in catching the attention of couples and families driving past.')}</p>
         <figure class="figure figure--plain">
-          <a href={img(screenshots[0].file)} data-fancybox="site-collage" data-caption={screenshots[0].label}>
+          <a href={img(screenshots[0].file)} data-lightbox="site-collage" data-caption={screenshots[0].label}>
             <img src={img('case-majatalo-collaction.png')} alt={tr('Kuvakollaasi Majatalon uudistetusta verkkosivustosta. Avaa kuvat sivustosta.', 'Collage of the Inn’s redesigned website. Open the site images.')} width="1300" height="682" loading="lazy" />
           </a>
           {screenshots.slice(1).map((s) => (
-            <a href={img(s.file)} data-fancybox="site-collage" data-caption={s.label} hidden></a>
+            <a href={img(s.file)} data-lightbox="site-collage" data-caption={s.label} hidden></a>
           ))}
           <figcaption>
             {tr('Kuvat sivustosta:', 'Site images:')}
             {screenshots.map((s, i) => (
               <>
-                <a href={img(s.file)} data-fancybox="site" data-caption={s.label}>{s.label}</a>{i < screenshots.length - 1 ? ' · ' : ''}
+                <a href={img(s.file)} data-lightbox="site" data-caption={s.label}>{s.label}</a>{i < screenshots.length - 1 ? ' · ' : ''}
               </>
             ))}
           </figcaption>
@@ -213,7 +218,7 @@ const statNotes = [
       <aside class="side">
         <h3 class="display h3">{tr('Vanhan sivuston keskeiset haasteet', 'Key challenges with the old website')}</h3>
         <ol class="numbered">
-          <li><Fragment set:html={tr('<strong>Ulkoasu näytti hieman vanhentuneelta</strong>,', '<strong>The aesthetic looked a bit dated</strong>,')} />{' '}<a href={img('the-inn-old.jpg')} data-fancybox data-caption={tr('Majatalon vanha verkkosivusto', 'The Inn’s old website')}>{tr('jopa lapselliselta', 'even childish')}</a>{tr(', eikä sitä ollut suunniteltu tai optimoitu mobiilikäyttöön.', ', and had not been designed or optimized for mobile browsing.')}</li>
+          <li><Fragment set:html={tr('<strong>Ulkoasu näytti hieman vanhentuneelta</strong>,', '<strong>The aesthetic looked a bit dated</strong>,')} />{' '}<a href={img('the-inn-old.jpg')} data-lightbox data-caption={tr('Majatalon vanha verkkosivusto', 'The Inn’s old website')}>{tr('jopa lapselliselta', 'even childish')}</a>{tr(', eikä sitä ollut suunniteltu tai optimoitu mobiilikäyttöön.', ', and had not been designed or optimized for mobile browsing.')}</li>
           <li set:html={tr('<strong>Sisällöltä puuttui johdonmukainen viesti, ja sen olisi voinut järjestää paremmin.</strong> Suuri osa sisällöstä oli aatteellista, ja sivustolta tuntui puuttuvan käytännön tietoa mahdollisille kävijöille (siis paikan päälle tuleville, ei vain sivuston kävijöille).', '<strong>The content lacked a consistent message and could have been organized better.</strong> Much of the content was ideological, and the website seemed to lack practical information for potential visitors (of the premises, not just the website).')} />
           <li set:html={tr('<strong>Selkeät toimintakehotteet puuttuivat.</strong> Sivuston sisältö piti järjestää niin, että jokainen kävijäprofiili löytäisi tärkeimmän tarvitsemansa tiedon mahdollisimman vähillä klikkauksilla.', '<strong>Clear-cut calls to action were missing.</strong> The content needed to be organized so that each visitor profile could find the information they needed most with the minimal amount of clicky sounds.')} />
           <li set:html={tr('<strong>Uutiskirjeet lähetettiin ja postituslistat kerättiin ja päivitettiin käsin.</strong> Siksi kun kunnolliset uutiskirjetyökalut otettiin käyttöön, lähes puolet postituslistasta jouduttiin poistamaan vanhentuneena. Aikamoinen määrä palautuvia viestejä.', '<strong>Newsletters were sent and mailing lists collected and updated manually.</strong> This is why, when proper newsletter tools were introduced, nearly half the mailing list was discarded as obsolete. Hard bounce much?')} />
@@ -394,13 +399,13 @@ const statNotes = [
           {tr('Lisää kuvia vastaanotosta:', 'More photos of the reception:')}
           {['reception-01.jpg', 'reception-02.jpg', 'reception-03.jpg', 'reception-04.jpg'].map((f, i) => (
             <>
-              <a href={img(f)} data-fancybox="reception">{`${tr('Kuva', 'Photo')} ${i + 1}`}</a>{i < 3 ? ' · ' : ''}
+              <a href={img(f)} data-lightbox="reception">{`${tr('Kuva', 'Photo')} ${i + 1}`}</a>{i < 3 ? ' · ' : ''}
             </>
           ))}
         </p>
       </div>
       <figure class="ba ba--tall" data-swap-group>
-        <a href={img('reception.jpg')} data-fancybox="reception" class="zoom"><img id="reception-image" src={img('reception.jpg')} alt={tr('Vastaanotto muutoksen jälkeen', 'The reception after the change')} width="800" height="3000" loading="lazy" /></a>
+        <a href={img('reception.jpg')} data-lightbox="reception" class="zoom"><img id="reception-image" src={img('reception.jpg')} alt={tr('Vastaanotto muutoksen jälkeen', 'The reception after the change')} width="800" height="3000" loading="lazy" /></a>
         <div class="toggle toggle--overlay" role="group" aria-label={tr('Näytä kuva', 'Show photo')}>
           <button type="button" data-swap-target="reception-image" data-src={img('reception-before.jpg')} data-alt={tr('Vastaanotto ennen muutosta', 'The reception before the change')} aria-pressed="false">{tr('Ennen', 'Before')}</button>
           <button type="button" data-swap-target="reception-image" data-src={img('reception.jpg')} data-alt={tr('Vastaanotto muutoksen jälkeen', 'The reception after the change')} aria-pressed="true">{tr('Jälkeen', 'After')}</button>
@@ -413,19 +418,19 @@ const statNotes = [
       <p>{tr('Vuosien varrella teimme kymmeniä toimia parantaaksemme Majatalon palvelupolkua ja kokemusta kaikille sidosryhmille. Tässä ovat merkittävimmät muutokset:', 'Over the years we made dozens of efforts to improve the service flow and experience of the Inn for all stakeholders. Here are the most notable changes:')}</p>
       <details class="acc"><summary>{tr('Tilojen jakaminen', 'Space sectioning')}</summary>
         <div class="acc__media">
-          <a href={img('sectioning.jpg')} data-fancybox="changes" class="zoom"><img src={img('sectioning.jpg')} alt={tr('Asukkaiden tiloja erotettuna yleisistä tiloista', 'Resident spaces separated from the public spaces')} width="968" height="677" loading="lazy" /></a>
+          <a href={img('sectioning.jpg')} data-lightbox="changes" class="zoom"><img src={img('sectioning.jpg')} alt={tr('Asukkaiden tiloja erotettuna yleisistä tiloista', 'Resident spaces separated from the public spaces')} width="968" height="677" loading="lazy" /></a>
           <p>{tr('Jaoin osan tiloista uudelleen pelkästään asukkaiden käyttöön lisätäkseni kodinomaisuutta ja turvallisuuden tunnetta, jonka halusimme jokaisen asukkaan kokevan Majatalossa asuessaan. Oli tiloja, joihin vain he saivat mennä, ja se auttoi heitä vetäytymään kunnolla omaan rauhaan, kun yleisten tilojen hälinä alkoi tuntua liialta. Samalla numeroin kaikki huoneet uudelleen, jotta huoneremonttien dokumentointi (ja kaikki huoneisiin liittyvä viestintä) olisi selkeämpää.', 'I re-sectioned parts of the grounds exclusively for resident use to increase the homelike feel and safety we wanted every resident to feel while living at the Inn. There were spaces where only they were allowed, and it helped them retreat to proper solitude when the hustle and bustle of the public spaces started to feel overwhelming. While I was at it, I renumbered all the rooms so that documenting room renovations (and any communication about the rooms) would be clearer.')}</p>
         </div>
       </details>
       <details class="acc"><summary>{tr('Varastotilojen tyhjentäminen ja järjestäminen', 'Clearing out and organizing storage spaces')}</summary>
         <div class="acc__media">
-          <a href={img('storage-spaces.jpg')} data-fancybox="changes" class="zoom"><img src={img('storage-spaces.jpg')} alt={tr('Järjestetty varastotila', 'An organized storage space')} width="1000" height="665" loading="lazy" /></a>
+          <a href={img('storage-spaces.jpg')} data-lightbox="changes" class="zoom"><img src={img('storage-spaces.jpg')} alt={tr('Järjestetty varastotila', 'An organized storage space')} width="1000" height="665" loading="lazy" /></a>
           <p>{tr('Lahjoitettujen huonekalujen, kodinkoneiden, työkalujen ja muun tavaran tulo ja meno oli olennainen osa Majatalon elämää. Tavaraa virtasi jatkuvasti, ja sitä piti hallita, jottei jokainen vapaa nurkka täyttyisi vanhoilla ja käyttämättömillä välineillä. Suunnittelin Majataloon erilaisia varastotiloja ja varmistin, että asukkaat tunsivat tavaran säännöllisen kierron ja tiesivät, mistä erilaiset tavarat löytyvät. Varastotilojen suunnittelu ja hallinta oli yllättävän suuri osa työtäni Majatalossa.', 'The coming and going of hand-me-down furniture, appliances, tools and so on was part and parcel of life at the Inn. There was a constant flux of stuff that needed to be managed, lest every available corner be filled with old and unused equipment. I designed various storage spaces around the Inn and made sure that the residents knew the regular flow of stuff and where to find different kinds of things. Storage space design and management was a surprisingly big part of my job at the Inn.')}</p>
         </div>
       </details>
       <details class="acc"><summary>{tr('Huonekummiprojekti', 'Room Patron project')}</summary>
         <figure class="ba" data-swap-group>
-          <a href={img('vesihiisi.jpg')} data-fancybox="changes" class="zoom"><img id="vesihiisi-image" src={img('vesihiisi.jpg')} alt={tr('Vesihiisi-huone muutoksen jälkeen', 'The Vesihiisi room after the change')} width="1000" height="518" loading="lazy" /></a>
+          <a href={img('vesihiisi.jpg')} data-lightbox="changes" class="zoom"><img id="vesihiisi-image" src={img('vesihiisi.jpg')} alt={tr('Vesihiisi-huone muutoksen jälkeen', 'The Vesihiisi room after the change')} width="1000" height="518" loading="lazy" /></a>
           <div class="toggle toggle--overlay" role="group" aria-label={tr('Näytä kuva', 'Show photo')}>
             <button type="button" data-swap-target="vesihiisi-image" data-src={img('vesihiisi-before.jpg')} data-alt={tr('Vesihiisi-huone ennen muutosta', 'The Vesihiisi room before the change')} aria-pressed="false">{tr('Ennen', 'Before')}</button>
             <button type="button" data-swap-target="vesihiisi-image" data-src={img('vesihiisi.jpg')} data-alt={tr('Vesihiisi-huone muutoksen jälkeen', 'The Vesihiisi room after the change')} aria-pressed="true">{tr('Jälkeen', 'After')}</button>
@@ -435,7 +440,7 @@ const statNotes = [
       </details>
       <details class="acc"><summary>{tr('Uusi ryhmätila Sovinto', 'The new group space, Sovinto (“reconciliation”)')}</summary>
         <figure class="ba" data-swap-group>
-          <a href={img('sovinto.jpg')} data-fancybox="changes" class="zoom"><img id="sovinto-image" src={img('sovinto.jpg')} alt={tr('Ryhmätila Sovinto muutoksen jälkeen', 'The Sovinto group space after the change')} width="1170" height="437" loading="lazy" /></a>
+          <a href={img('sovinto.jpg')} data-lightbox="changes" class="zoom"><img id="sovinto-image" src={img('sovinto.jpg')} alt={tr('Ryhmätila Sovinto muutoksen jälkeen', 'The Sovinto group space after the change')} width="1170" height="437" loading="lazy" /></a>
           <div class="toggle toggle--overlay" role="group" aria-label={tr('Näytä kuva', 'Show photo')}>
             <button type="button" data-swap-target="sovinto-image" data-src={img('sovinto-before.jpg')} data-alt={tr('Ryhmätila Sovinto ennen muutosta', 'The Sovinto group space before the change')} aria-pressed="false">{tr('Ennen', 'Before')}</button>
             <button type="button" data-swap-target="sovinto-image" data-src={img('sovinto.jpg')} data-alt={tr('Ryhmätila Sovinto muutoksen jälkeen', 'The Sovinto group space after the change')} aria-pressed="true">{tr('Jälkeen', 'After')}</button>
@@ -446,7 +451,7 @@ const statNotes = [
       </details>
       <details class="acc"><summary>{tr('Uudet opasteet', 'New signage')}</summary>
         <div class="acc__media">
-          <a href={img('signage.jpg')} data-fancybox="changes" class="zoom"><img src={img('signage.jpg')} alt={tr('Majatalon uusia opasteita', 'The Inn’s new signage')} width="1000" height="1334" loading="lazy" /></a>
+          <a href={img('signage.jpg')} data-lightbox="changes" class="zoom"><img src={img('signage.jpg')} alt={tr('Majatalon uusia opasteita', 'The Inn’s new signage')} width="1000" height="1334" loading="lazy" /></a>
           <p>{tr('Suunnittelin uudet merkinnät ja opasteet Majatalon työtiloihin, vierashuoneisiin ja yleisiin tiloihin. Kunnolliset opasteet auttoivat vieraita suunnistamaan laajalla tontilla ja Majatalon välillä labyrinttimaisilla käytävillä. Kunnolliset merkinnät auttoivat henkilökuntaa löytämään etsimänsä, mikä teki työstä nopeampaa ja mukavampaa.', 'I designed new labels and signs for the working areas, guest rooms and public spaces of the Inn. Proper signage helped guests navigate the large grounds and sometimes labyrinthine corridors of the Inn. Proper labels helped staff find what they were looking for, making work faster and more enjoyable.')}</p>
         </div>
       </details>
@@ -463,7 +468,7 @@ const statNotes = [
     <div class="block prose prose--wide block--flush">
       <details class="acc"><summary>{tr('Teimme suuria muutoksia sisäiseen viestintään', 'We made big changes to internal communications')}</summary>
         <div class="acc__media">
-          <a href={img('keittion-padi.jpg')} data-fancybox="worksplit" class="zoom"><img src={img('keittion-padi.jpg')} alt={tr('Keittiön yhteinen tabletti', 'The communal tablet in the kitchen')} width="500" height="774" loading="lazy" /></a>
+          <a href={img('keittion-padi.jpg')} data-lightbox="worksplit" class="zoom"><img src={img('keittion-padi.jpg')} alt={tr('Keittiön yhteinen tabletti', 'The communal tablet in the kitchen')} width="500" height="774" loading="lazy" /></a>
           <p>{tr('Otimme käyttöön talon aikataulun ja tilavarauskalenterin (Google Kalenteri), tehtävälistat (taulukot), ostoslistat (Wunderlist), kymmeniä ohjeita (Google Docs ja paperilla), WhatsApp-ryhmät (tiedotus kaikille kävijöille, asukkaille, kunnossapidolle ja johdolle) sekä viikkopalaverien asialistat, jotka olivat kaikkien tietokoneen tai älypuhelimen omistavien saatavilla. Hankimme myös yhteisen tabletin ja asensimme sen keittiöön, jossa asukkaat kävivät päivän mittaan useimmin. Näin tieto siitä, mitä milloinkin tapahtui, oli aina käden ulottuvilla.', 'We set up a house schedule and space reservation calendar (Google Calendar), task lists (spreadsheets), shopping lists (Wunderlist), dozens of guides (Google Docs and print), WhatsApp groups (info for all visitors, residents, maintenance and management) and weekly meeting agendas that were available to anyone with a computer or smartphone. We also procured a communal tablet and set it up in the kitchen, where residents most often visited during the day. This way information about what was happening at any given time was always at hand.')}</p>
         </div>
       </details>
@@ -614,7 +619,7 @@ const statNotes = [
     </div>
     <ul class="gallery">
       {Array.from({ length: 10 }, (_, i) => String(i + 1).padStart(2, '0')).map((n) => (
-        <li><a href={img(`loppukuva-${n}.jpg`)} data-fancybox="gallery" class="zoom" aria-label={`${tr('Avaa kuva', 'Open photo')} ${Number(n)} / 10`}><img src={img(`loppukuva-${n}.jpg`)} alt="" width="900" height="1160" loading="lazy" /></a></li>
+        <li><a href={img(`loppukuva-${n}.jpg`)} data-lightbox="gallery" class="zoom" aria-label={`${tr('Avaa kuva', 'Open photo')} ${Number(n)} / 10`}><img src={img(`loppukuva-${n}.jpg`)} alt="" width="900" height="1160" loading="lazy" /></a></li>
       ))}
     </ul>
     <p class="credits" set:html={tr('Kiitos monista tämän työnäytteen kuvista kuuluu <a href="https://www.flickr.com/photos/-virta-" target="_blank" rel="noopener">Frans Ojalalle</a> ja <a href="https://www.instagram.com/give.wave/" target="_blank" rel="noopener">Anna Aallolle</a>.', 'Credit for many of the photos in this case study goes to <a href="https://www.flickr.com/photos/-virta-" target="_blank" rel="noopener">Frans Ojala</a> and <a href="https://www.instagram.com/give.wave/" target="_blank" rel="noopener">Anna Aalto</a>.')} />
@@ -632,7 +637,7 @@ const statNotes = [
       target.src = btn.dataset.src;
       target.alt = btn.dataset.alt ?? '';
       // Keep the lightbox link in sync with the visible image
-      const link = target.closest<HTMLAnchorElement>('a[data-fancybox]');
+      const link = target.closest<HTMLAnchorElement>('a[data-lightbox]');
       if (link) link.href = btn.dataset.src;
       const group = btn.closest('[data-swap-group]');
       group?.querySelectorAll('[data-swap-target]').forEach((b) =>
@@ -643,11 +648,11 @@ const statNotes = [
 </script>
 
 <style>
-  /* Images that open in fancyBox */
+  /* Images that open in the lightbox */
   .zoom { display: block; cursor: zoom-in; }
   .zoom img { transition: opacity 0.15s ease; }
   .zoom:hover img { opacity: 0.9; }
-  .zoom:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+  .zoom:focus-visible { outline: 2px solid var(--orange-deep); outline-offset: 2px; }
 
   /* Shared case-page bits */
   .intro {
@@ -658,7 +663,7 @@ const statNotes = [
     border-bottom: var(--line);
   }
   .intro__num { color: var(--plum); }
-  .intro__title { font-size: clamp(48px, 9vw, 128px); line-height: 0.92; color: var(--orange); }
+  .intro__title { font-size: clamp(48px, 9vw, 128px); line-height: 0.92; color: var(--orange-deep); }
   .intro__lead { display: flex; flex-direction: column; gap: 16px; max-width: 760px; font-size: 19px; line-height: 30px; }
   .tags { display: flex; flex-wrap: wrap; gap: 8px; }
   .tags li { font-size: 16px; line-height: 1.2; padding: 7px 14px; border: var(--line); border-radius: 999px; }
@@ -719,7 +724,7 @@ const statNotes = [
     top: 14px;
     font-family: var(--font-display);
     font-size: 20px;
-    color: var(--orange);
+    color: var(--orange-deep);
   }
 
   .centered-title {
@@ -779,13 +784,13 @@ const statNotes = [
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid var(--orange);
+    border: 1px solid var(--orange-deep);
     border-radius: 50%;
-    color: var(--orange);
+    color: var(--orange-deep);
     font-size: 20px;
     line-height: 1;
   }
-  .acc[open] summary::after { content: '−'; background: var(--orange); color: var(--paper); }
+  .acc[open] summary::after { content: '−'; background: var(--orange); border-color: var(--orange); color: var(--ink); }
   .acc summary:hover { color: var(--plum); }
   .acc > p, .acc > .acc__media, .acc > .ba { margin-bottom: 16px; }
   .acc > p { line-height: 28px; max-width: 760px; }
@@ -820,7 +825,7 @@ const statNotes = [
   }
   .toggle button:hover { background: var(--plum-soft); }
   .toggle button[aria-pressed='true'] { background: var(--plum); color: var(--paper); }
-  .toggle button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+  .toggle button:focus-visible { outline: 2px solid var(--orange-deep); outline-offset: 2px; }
   .plan { display: flex; flex-direction: column; gap: 16px; }
   .plan img { width: 100%; height: auto; display: block; border: var(--line); }
   .legend { display: flex; flex-direction: column; gap: 6px; }
@@ -854,7 +859,7 @@ const statNotes = [
 
   /* Stats */
   .table-wrap { position: relative; overflow-x: auto; margin-top: 16px; }
-  .table-wrap:focus-visible { outline: 2px solid var(--orange); }
+  .table-wrap:focus-visible { outline: 2px solid var(--orange-deep); }
   .stats { width: 100%; min-width: 820px; border-collapse: collapse; font-size: 16px; }
   .stats th, .stats td { padding: 12px 14px; text-align: left; border-bottom: var(--line); vertical-align: top; }
   .stats thead th { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; color: var(--plum); }

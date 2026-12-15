@@ -7,7 +7,7 @@ import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
 import Sheet from '../../components/portfolio/Sheet.astro';
 import BackNav from '../../components/portfolio/BackNav.astro';
 import ContactSheet from '../../components/portfolio/ContactSheet.astro';
-import Fancybox from '../../components/portfolio/Fancybox.astro';
+import CaseSummary from '../../components/portfolio/CaseSummary.astro';
 import CaseGallery from '../../components/portfolio/CaseGallery.astro';
 import { getCases } from '../../data/cases';
 import { useLang } from '../../i18n';
@@ -70,7 +70,6 @@ const phones = [
   title={`${item.title} – Titiu Rajanto`}
   description={tr('Kansan budjetti: oma konsepti, jossa veronmaksaja jakaa kerran vuodessa, mihin hänen verorahansa menevät. Idea, palvelumalli, käyttöliittymä ja klikattava demo.', 'The People’s Budget: an own concept where taxpayers decide once a year where their tax money goes. Idea, service model, user interface and clickable demo.')}
 >
-  <Fancybox slot="head" />
 
   <!-- Intro -->
   <Sheet label={tr('Työnäytteet', 'Work')} bottomLabel={number}>
@@ -81,6 +80,13 @@ const phones = [
       <div class="intro__lead">{item.intro.map((p) => <p>{p}</p>)}</div>
       <ul class="tags">{item.tags.map((t) => <li>{t}</li>)}</ul>
     </header>
+    <CaseSummary
+      challenge={tr('Tehdä valtion ja kunnan budjetista niin selkeä, että kuka tahansa jakaa omat veroeuronsa muutamassa minuutissa.', 'Make the state and municipal budgets so clear that anyone can allocate their own tax euros in a few minutes.')}
+      role={tr('Oma konsepti alusta loppuun: idea, palvelumalli, käyttöliittymä ja demo. Claude avustajana.', 'My own concept from start to finish: idea, service model, UI and demo, with Claude as an assistant.')}
+      solution={tr('10 pistettä jaettavaksi, omat veroeurot näkyviin ja vertailu puolueisiin vasta oman jaon jälkeen.', '10 points to allocate, your own tax euros made visible, and a comparison with the parties only after your own allocation.')}
+      result={tr('Klikattava demo, jonka julkaisin LinkedInissä ja jota kehitin palautteen pohjalta useita kierroksia.', 'A clickable demo that I published on LinkedIn and refined over several rounds based on the feedback.')}
+      link={demoUrl ? { href: demoUrl, label: tr('Kokeile demoa', 'Try the demo (in Finnish)'), srLabel: tr('Kansan budjetti', 'The People’s Budget') } : undefined}
+    />
   </Sheet>
 
   <!-- Case -->
@@ -153,7 +159,7 @@ const phones = [
     padding: 120px var(--pad) 48px;
   }
   .intro__num { color: var(--plum); }
-  .intro__title { font-size: clamp(44px, 8vw, 112px); line-height: 0.92; color: var(--orange); }
+  .intro__title { font-size: clamp(44px, 8vw, 112px); line-height: 0.92; color: var(--orange-deep); }
   .intro__lead { display: flex; flex-direction: column; gap: 16px; max-width: 760px; font-size: 19px; line-height: 30px; }
   .tags { display: flex; flex-wrap: wrap; gap: 8px; }
   .tags li { font-size: 16px; line-height: 1.2; padding: 7px 14px; border: var(--line); border-radius: 999px; }
