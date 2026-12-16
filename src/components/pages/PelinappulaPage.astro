@@ -61,24 +61,22 @@ const aakkoskuplaShots = [
   { file: 'aakkoskupla-aloitus.webp', caption: tr('Aloitusnäkymä: neljä tasoa ikäsuosituksineen 2-vuotiaasta ylöspäin', 'Start screen: four levels with age suggestions from age 2 up') },
 ];
 const satukylaShots = [
-  { file: 'satukyla-missa.webp', caption: tr('Satukylä, Missä?: MA-TO ON TUO-LIL-LA, ja lapsi vie madon tuolille', 'Satukylä, Where?: MA-TO ON TUO-LIL-LA (“the worm is on the chair”), and the child moves the worm onto the chair') },
-  { file: 'satukyla-aloitus.webp', caption: tr('Aloitusnäkymä: neljä tasoa ja höpsölauseet', 'Start screen: four levels and silly sentences') },
-  { file: 'satukyla-lue-ja-valitse.webp', caption: tr('Kuka tekee?: lue lause ja valitse siihen sopiva kuva', 'Who does it?: read the sentence and pick the picture that fits') },
-  { file: 'satukyla-millainen.webp', caption: tr('Millainen?: pieni vai iso sukka?', 'What kind?: a small sock or a big one?') },
+  { file: 'satukyla-missa.webp', caption: tr('Satukylä, Missä?: E-TA-NA ON TA-LON KA-TOL-LA, ja lapsi vie etanan talon katolle', 'Satukylä, Where?: E-TA-NA ON TA-LON KA-TOL-LA (“the snail is on the roof of the house”), and the child moves the snail onto the roof') },
+  { file: 'satukyla-lue-ja-valitse.webp', caption: tr('Kuka tekee?: KUK-KO NUK-KUU, ja lapsi valitsee siihen sopivan kuvan', 'Who does it?: KUK-KO NUK-KUU (“the rooster is sleeping”), and the child picks the picture that fits') },
+  { file: 'satukyla-millainen.webp', caption: tr('Millainen?: keltainen kala vai ruskea?', 'What kind?: a yellow fish or a brown one?') },
+  { file: 'satukyla-hopsolauseet.webp', caption: tr('Höpsölauseet: lapsi kokoaa oman lauseen tavutetuista sanoista', 'Silly sentences: the child builds their own sentence from syllabified words') },
 ];
 const tavujunaShots = [
   { file: 'tavujuna-rakenna.webp', caption: tr('Tavujuna, Rakenna: kuva näyttää sanan, vaunujen määrä sen pituuden, ja tavupalikat raahataan vaunuihin', 'Tavujuna, Build: the picture shows the word, the carriages its length, and the syllable blocks are dragged into them') },
   { file: 'tavujuna-aloitus.webp', caption: tr('Aloitusnäkymä: neljä pelitilaa ja tasot kuvina, ei luettavaa', 'Start screen: four game modes and the levels as pictures, nothing to read') },
   { file: 'tavujuna-kuuntele.webp', caption: tr('Kuuntele: lapsi kuulee sanan ja valitsee oikean junan kolmesta', 'Listen: the child hears a word and picks the right train out of three') },
   { file: 'tavujuna-sahaa.webp', caption: tr('Sahaa: koko sana saapuu yhdellä vaunulla, ja lapsi sahaa sen tavuiksi', 'Split: a whole word arrives on one carriage, and the child saws it into syllables') },
-  { file: 'tavujuna-vapaa-leikki.webp', caption: tr('Vapaa leikki: oikea sana tuo kuvan, keksitty sana hassun otuksen', 'Free play: a real word brings its picture, a made-up word a funny creature') },
 ];
 const marjasiiliShots = [
-  { file: 'marjasiili-laskeminen.webp', caption: tr('Marjasiili, taso 1: siili haluaa kolme mustikkaa, ja jokainen marja lasketaan ääneen', 'Marjasiili, level 1: the hedgehog wants three blueberries, and each berry is counted out loud') },
+  { file: 'marjasiili-laskeminen.webp', caption: tr('Marjasiili, taso 1: siili kertoo, montako marjaa se haluaa, ja jokainen marja lasketaan ääneen', 'Marjasiili, level 1: the hedgehog says how many berries it wants, and each berry is counted out loud') },
   { file: 'marjasiili-aloitus.webp', caption: tr('Aloitusnäkymä: iso pelaa-nappi ja kuusi tasoa kuvina', 'Start screen: a big play button and six levels as pictures') },
   { file: 'marjasiili-vertailu.webp', caption: tr('Taso 3, vertailu: kumpi siili on nälkäisempi?', 'Level 3, comparing: which hedgehog is hungrier?') },
-  { file: 'marjasiili-hajottaminen.webp', caption: tr('Taso 4, lukujen hajottaminen: lautasella on jo marjoja, montako vielä?', 'Level 4, splitting numbers: there are already berries on the plate, how many more?') },
-  { file: 'marjasiili-yhteenlasku.webp', caption: tr('Taso 5, yhteenlasku: kaksi mustikkaa ja kaksi puolukkaa', 'Level 5, adding: two blueberries and two lingonberries') },
+  { file: 'marjasiili-jakaminen.webp', caption: tr('Taso 6, jakaminen: marjat jaetaan tasan kahdelle siilille', 'Level 6, sharing: the berries are shared equally between two hedgehogs') },
 ];
 ---
 
@@ -120,7 +118,7 @@ const marjasiiliShots = [
     </div>
 
     <div class="banner">
-      <img src={img('pelinappula-banner.webp')} alt={tr('Pelinappulan logo ja iskulause: Pieniä pelejä, joissa oppiminen tuntuu leikiltä. Alla maisema, jossa seisovat sininen ja ruosteenpunainen pelinappula.', 'The Pelinappula logo and tagline: Small games where learning feels like play, above a landscape with a blue and a rust-red game piece')} width="1200" height="630" decoding="async" />
+      <img src={img('pelinappula-banner.webp')} alt={tr('Pelinappulan logo ja iskulause: Pieniä pelejä, joissa oppiminen tuntuu leikiltä. Alla vesivärimaisema, jossa seisovat sininen ja ruosteenpunainen pelinappula.', 'The Pelinappula logo and tagline: Small games where learning feels like play, above a watercolour landscape with a blue and a rust-red game piece')} width="1200" height="630" decoding="async" />
     </div>
 
     <div class="split">
