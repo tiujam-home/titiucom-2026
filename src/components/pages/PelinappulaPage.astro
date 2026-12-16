@@ -30,6 +30,7 @@ const process: Point[] = [
   { lead: tr('Ideasta suoraan tekemiseen.', 'Straight from idea to making.'), text: tr('Ensimmäinen pelattava Tavujuna-näkymä syntyi nopeasti, ja sen ympärille kasvoivat pelitilat ja tasot.', 'The first playable Tavujuna screen came together quickly, and the game modes and levels grew around it.') },
   { lead: tr('Nimi ja logo unettomana yönä.', 'A name and a logo on a sleepless night.'), text: tr('Pyysin Claudelta logosta versioita ja viimeistelin parhaan käsin Illustratorissa.', 'I asked Claude for versions of the logo and finished the best one by hand in Illustrator.') },
   { lead: tr('Kuvakirjailme ja design system.', 'A picture-book look and a design system.'), text: tr('Maalasin pelin uudelleen vesiväreihin, paperiin ja huopaan ja kirjasin tyylin design systemiksi, joten seuraavat pelit syntyivät nopeammin.', 'I repainted the game in watercolour, paper and felt and documented the style as a design system, so the next games came together faster.') },
+  { lead: tr('Brändi uusiksi Fablella.', 'Redoing the brand with Fable.'), text: tr('Kun sain käyttööni Clauden uusimman mallin Fablen, tein koko sivuston brändin uudelleen ja sain sen vihdoin sellaiseksi kuin halusin.', 'When I got access to Fable, Claude’s newest model, I redid the whole site’s brand and finally got it the way I wanted.') },
   { lead: tr('Käyntikortista oikeaksi sivustoksi.', 'From a business card to a real website.'), text: tr('Rakensin sivuston uudelleen Astrolla, tein käytettävyysarvion ja karsin kaiken, mikä ei auttanut vanhempaa valitsemaan peliä.', 'I rebuilt the site in Astro, ran a usability review and cut everything that didn’t help a parent pick a game.') },
 ];
 const solutions: Point[] = [
@@ -47,7 +48,7 @@ const stats = [
 ];
 const siteShots = [
   { file: 'sivusto-etusivu.webp', caption: tr('Pelinappulan etusivu: vesiväripilvet, kuvakirjamaisema ja logon kaksi pelinappulaa', 'The Pelinappula front page: watercolour clouds, a picture-book landscape and the two game pieces from the logo') },
-  { file: 'sivusto-pelit.webp', caption: tr('Pelikortit: ikäsuositus, kuvaus, pelitavat, lyhyt huomio aikuiselle ja laitemerkit', 'Game cards: age range, description, ways to play, a short note for grown-ups and device badges') },
+  { file: 'sivusto-pelit.webp', caption: tr('Pelikortit: ikäsuositus, lyhyt kuvaus, Pelaa-nappi ja linkki pelin omalle esittelysivulle', 'Game cards: age range, a short description, a Play button and a link to the game’s own page') },
   { file: 'sivusto-tekija.webp', caption: tr('Hei, olen Tiu: kuka pelien takana on ja miksi', 'Hei, olen Tiu: who is behind the games and why') },
 ];
 const phoneShots = [
@@ -135,7 +136,7 @@ const marjasiiliShots = [
           <li><b>Satukylä (5–8 v.)</b> {tr('Lapsi lukee lyhyen lauseen, ja se tapahtuu kuvassa.', 'The child reads a short sentence, and it happens in the picture.')}</li>
           <li><b>Marjasiili (3–5 v.)</b> {tr('Nälkäinen siili opettaa laskemista, vertailua ja yhteenlaskua.', 'A hungry hedgehog teaches counting, comparing and adding.')}</li>
         </ul>
-        <p>{tr('Sivusto on rakennettu Astrolla, ja se on tehty vanhemmalle, joka miettii, sopiiko peli omalle lapselle. Jokaisella pelillä on kortti, jossa on ikäsuositus, pelitavat ja laitemerkit.', 'The site is built with Astro for a parent wondering whether a game suits their child. Each game has a card with an age range, ways to play and device badges.')}</p>
+        <p>{tr('Sivusto on rakennettu Astrolla, ja se on tehty vanhemmalle, joka miettii, sopiiko peli omalle lapselle. Jokaisella pelillä on kortti, jossa on ikäsuositus, lyhyt kuvaus ja suora pääsy peliin.', 'The site is built with Astro for a parent wondering whether a game suits their child. Each game has a card with an age range, a short description and a direct way into the game.')}</p>
 
         <h3 class="step">{tr('Miten etenin', 'How I went about it')}</h3>
         <ul class="bullets">{process.map((p) => <li><b>{p.lead}</b> {p.text}</li>)}</ul>
@@ -144,7 +145,7 @@ const marjasiiliShots = [
         <ul class="bullets">{solutions.map((p) => <li><b>{p.lead}</b> {p.text}</li>)}</ul>
 
         <h3 class="step">{tr('Mitä opin', 'What I learned')}</h3>
-        <p>{tr('Suurin yllätys oli nopeus. Minä johdan, päätän ja testaan oikeilla käyttäjillä, ja tekoäly auttaa rakentamaan tahdilla, joka ennen vaati kokonaisen tiimin. Seuraavaksi kerään palautetta perheiltä ja teen samaan maailmaan lisää pelejä. Pelit ovat ilmaisia testivaiheen ajan ja tulevat myöhemmin käyttöön tilauksella.', 'The biggest surprise was the speed. I lead, decide and test with real users, and AI helps me build at a pace that used to need a whole team. Next I’ll gather feedback from families and make more games for the same world. The games are free during the test phase and will later be available by subscription.')}</p>
+        <p>{tr('Suurin yllätys oli nopeus. Minä johdan, päätän ja testaan oikeilla käyttäjillä, ja tekoäly auttaa rakentamaan tahdilla, joka ennen vaati kokonaisen tiimin. Ensimmäisessä testauksessa vastaan tulivat Safarin ääni ja koko näytön tila, jotka eivät toimineet kuten muissa selaimissa. Korjasin ne, ja nyt äänet toimivat Safarissakin normaalisti. Seuraavaksi kerään palautetta perheiltä ja teen samaan maailmaan lisää pelejä. Pelit ovat ilmaisia testivaiheen ajan ja tulevat myöhemmin käyttöön tilauksella.', 'The biggest surprise was the speed. I lead, decide and test with real users, and AI helps me build at a pace that used to need a whole team. In the first round of testing, Safari’s audio and fullscreen mode didn’t work the way they did in other browsers. I fixed them, and the sounds now work normally in Safari too. Next I’ll gather feedback from families and make more games for the same world. The games are free during the test phase and will later be available by subscription.')}</p>
       </div>
       <div class="media">
         <img src={img('pelinappula-logo.svg')} alt={tr('Pelinappulan logo, jossa kaksi A-kirjainta ovat hymyileviä pelinappuloita, sininen poika ja ruosteenpunainen lettipäinen tyttö', 'The Pelinappula logo, where the two A letters are smiling game pieces, a blue boy and a rust-red girl with pigtails')} width="1060" height="140" loading="lazy" decoding="async" />
