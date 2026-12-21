@@ -146,7 +146,7 @@ const marjasiiliShots = [
         <p>{tr('Suurin yllätys oli nopeus. Minä johdan, päätän ja testaan oikeilla käyttäjillä, ja tekoäly auttaa rakentamaan tahdilla, joka ennen vaati kokonaisen tiimin. Ensimmäisessä testauksessa vastaan tulivat Safarin ääni ja koko näytön tila, jotka eivät toimineet kuten muissa selaimissa. Korjasin ne, ja nyt äänet toimivat Safarissakin normaalisti. Seuraavaksi kerään palautetta perheiltä ja teen samaan maailmaan lisää pelejä. Pelit ovat ilmaisia testivaiheen ajan ja tulevat myöhemmin käyttöön tilauksella.', 'The biggest surprise was the speed. I lead, decide and test with real users, and AI helps me build at a pace that used to need a whole team. In the first round of testing, Safari’s audio and fullscreen mode didn’t work the way they did in other browsers. I fixed them, and the sounds now work normally in Safari too. Next I’ll gather feedback from families and make more games for the same world. The games are free during the test phase and will later be available by subscription.')}</p>
       </div>
       <div class="media">
-        <img src={img('pelinappula-logo.svg')} alt={tr('Pelinappulan logo, jossa kaksi A-kirjainta ovat hymyileviä pelinappuloita, sininen poika ja ruosteenpunainen lettipäinen tyttö', 'The Pelinappula logo, where the two A letters are smiling game pieces, a blue boy and a rust-red girl with pigtails')} width="1060" height="140" loading="lazy" decoding="async" />
+        <video class="games-video" src={img('pelinappula-pelit.mp4')} poster={img('pelinappula-pelit.webp')} width="1280" height="800" autoplay muted loop playsinline controls preload="metadata" aria-label={tr('Noin minuutin esittelyvideo peleistä: Aakkoskuplassa näppäimet tekevät kirjainkuplia, Tavujunassa tavut KA ja NA raahataan vaunuihin, Satukylässä luetaan lause ja valitaan sopiva kuva, ja Marjasiilissä siilille annetaan kaksi mustikkaa.', 'A one-minute demo of the games: in Aakkoskupla keys make letter bubbles, in Tavujuna the syllables KA and NA are dragged into the carriages, in Satukylä a sentence is read and the matching picture picked, and in Marjasiili the hedgehog is given two blueberries.')}></video>
       </div>
     </div>
 
@@ -223,6 +223,7 @@ const marjasiiliShots = [
   .visit:hover { background: var(--paper); color: var(--plum); }
 
   .banner { background: #f1ece0; border-bottom: var(--line); }
+  .games-video { display: block; width: 100%; height: auto; border: var(--line); }
   .banner img { display: block; width: 100%; max-width: 1200px; height: auto; margin: 0 auto; }
 
   .split {
