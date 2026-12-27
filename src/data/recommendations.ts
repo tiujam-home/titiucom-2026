@@ -74,12 +74,11 @@ export const getRecommendations = (tr: Tr): Recommendation[] => [
       tr('…Hänellä on todella hyvä silmä yksityiskohdille ja muotoilulle, mutta hän on myös tehnyt paljon sisäisten työkalujemme ja tiimimme työtapojen kehittämiseksi. Hän on ihminen, joka aidosti välittää asioiden parantamisesta, ei vain muotoilussa vaan siinä, miten teemme asioita ylipäätään. Hän on harkitseva ja lahjakas ja tuo positiivista energiaa ympärillään oleville ihmisille. Suosittelisin häntä epäröimättä mille tahansa tiimille, joka etsii taitavaa suunnittelijaa ja aidosti mahtavaa työkaveria…', '…She has a really good eye for detail and design, but she’s also contributed a lot to improving our internal tools and the way we work as a team. She’s someone who genuinely cares about making things better, not just in design but in how we do things overall. She’s thoughtful, talented, and brings a positive energy to people around her. I wouldn’t hesitate to recommend her to any team looking for a skilled designer and a genuinely great person to work with…'),
     ],
     back: {
-      name: 'Hanna Ahvensalmi',
-      role: tr('UI-suunnittelija ja omistaja @ Ntrnz Media', 'UI Designer and Owner @ Ntrnz Media'),
-      then: tr('Nuorempi suunnittelija @ e21', 'Junior Designer @ e21'),
-      photo: '/img/hanna.jpg',
+      name: 'Pauliina Sapman',
+      role: tr('Nuorempi palvelumuotoilija @ e21', 'Junior Service Designer @ e21'),
+      photo: '/img/e21/pauliina.webp',
       quote: [
-        tr('Titiu on käyttöliittymäsuunnittelun guru, ja hän on ollut mentorini, jolta olen oppinut paljon. Hänellä on laaja tietämys teknologioista, joiden varaan erinomaiset ja käyttäjäystävälliset verkkosivut ja käyttöliittymät rakentuvat. Titiu vie suunnitelmansa viimeistä yksityiskohtaa myöten loppuun ja seisoo näkemystensä takana. Hän on lämminsydäminen, ja hänen kanssaan on ilo työskennellä.', 'Titiu is a guru in the field of UI design and she has been my mentor from whom I’ve learned a lot. She has a broad knowledge of technologies behind excellent, user-friendly websites and user interfaces. Titiu takes her designs to the finest detail and she stands behind her views. She is warm-hearted and a joy to work with.'),
+        tr('…Hän on lahjakas suunnittelija, jolla on vahva osaaminen ja harkitseva ote työhönsä. Hänellä on hieno kyky nähdä asiat eri näkökulmista ja muuttaa ideat hyvin harkituiksi suunnitteluratkaisuiksi. Ja erityisen hienoa hänen kanssaan työskentelyssä on se, miten kannustava, helposti lähestyttävä ja aidosti ystävällinen hän on…', '…She is a talented designer with a strong expertise and a thoughtful approach to her work. She has a great ability to see things from different perspectives and turn ideas into well-considered design solutions. And what makes her especially great to work with is how supportive, approachable and genuinely kind she is…'),
       ],
     },
   },
